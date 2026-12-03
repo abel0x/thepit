@@ -9,6 +9,7 @@ var assert = require("node:assert/strict");
 var fs = require("node:fs");
 var path = require("node:path");
 var Pit = require("../../shared/js/pit.js");
+var loadI18n = require("../helpers/i18n.js").loadI18n;
 
 var root = path.resolve(__dirname, "../..");
 var read = function (file) { return fs.readFileSync(path.join(root, file), "utf8"); };
@@ -126,6 +127,33 @@ test("search engines find every page once, under its published address", functio
   var tokens = PAGES.map(function (page) { return (read(page).match(/name="google-site-verification"/g) || []).length; });
   assert.deepEqual(tokens, PAGES.map(function (page) { return page === "index.html" ? 1 : 0; }));
   assert.match(read("index.html"), /<meta name="google-site-verification" content="XacY5y52KIxRIvYicwvR-VJYq8Yw1od7nXy4N9m9evI" \/>/);
+});
+
+test("the lobby describes ThePit to search engines as a free web application", function () {
+  var blocks = PAGES.map(function (page) {
+    return Array.from(read(page).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g), function (match) { return match[1]; });
+  });
+  assert.deepEqual(blocks.map(function (found) { return found.length; }),
+    PAGES.map(function (page) { return page === "index.html" ? 1 : 0; }), "only the lobby describes the whole pit");
+  var lobby = read("index.html");
+  var data = JSON.parse(blocks[0][0]);
+  assert.equal(data["@context"], "https://schema.org");
+  assert.equal(data["@type"], "WebApplication");
+  assert.equal(data.name, "ThePit");
+  // Every fact below already appears elsewhere; the description must not drift from it.
+  assert.equal(data.url, pkg.homepage);
+  assert.equal(data.softwareVersion, pkg.version);
+  assert.equal(data.description, lobby.match(/<meta name="description" content="([^"]+)"/)[1]);
+  assert.equal(data.description, lobby.match(/<meta property="og:description" content="([^"]+)"/)[1]);
+  assert.equal(data.image, lobby.match(/<meta property="og:image" content="([^"]+)"/)[1]);
+  // The sandbox builds its array in another realm; copy it before comparing.
+  assert.deepEqual(data.inLanguage, Array.from(loadI18n("lobby/js/strings.js").I18n.available));
+  assert.equal(data.applicationCategory, "GameApplication");
+  assert.equal(data.isAccessibleForFree, true);
+  assert.deepEqual(data.offers, { "@type": "Offer", price: "0", priceCurrency: "USD" });
+  assert.deepEqual(data.author, { "@type": "Person", name: pkg.author, url: "https://github.com/abel0x" });
+  assert.equal(pkg.license, "AGPL-3.0-or-later");
+  assert.equal(data.license, "https://www.gnu.org/licenses/agpl-3.0.html");
 });
 
 test("the lobby and every table name ThePit on home screens", function () {

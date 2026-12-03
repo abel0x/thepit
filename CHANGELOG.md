@@ -5,6 +5,7 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 ## [Unreleased]
 
 - Search engines get one address per page: the lobby and every table name their published address as canonical, `sitemap.xml` lists all fifteen, and the lobby carries the Google Search Console verification.
+- The lobby describes ThePit to search engines as a free web application (schema.org `WebApplication` in JSON-LD): its address, version, languages, author and license, each checked against the rest of the site by a test.
 
 ## [1.0.1] - 2026-11-06
 

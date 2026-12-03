@@ -12,11 +12,13 @@ const path = require("node:path");
 const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
+const evidence = require("./evidence.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-blackjack-"));
 const isFirefox = process.env.PIT_BROWSER === "firefox";
-let browser, server, baseURL, workerRevision = 0, sceneIndex = 0;
+let browser, server, baseURL, workerRevision = 0;
+evidence.start(test, "blackjack");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-spec-" + workerRevision);
@@ -36,9 +38,9 @@ test.after(async () => {
 async function scene(options, run) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
+  const log = evidence.watch(page);
   const errors = [], remote = [];
   let failed = false;
-  const sceneId = ++sceneIndex;
   page.setDefaultTimeout(5000);
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", request => {
@@ -106,9 +108,7 @@ async function scene(options, run) {
     assert.deepEqual(remote, [], "external requests");
   } catch (error) {
     failed = true;
-    const screenshot = path.join(artifacts, "failure-" + sceneId + ".png");
-    try { await page.screenshot({ path: screenshot, fullPage: true }); } catch {}
-    error.message += " [scene " + sceneId + ", " + screenshot + "]";
+    await evidence.record(page, log, error);
     throw error;
   } finally {
     try { await context.close(); }

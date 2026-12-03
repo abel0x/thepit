@@ -13,12 +13,14 @@ const path = require("node:path");
 const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
+const evidence = require("./evidence.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const Engine = require("../../games/slot/js/engine.js");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-slot-"));
 let browser, server, workerRevision = 0;
+evidence.start(test, "slot");
 
 // Spins whose results are known: four sevens on line 1 and three jacks on
 // line 18, nothing at all, and every star in sight.
@@ -47,6 +49,7 @@ const fileURL = () => pathToFileURL(path.join(root, "games/slot/index.html")).hr
 async function scene(options, run) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
+  const log = evidence.watch(page);
   const errors = [], remote = [];
   page.setDefaultTimeout(8000);
   page.on("pageerror", error => errors.push(error.message));
@@ -90,7 +93,7 @@ async function scene(options, run) {
     assert.deepEqual(errors, [], "page errors");
     assert.deepEqual(remote, [], "remote requests");
   } catch (error) {
-    await page.screenshot({ path: path.join(artifacts, "failure-" + Date.now() + ".png") }).catch(() => {});
+    await evidence.record(page, log, error);
     throw error;
   } finally {
     await context.close();

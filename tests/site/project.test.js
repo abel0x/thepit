@@ -166,6 +166,22 @@ test("the lobby and every table name ThePit on home screens", function () {
   assert.match(read("index.html"), /<title>ThePit<\/title>/);
 });
 
+test("every browser suite keeps the evidence of a failed scene", function () {
+  // A failure seen once in many runs can only be explained by what was written
+  // when it happened; see tests/browser/evidence.cjs.
+  var suites = fs.readdirSync(path.join(root, "tests/browser")).filter(function (file) { return /\.spec\.cjs$/.test(file); });
+  assert.deepEqual(suites.map(function (file) { return file.replace(/\.spec\.cjs$/, ""); }).sort(),
+    ["pit"].concat(Object.keys(Pit.TABLES)).sort(), "one suite for the lobby and one per table");
+  suites.forEach(function (file) {
+    var source = read("tests/browser/" + file);
+    assert.match(source, /\nconst evidence = require\("\.\/evidence\.cjs"\);\n/, file);
+    assert.match(source, new RegExp('\\nevidence\\.start\\(test, "' + file.replace(/\.spec\.cjs$/, "") + '"\\);\\n'), file);
+    assert.match(source, /const page = await context\.newPage\(\);\n  const log = evidence\.watch\(page\);\n/, file);
+    assert.match(source, /\} catch \(error\) \{\n(?:    [^\n]*\n)*?    await evidence\.record\(page, log, error\);\n    throw error;\n  \} finally \{/, file);
+    assert.doesNotMatch(source, /"failure-"/, file + " still names failures by itself");
+  });
+});
+
 test("continuous integration runs the core suite without installing anything", function () {
   var workflow = read(".github/workflows/tests.yml");
   assert.match(workflow, /node: \[22, 24, 26\]/);

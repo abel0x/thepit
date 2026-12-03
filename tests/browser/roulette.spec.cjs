@@ -12,11 +12,13 @@ const path = require("node:path");
 const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
+const evidence = require("./evidence.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-roulette-"));
 let browser, server, baseURL, workerRevision = 0;
+evidence.start(test, "roulette");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (900 + workerRevision));
@@ -36,6 +38,7 @@ test.after(async () => {
 async function scene(options, run) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
+  const log = evidence.watch(page);
   const errors = [], remote = [];
   page.setDefaultTimeout(8000);
   page.on("pageerror", error => errors.push(error.message));
@@ -72,7 +75,7 @@ async function scene(options, run) {
     assert.deepEqual(errors, [], "page errors");
     assert.deepEqual(remote, [], "remote requests");
   } catch (error) {
-    await page.screenshot({ path: path.join(artifacts, "failure-" + Date.now() + ".png") }).catch(() => {});
+    await evidence.record(page, log, error);
     throw error;
   } finally {
     await context.close();

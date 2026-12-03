@@ -15,10 +15,12 @@ const os = require("node:os");
 const Pit = require("../../shared/js/pit.js");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
+const evidence = require("./evidence.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-lobby-"));
 let browser, server, workerRevision = 0;
+evidence.start(test, "pit");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (700 + workerRevision));
@@ -40,6 +42,7 @@ function fileURL(page) { return pathToFileURL(path.join(root, page)).href; }
 async function scene(options, run) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
+  const log = evidence.watch(page);
   const errors = [], remote = [];
   page.setDefaultTimeout(8000);
   page.on("pageerror", error => errors.push(error.message));
@@ -92,7 +95,7 @@ async function scene(options, run) {
     assert.deepEqual(errors, [], "page errors");
     assert.deepEqual(remote, [], "remote requests");
   } catch (error) {
-    await page.screenshot({ path: path.join(artifacts, "failure-" + Date.now() + ".png") }).catch(() => {});
+    await evidence.record(page, log, error);
     throw error;
   } finally {
     await context.close();
@@ -445,4 +448,37 @@ test("installed, the whole pit opens offline: the lobby and both tables", async 
     await rouletteReady(page);
     await page.setOfflineMode(false);
   });
+});
+
+// The suites' own safety net: a failure seen once in many runs is explained by
+// what evidence.cjs wrote at that moment, so it must keep working.
+test("a failed scene leaves its evidence behind and names the folder in the error", async () => {
+  const context = await browser.createBrowserContext();
+  const page = await context.newPage();
+  const log = evidence.watch(page);
+  const saved = process.env.PIT_FAILURES_DIR;
+  process.env.PIT_FAILURES_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-evidence-"));
+  try {
+    await page.goto(fileURL("index.html"), { waitUntil: "load" });
+    await page.evaluate(() => { localStorage.setItem("spec.marker", "kept"); console.warn("a line worth keeping"); });
+    const error = new Error("a deliberate failure");
+    const dir = await evidence.record(page, log, error);
+    assert.ok(dir.startsWith(process.env.PIT_FAILURES_DIR + path.sep), dir);
+    assert.match(path.basename(dir), /-pit-a-failed-scene-leaves-its-evidence-behind/);
+    assert.match(error.message, new RegExp("\\n  evidence: " + dir.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+    assert.deepEqual(fs.readdirSync(dir).sort(), ["page.html", "report.json", "screenshot.png"]);
+    assert.equal(fs.readFileSync(path.join(dir, "screenshot.png")).readUInt32BE(0), 0x89504e47, "PNG");
+    assert.match(fs.readFileSync(path.join(dir, "page.html"), "utf8"), /<title>ThePit<\/title>/);
+    const report = JSON.parse(fs.readFileSync(path.join(dir, "report.json"), "utf8"));
+    assert.equal(report.suite, "pit");
+    assert.equal(report.test, "a failed scene leaves its evidence behind and names the folder in the error");
+    assert.match(report.error, /a deliberate failure/);
+    assert.equal(report.state.localStorage["spec.marker"], "kept");
+    assert.equal(report.state.url, fileURL("index.html"));
+    assert.ok(report.log.some(line => /console\.warn: a line worth keeping$/.test(line)), report.log.join("\n"));
+  } finally {
+    fs.rmSync(process.env.PIT_FAILURES_DIR, { recursive: true, force: true });
+    if (saved === undefined) delete process.env.PIT_FAILURES_DIR; else process.env.PIT_FAILURES_DIR = saved;
+    await context.close();
+  }
 });

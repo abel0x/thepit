@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 7 — pure craps engine
+   Table 7: pure craps engine
    The dice, the point, the points the shooter has made, and every bet
    on the layout: what may be bet when, what each roll does to it and
    what it pays. No DOM, storage,
@@ -112,7 +112,7 @@
   }
 
   /* ---------------- The bets ---------------- */
-  // The number a bet stands on (come6 → 6), or null. A hop names dice,
+  // The number a bet stands on (come6 -> 6), or null. A hop names dice,
   // not a number.
   function numberOf(key) {
     if (/^hop/.test(key)) return null;
@@ -120,7 +120,7 @@
     return match ? Number(match[1]) : null;
   }
 
-  // The two faces of a hop bet (hop24 → [2, 4]).
+  // The two faces of a hop bet (hop24 -> [2, 4]).
   function hopDice(key) {
     return [Number(key.charAt(3)), Number(key.charAt(4))];
   }
@@ -221,14 +221,14 @@
   /* ---------------- A roll ---------------- */
   // Everything one roll does. state is { point, bets } with the bets that are
   // on the layout for this roll. Each line says what happened to one bet:
-  //   win  – it won `profit`; `returned` goes back to the balance (the stake
+  //   win  - it won `profit`; `returned` goes back to the balance (the stake
   //          too when the bet comes down) and `stays` tells whether the stake
   //          stays on the layout;
-  //   lose – the stake is gone;
-  //   push – the stake comes back;
-  //   move – a come bet travels to the number rolled (`to`);
-  //   off  – the bet does not work on this roll and stays;
-  //   bar  – a don't pass bet ties on a come-out twelve and stays.
+  //   lose - the stake is gone;
+  //   push - the stake comes back;
+  //   move - a come bet travels to the number rolled (`to`);
+  //   off  - the bet does not work on this roll and stays;
+  //   bar  - a don't pass bet ties on a come-out twelve and stays.
   // Bets with nothing to do are left out.
   function resolve(state, dice) {
     var point = state.point || null;

@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Slot 5 — pure slot machine engine
+   Slot 5: pure slot machine engine
    Five reels of thirty-two stops, three rows, twenty fixed lines, a
    wild, a scattered star and ten free spins at triple pay. Every spin
    picks one stop per reel at random; the return of the machine follows

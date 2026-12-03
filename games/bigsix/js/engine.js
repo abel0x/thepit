@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Wheel 54 — pure Big Six wheel engine
+   Wheel 54: pure Big Six wheel engine
    A money wheel of fifty-four segments: 24 of $1, 15 of $2, 7 of $5,
    4 of $10, 2 of $20, a Joker and the pit's logo. A bet on a symbol
    pays its number to one when the wheel stops on it, and the Joker

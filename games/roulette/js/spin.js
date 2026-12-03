@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 37 — pure spin choreography
+   Table 37: pure spin choreography
    The winning number is drawn first (RouletteEngine.spin). This
    module then plans a physically plausible ball run that ends in
    that pocket: launch on the ball track, deceleration, the drop
@@ -83,12 +83,12 @@
     var rotor = rotorMotion(Number(options.rotorAngle) || 0, Number(options.rotorSpeed), rotorDirection, true);
     function vary(spread) { return 1 + (random() * 2 - 1) * spread; }
 
-    /* Phase 1 — the ball circles the track, slowing steadily. */
+    /* Phase 1: the ball circles the track, slowing steadily. */
     var w0 = 1.72 * TAU * vary(0.08);
     var w1 = 0.6 * TAU * vary(0.06);
     var T1 = 3.25 * pace * vary(0.07);
     var decel = (w0 - w1) / T1;
-    /* Phase 2 — it leaves the track and runs down the bowl. */
+    /* Phase 2: it leaves the track and runs down the bowl. */
     var drop = 0.95 * Math.sqrt(pace) * vary(0.06);
     var w2 = 0.44 * TAU * vary(0.06);
     var T2 = T1 + drop;
@@ -135,7 +135,7 @@
     var landingRelative = launch + ballDirection * trackTravel(T2) - rotorAtLanding;
     var finalRelative = landingRelative + ballDirection * travel;
 
-    /* Phase 3 — hops across the frets, measured in the rotor's frame. */
+    /* Phase 3: hops across the frets, measured in the rotor's frame. */
     var hopCount = 3 + Math.floor(random() * 3);
     var ratio = 0.42 + random() * 0.16;
     var weights = [];

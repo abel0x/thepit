@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 37 — saved state
+   Table 37: saved state
    Settings, play-money account, statistics, results history and
    the snapshot of a spin in progress, all kept in the browser.
    Normalizers are pure (tested in Node); the account guards every

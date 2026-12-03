@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — the look of a playing card
+   ThePit: the look of a playing card
    Every card table loads this after shared/css/table.css and draws
    its cards with shared/js/cards.js. The back follows the cloth; how
    cards are fanned, dealt and collected belongs to each table.

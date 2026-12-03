@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — playing cards for every card table
+   ThePit: playing cards for every card table
    Each card is drawn with HTML and SVG only: value corners, the
    traditional pip layouts, mirrored court portraits and a back in
    the colours of the cloth (shared/css/cards.css). A card is
@@ -107,7 +107,7 @@
     inner.className = "card-inner" + (faceDown ? " facedown" : "");
     inner.setAttribute("aria-hidden", "true");
 
-    // Front face (the real card — built even when face-down, simply rotated away).
+    // Front face (the real card, built even when face-down, simply rotated away).
     var front = document.createElement("div");
     front.className = "card-face front";
     var tl = document.createElement("div");

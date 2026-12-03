@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Poker 11 — the video poker machine's own words, in English and Turkish
+   Poker 11: the video poker machine's own words, in English and Turkish
    The words every page shares are in shared/js/i18n.js.
    ========================================================= */
 (function (I18n) {

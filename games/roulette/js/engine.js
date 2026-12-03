@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 37 — pure single-zero roulette engine
+   Table 37: pure single-zero roulette engine
    Wheel, every standard bet, announced bets and settlement.
    No DOM, storage, network, or third-party dependencies.
    Exposed as window.RouletteEngine and CommonJS for tests.

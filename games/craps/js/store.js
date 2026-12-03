@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 7 — saved state
+   Table 7: saved state
    Settings, statistics, the puck and the last rolls, and the bets on
    the layout, all kept in the browser. While any bet stands on the
    layout, or a roll is on its way, the round stays open. The balance

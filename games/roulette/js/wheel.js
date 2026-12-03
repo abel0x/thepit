@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 37 — the roulette wheel
+   Table 37: the roulette wheel
    Four stacked canvases: a static bowl, the rotor (painted once and
    turned with a compositor transform), fixed lighting over the rotor
    and the ball, redrawn each frame. Everything is drawn locally.

@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Keno 80 — saved state
+   Keno 80: saved state
    Settings with the marked numbers, statistics and the game in
    progress, all kept in the browser. A round is open from the moment
    the balls are drawn until the game is paid. The balance is the

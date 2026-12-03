@@ -45,17 +45,17 @@
 
   // An answer to "what is the running count?": a whole number, or null.
   function parseAnswer(text) {
-    var match = /^\s*([+\-−]?)\s*(\d{1,4})\s*$/.exec(String(text == null ? "" : text));
+    var match = /^\s*([+\-\u2212]?)\s*(\d{1,4})\s*$/.exec(String(text == null ? "" : text));
     if (!match) return null;
     var value = Number(match[2]);
-    return match[1] === "-" || match[1] === "−" ? -value : value;
+    return match[1] === "-" || match[1] === "\u2212" ? -value : value;
   }
 
-  // "+3", "0", "−2": a count as the table shows it.
+  // "+3", "0", "-2": a count as the table shows it.
   function signed(value, decimals) {
     var text = Math.abs(value).toFixed(decimals || 0);
     if (Number(text) === 0) return decimals ? (0).toFixed(decimals) : "0";
-    return (value > 0 ? "+" : "−") + text;
+    return (value > 0 ? "+" : "-") + text;
   }
 
   return {

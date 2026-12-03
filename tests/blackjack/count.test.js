@@ -38,7 +38,7 @@ test("answers are whole numbers with an optional sign", function () {
   assert.equal(CardCount.parseAnswer("3"), 3);
   assert.equal(CardCount.parseAnswer(" +3 "), 3);
   assert.equal(CardCount.parseAnswer("-2"), -2);
-  assert.equal(CardCount.parseAnswer("−2"), -2, "the typographic minus too");
+  assert.equal(CardCount.parseAnswer("\u22122"), -2, "the typographic minus too");
   assert.equal(CardCount.parseAnswer("0"), 0);
   ["", "two", "1.5", "3-", null, "12345"].forEach(function (text) {
     assert.equal(CardCount.parseAnswer(text), null, String(text));
@@ -47,7 +47,7 @@ test("answers are whole numbers with an optional sign", function () {
 
 test("counts are shown signed", function () {
   assert.equal(CardCount.signed(3), "+3");
-  assert.equal(CardCount.signed(-2), "−2");
+  assert.equal(CardCount.signed(-2), "-2");
   assert.equal(CardCount.signed(0), "0");
   assert.equal(CardCount.signed(0.7, 1), "+0.7");
   assert.equal(CardCount.signed(-0.04, 1), "0.0");

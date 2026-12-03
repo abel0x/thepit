@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 37 — the roulette table's own words, in English and Turkish
+   Table 37: the roulette table's own words, in English and Turkish
    The words every page shares are in shared/js/i18n.js.
    ========================================================= */
 (function (I18n) {
@@ -157,7 +157,7 @@
       noWin: "No win this time",
       partageLine: "La Partage: half of the even-money bets returned",
       netGain: "Net +{amount}",
-      netLoss: "Net −{amount}",
+      netLoss: "Net -{amount}",
       winBadge: "WIN",
 
       insufficientFunds: "Not enough balance for that chip",
@@ -318,7 +318,7 @@
       noWin: "Bu dönüşte kazanç yok",
       partageLine: "La Partage: eşit ödemeli bahislerin yarısı geri verildi",
       netGain: "Net +{amount}",
-      netLoss: "Net −{amount}",
+      netLoss: "Net -{amount}",
       winBadge: "KAZANÇ",
 
       insufficientFunds: "Bu jeton için bakiyeniz yetersiz",

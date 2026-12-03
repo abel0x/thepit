@@ -341,10 +341,10 @@ test("your play sums every table's statistics, and the total", async () => {
     await page.click("#statsBtn");
     await page.waitForFunction(() => !document.getElementById("statsModal").hidden);
     const row = selector => page.$eval(selector, tr => [...tr.children].map(cell => cell.textContent));
-    assert.deepEqual(await row('#playRows tr[data-game="slot"]'), ["Slot 5", "40", "$4,000", "$3,500", "−$500", "87.5%"]);
+    assert.deepEqual(await row('#playRows tr[data-game="slot"]'), ["Slot 5", "40", "$4,000", "$3,500", "-$500", "87.5%"]);
     assert.deepEqual(await row('#playRows tr[data-game="craps"]'), ["Table 7", "12", "$600", "$900", "+$300", "150.0%"]);
-    assert.deepEqual(await row('#playRows tr[data-game="keno"]'), ["Keno 80", "0", "$0", "$0", "$0", "–"]);
-    assert.deepEqual(await row("#playTotal tr"), ["All tables", "52", "$4,600", "$4,400", "−$200", "95.7%"]);
+    assert.deepEqual(await row('#playRows tr[data-game="keno"]'), ["Keno 80", "0", "$0", "$0", "$0", "-"]);
+    assert.deepEqual(await row("#playTotal tr"), ["All tables", "52", "$4,600", "$4,400", "-$200", "95.7%"]);
     assert.equal(await page.$$eval("#playRows tr", rows => rows.length), Object.keys(Pit.TABLES).length, "a line for every table");
     await page.keyboard.press("Escape");
     assert.equal(await page.$eval("#statsModal", node => node.hidden), true);

@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 3 — pure Three Card Poker engine
+   Table 3: pure Three Card Poker engine
    The deck, the ranking of three-card hands, the dealer's qualifier,
    the Ante, Play, Ante Bonus and Pair Plus settlements under either Pair
    Plus pay table, and the 6-Card Bonus on the best five of the player's
@@ -100,7 +100,7 @@
     return cards;
   }
 
-  // One deck, shuffled again for every hand (Fisher–Yates).
+  // One deck, shuffled again for every hand (Fisher-Yates).
   function newDeck(source) {
     var cards = buildDeck();
     for (var i = cards.length - 1; i > 0; i--) {

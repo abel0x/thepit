@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — what every page of the pit shares
+   ThePit: what every page of the pit shares
    One play-money wallet and one table cloth for the lobby and every
    table. Each game keeps its own settings, statistics and unfinished
    round, but all of them read and write the same bankroll under the

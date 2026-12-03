@@ -556,7 +556,7 @@ test("coach feedback speaks Turkish and stays quiet on the right play", async ()
     await page.waitForFunction(() => document.querySelectorAll(".player-hand").length === 2 && !document.querySelector("#btnStand").disabled);
     assert.equal(await page.$eval("#toast", node => node.hidden), true);
     await page.click("#btnHit");
-    assert.equal(await page.$eval("#toast", node => node.textContent), "Temel strateji: sert 11, krupiye 6 → İkiye katla");
+    assert.equal(await page.$eval("#toast", node => node.textContent), "Temel strateji: İkiye katla (sert 11, krupiye 6)");
   });
 });
 
@@ -1072,7 +1072,7 @@ test("the count rides on the shoe and leaves the hole card out until it is turne
     await page.click("#btnStand");
     await phase(page, "betting");
     // The king turned and whatever the dealer drew to 15 are counted too.
-    assert.match(await page.$eval("#countBadge", node => node.textContent), /^RC [+−]?\d+ · TC [+−]?\d\.\d$/);
+    assert.match(await page.$eval("#countBadge", node => node.textContent), /^RC [+-]?\d+ · TC [+-]?\d\.\d$/);
   });
 });
 
@@ -1091,7 +1091,7 @@ test("the count quiz asks between hands and keeps score", async () => {
     await page.click("#btnCount");
     await page.type("#countAnswer", "-3");
     await page.click("#btnCountAnswer");
-    assert.equal(await page.$eval("#toast", node => node.textContent), "The running count is +1, not −3");
+    assert.equal(await page.$eval("#toast", node => node.textContent), "The running count is +1, not -3");
     await page.click("#btnCount");
     await page.type("#countAnswer", "lots");
     await page.keyboard.press("Enter");

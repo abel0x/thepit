@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — i18n: English (default) and Turkish for every page
+   ThePit: i18n: English (default) and Turkish for every page
    The words every page shares live here. Each page adds its own
    with I18n.define(), and may never redefine a shared one: a word
    means the same thing everywhere in the pit. The chosen language

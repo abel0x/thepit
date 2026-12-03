@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — the look the chip tables share
+   ThePit: the look the chip tables share
    Loaded after shared/css/table.css (and cards.css, at a card table)
    by every table where a chip is picked from the tray and then placed
    on a layout: the frame of the page and its dialogs, the tray, the

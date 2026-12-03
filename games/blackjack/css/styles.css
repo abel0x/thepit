@@ -3,7 +3,7 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 
 /* =========================================================
-   Table 21 — polished offline blackjack
+   Table 21: polished offline blackjack
    ========================================================= */
 :root {
   --surface-top: rgba(18, 42, 31, .96);
@@ -193,7 +193,7 @@ html { height: 100%; }
 }
 
 /* Screen-printed (serigraphy) felt layout: faint, champagne-gold curved
-   lines and text — like ink printed into real felt. Always below the cards
+   lines and text, like ink printed into real felt. Always below the cards
    and chips (z-index 0); cards/chips are painted on top, never covered. */
 .felt-print {
   position: absolute;
@@ -299,7 +299,7 @@ html { height: 100%; }
 .score-chip.bj { color: #2a1d05; background: linear-gradient(180deg,var(--gold-bright),var(--gold-soft)); }
 .score-chip:empty { display: none; }
 
-/* Hands — viewport-relative reserved heights + nowrap so the felt never resizes */
+/* Hands: viewport-relative reserved heights + nowrap so the felt never resizes */
 .hand, .hands-row {
   display: flex;
   justify-content: center;
@@ -508,7 +508,7 @@ html { height: 100%; }
   0%, 55% { opacity: 0; transform: scaleX(.5); }
   100%    { opacity: 1; transform: scaleX(1); }
 }
-/* Re-rendered (already-dealt) cards stay put — no replayed deal-in */
+/* Re-rendered (already-dealt) cards stay put: no replayed deal-in */
 .card.no-deal { animation: none; }
 .card.no-deal::after { animation: none; opacity: 1; transform: scaleX(1); }
 
@@ -1580,7 +1580,7 @@ body[data-animation-speed="cinematic"] .ins-panel { animation-duration: .47s; }
   .balance-pill { min-width: 92px; padding: 5px 12px; }
   .table-felt { padding: clamp(12px, 2vh, 22px) 12px clamp(58px, 11vh, 82px); }
   .arc-text { display: none; }
-  /* Curved felt text gets cramped on phones — keep the printed arcs, drop the labels. */
+  /* Curved felt text gets cramped on phones: keep the printed arcs, drop the labels. */
   .felt-print .print-label { display: none; }
   .shoe {
     display: block;

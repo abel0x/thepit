@@ -7,6 +7,7 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 - Search engines get one address per page: the lobby and every table name their published address as canonical, `sitemap.xml` lists all fifteen, and the lobby carries the Google Search Console verification.
 - The lobby describes ThePit to search engines as a free web application (schema.org `WebApplication` in JSON-LD): its address, version, languages, author and license, each checked against the rest of the site by a test.
 - A browser test that fails now leaves its evidence behind and names the folder in its error: a screenshot, the page's markup, its stored state and its last console lines, filed under the test's name. Six full runs of the suite (2,574 tests) passed without the one failure seen before 1.0.0, so the next time it comes it can be read from what it left.
+- Plain punctuation everywhere: losses read `-$500` with an ordinary minus, empty statistics show `-`, roulette ranges read `1-12` and the racetrack neighbours stepper draws its minus as long as its plus, Table 21's waiting messages end in `...`, its Turkish strategy hint reads "Temel strateji: İkiye katla (sert 11, krupiye 6)", and the source, comments and README use `-`, `:` and `->` instead of long dashes, arrows and special hyphens. A test keeps every file of the repository to plain punctuation.
 
 ## [1.0.1] - 2026-11-06
 

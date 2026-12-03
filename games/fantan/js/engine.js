@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 4 — pure Fan-Tan engine
+   Table 4: pure Fan-Tan engine
    The pile of beads counted off in fours, the thirty-eight bets of the
    layout, their 5% commission, the box that keeps the change a whole
    dollar payout leaves, and the exact house edge of every bet. No DOM,

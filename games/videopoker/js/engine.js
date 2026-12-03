@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Poker 11 — pure video poker engine
+   Poker 11: pure video poker engine
    The deck, the ranking of five-card hands under Jacks or Better,
    Double Bonus and Deuces Wild, the hold and the draw, the pays of every
    pay table and the exact value of every hold. No DOM, storage, network,
@@ -132,7 +132,7 @@
     return cards;
   }
 
-  // One deck, shuffled again for every hand (Fisher–Yates).
+  // One deck, shuffled again for every hand (Fisher-Yates).
   function newDeck(source) {
     var cards = buildDeck();
     for (var i = cards.length - 1; i > 0; i--) {

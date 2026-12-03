@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 7 — the table
+   Table 7: the table
    Bets on the layout, the roll, the puck and what every roll does to
    the bets. New chips are only chips until the dice are thrown; then
    they, the bets already standing and the dice themselves are saved
@@ -454,7 +454,7 @@
     $("stWagered").textContent = money(s.wagered);
     $("stReturned").textContent = money(s.returned);
     var netNode = $("stNet");
-    netNode.textContent = (net < 0 ? "−" : "") + money(Math.abs(net));
+    netNode.textContent = (net < 0 ? "-" : "") + money(Math.abs(net));
     netNode.classList.toggle("positive", net > 0);
     netNode.classList.toggle("negative", net < 0);
     $("stBiggest").textContent = money(s.biggestWin);

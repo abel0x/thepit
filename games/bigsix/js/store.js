@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Wheel 54 — saved state
+   Wheel 54: saved state
    Settings, statistics, the last spins and the bets of a spin in
    progress, all kept in the browser. A round is open only from the
    moment the wheel is spun until the spin is paid. The balance is

@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — the sound of a card table
+   ThePit: the sound of a card table
    Local samples of cards, chips and the shuffle, with restrained
    Web Audio cues, shared by every card table. Every sample ships in
    shared/audio/ and works directly from file://.
@@ -338,7 +338,7 @@
       if (!playSample("flip", "cards", .9, .98, fallback)) fallback();
     },
 
-    // Crisp chip clink — slight pitch drift so stacks sound natural.
+    // Crisp chip clink, with a slight pitch drift so stacks sound natural.
     chip: function (i) {
       var k = 1 + ((i || 0) % 5) * 0.045;
       var fallback = function () {
@@ -385,7 +385,7 @@
       voice({ channel: "table", freq: 349.23, dur: .28, type: "sine", gain: .045, attack: .025 });
     },
 
-    // Soft muffled thud — no harsh buzz.
+    // Soft muffled thud, no harsh buzz.
     bust: function () {
       voice({ channel: "table", freq: 150, to: 90, dur: 0.34, type: "sine", gain: 0.16, send: false });
       noise({ channel: "table", dur: 0.2, gain: 0.08, filter: "lowpass", freq: 500, to: 160 });

@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 2 — pure Casino Hold'em engine
+   Table 2: pure Casino Hold'em engine
    The deck, the ranking of poker hands from five to seven cards, the
    dealer's qualifier and the Ante, Call and AA Bonus settlements. No
    DOM, storage, network, or third-party dependencies.
@@ -88,7 +88,7 @@
     return cards;
   }
 
-  // One deck, shuffled again for every hand (Fisher–Yates).
+  // One deck, shuffled again for every hand (Fisher-Yates).
   function newDeck(source) {
     var cards = buildDeck();
     for (var i = cards.length - 1; i > 0; i--) {

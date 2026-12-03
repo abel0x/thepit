@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 18 — pure Sic Bo engine
+   Table 18: pure Sic Bo engine
    Three dice and every bet on the layout: Small and Big, Odd and
    Even, the totals, the triples, the doubles, the two-dice
    combinations and the single numbers. Every bet is decided by the
@@ -29,7 +29,7 @@
   // The other bets, to one. A single number pays once for every die that shows it.
   var PAYS = { even: 1, triple: 180, anyTriple: 30, double: 10, combo: 5 };
 
-  // The fifteen pairs of different numbers, low first: [1, 2], [1, 3] … [5, 6].
+  // The fifteen pairs of different numbers, low first: [1, 2], [1, 3] ... [5, 6].
   var COMBOS = [];
   FACES.forEach(function (a) { FACES.forEach(function (b) { if (a < b) COMBOS.push([a, b]); }); });
 
@@ -85,7 +85,7 @@
     return null;
   }
 
-  // The numbers a bet names: total11 → [11], combo25 → [2, 5], small → [].
+  // The numbers a bet names: total11 -> [11], combo25 -> [2, 5], small -> [].
   function numbersOf(key) {
     if (kindOf(key) === "combo") return [Number(key[5]), Number(key[6])];
     var match = /(\d+)$/.exec(key);

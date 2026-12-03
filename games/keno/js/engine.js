@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Keno 80 — pure keno engine
+   Keno 80: pure keno engine
    Eighty numbers, one to ten of them marked by the player, twenty
    drawn by the machine, and a pay table for every count of marks.
    The return of each count follows exactly from the hypergeometric
@@ -64,7 +64,7 @@
   }
 
   // `count` different numbers from 1 to 80, in the order they come out: the
-  // first steps of a Fisher–Yates shuffle of the eighty balls.
+  // first steps of a Fisher-Yates shuffle of the eighty balls.
   function pickNumbers(count, source) {
     var balls = [];
     for (var n = 1; n <= NUMBERS; n++) balls.push(n);

@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 37 — the table
+   Table 37: the table
    Betting, the spin, settlement and every interaction. Pure client-side,
    offline. Results come from RouletteEngine.spin (crypto.getRandomValues).
    ========================================================= */
@@ -183,7 +183,7 @@
 
   /* ---------------- Bets: naming ---------------- */
   function numbersText(bet) {
-    if (bet.type === "sixLine") return bet.numbers[0] + "–" + bet.numbers[5];
+    if (bet.type === "sixLine") return bet.numbers[0] + "-" + bet.numbers[5];
     return bet.numbers.join("/");
   }
 
@@ -201,7 +201,7 @@
       case "column": return t("betNameColumn", { n: key.split(":")[1] });
       case "dozen":
         var d = Number(key.split(":")[1]);
-        return t("betNameDozen", { n: d, range: ((d - 1) * 12 + 1) + "–" + d * 12 });
+        return t("betNameDozen", { n: d, range: ((d - 1) * 12 + 1) + "-" + d * 12 });
       default:
         return t("betName" + bet.type.charAt(0).toUpperCase() + bet.type.slice(1));
     }
@@ -1353,7 +1353,7 @@
     $("stReturned").textContent = money(s.returned);
     var net = s.returned - s.wagered;
     var netEl = $("stNet");
-    netEl.textContent = (net > 0 ? "+" : net < 0 ? "−" : "") + money(Math.abs(net));
+    netEl.textContent = (net > 0 ? "+" : net < 0 ? "-" : "") + money(Math.abs(net));
     netEl.className = net > 0 ? "positive" : net < 0 ? "negative" : "";
     $("stBiggest").textContent = money(s.biggestWin);
   }
@@ -1392,7 +1392,7 @@
       var span = document.createElement("span");
       span.className = part.cls;
       span.style.flexGrow = String(total ? part.value : 1);
-      span.textContent = total ? I18n.percent(part.value / total) : "–";
+      span.textContent = total ? I18n.percent(part.value / total) : "-";
       span.title = part.label + ": " + part.value;
       bar.appendChild(span);
     });
@@ -1432,7 +1432,7 @@
       { cls: "seg-b", value: tally.high, label: t("rangeHigh") }
     ], tally.low + tally.high));
     dist.appendChild(distRow(t("distDozens"), tally.dozens.map(function (value, i) {
-      return { cls: ["seg-a", "seg-b", "seg-c"][i], value: value, label: (i * 12 + 1) + "–" + (i * 12 + 12) };
+      return { cls: ["seg-a", "seg-b", "seg-c"][i], value: value, label: (i * 12 + 1) + "-" + (i * 12 + 12) };
     }), tally.dozens[0] + tally.dozens[1] + tally.dozens[2]));
     dist.appendChild(distRow(t("distColumns"), tally.columns.map(function (value, i) {
       return { cls: ["seg-a", "seg-b", "seg-c"][i], value: value, label: String(i + 1) };

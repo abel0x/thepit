@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 13 — pure Red Dog engine
+   Table 13: pure Red Dog engine
    The eight-deck shoe, the spread between the first two cards, the
    Raise, the settlement of the Ante and the Raise, and the exact return
    of the game. No DOM, storage, network, or third-party dependencies.
@@ -96,7 +96,7 @@
     return cards;
   }
 
-  // The whole shoe, shuffled again for every hand (Fisher–Yates).
+  // The whole shoe, shuffled again for every hand (Fisher-Yates).
   function newShoe(source) {
     var cards = buildShoe();
     for (var i = cards.length - 1; i > 0; i--) {

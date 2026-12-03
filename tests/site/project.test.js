@@ -67,6 +67,43 @@ test("every page, the README and the changelog carry the same version", function
   assert.match(read("README.md"), new RegExp("Version " + version));
 });
 
+// Every text file of the repository, hidden configuration included.
+function textFiles(dir) {
+  var found = [];
+  fs.readdirSync(path.join(root, dir), { withFileTypes: true }).forEach(function (entry) {
+    var rel = dir ? dir + "/" + entry.name : entry.name;
+    if (entry.isDirectory()) {
+      if (IGNORED.indexOf(entry.name) === -1 && (entry.name.charAt(0) !== "." || entry.name === ".github")) found = found.concat(textFiles(rel));
+    } else if (!/\.(?:png|jpg|ogg|m4a|woff2)$/.test(entry.name)) {
+      found.push(rel);
+    }
+  });
+  return found;
+}
+
+test("the pit writes with the keyboard's own punctuation", function () {
+  // Long and short dashes, typographic minus signs, arrows, ellipses, curly
+  // quotes, bullets and invisible spaces have plain forms: "-", ":", "->",
+  // "...", straight quotes and a space. Written out or escaped, none of them
+  // reaches the page or the source.
+  var LITERAL = /[\u00a0\u2010-\u2015\u2018-\u201f\u2022\u2026\u2190-\u21ff\u2212\u200b-\u200d\u2060\ufeff]/;
+  var ESCAPED = /\\u(?:00a0|201[0-5]|201[89a-f]|2022|2026|219[0-9a-f]|2212)\b|&(?:nbsp|[mn]dash|minus|hellip|[lr]arr|rArr|[lr][sd]quo|bull);/i;
+  var files = textFiles("");
+  assert.ok(files.length > 200, "found " + files.length + " text files");
+  files.forEach(function (file) {
+    var text = read(file);
+    text.split("\n").forEach(function (line, i) {
+      assert.doesNotMatch(line, LITERAL, file + ":" + (i + 1));
+    });
+  });
+  files.filter(function (file) { return !/^tests\//.test(file); }).forEach(function (file) {
+    var text = read(file);
+    // The card count still reads a typographic minus someone pastes in.
+    if (file === "games/blackjack/js/count.js") text = text.replace(/\\u2212/g, "");
+    assert.doesNotMatch(text, ESCAPED, file);
+  });
+});
+
 test("the README leads with the play-money disclaimer and names the license", function () {
   var readme = read("README.md");
   assert.match(readme, /^# ThePit\n/);

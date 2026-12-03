@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Wheel 54 — the table
+   Wheel 54: the table
    Chips on the layout, the spin of the wheel and what it pays. Chips
    are only chips until the wheel is spun; then the bets, the stake
    and the segment it stops on are saved before the wheel turns, so a
@@ -369,7 +369,7 @@
     $("stWagered").textContent = money(s.wagered);
     $("stReturned").textContent = money(s.returned);
     var netNode = $("stNet");
-    netNode.textContent = (net < 0 ? "−" : "") + money(Math.abs(net));
+    netNode.textContent = (net < 0 ? "-" : "") + money(Math.abs(net));
     netNode.classList.toggle("positive", net > 0);
     netNode.classList.toggle("negative", net < 0);
     $("stBiggest").textContent = money(s.biggestWin);

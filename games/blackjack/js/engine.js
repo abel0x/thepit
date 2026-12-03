@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 21 — pure rules engine
+   Table 21: pure rules engine
    No DOM, storage, network, or third-party dependencies.
    Exposed as window.BlackjackEngine and CommonJS for tests.
    ========================================================= */

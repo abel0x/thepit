@@ -10,7 +10,7 @@ var Layout = require("../../games/roulette/js/layout.js");
 
 var ORIENTATIONS = ["horizontal", "vertical"];
 
-test("number cells follow the casino layout: 3 6 9 … along the far row", function () {
+test("number cells follow the casino layout: 3 6 9 ... along the far row", function () {
   var board = Layout.createBoard("horizontal");
   var numbers = board.cells.filter(function (c) { return c.kind === "number"; });
   assert.equal(numbers.length, 36);

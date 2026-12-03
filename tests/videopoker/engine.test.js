@@ -7,7 +7,7 @@ var test = require("node:test");
 var assert = require("node:assert/strict");
 var Engine = require("../../games/videopoker/js/engine.js");
 
-// "AS KS QS JS 10S" → five cards.
+// "AS KS QS JS 10S" -> five cards.
 function hand(text) {
   return text.split(" ").map(function (code) {
     var c = Engine.fromCode(code);
@@ -31,7 +31,7 @@ function heldCodes(text, payTable, coins) {
    system), and for each pay table T[set] adds up what every five-card
    hand containing that set pays. The value of a hold then follows by
    inclusion and exclusion over the cards let go:
-   value(hold) = Σ over sets S from hold to the whole deal of (−1)^|S \ hold| · T[S],
+   value(hold) = Σ over sets S from hold to the whole deal of (-1)^|S \ hold| · T[S],
    divided by the number of draws. */
 var C = [];
 for (var n = 0; n <= 52; n++) {
@@ -52,7 +52,7 @@ function numberSubsets(cards) {
   }
 }
 
-// Five card numbers in increasing order → category index.
+// Five card numbers in increasing order -> category index.
 var rankCount = new Int8Array(13);
 function categoryIndex(cards) {
   rankCount.fill(0);

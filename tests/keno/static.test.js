@@ -25,7 +25,7 @@ test("English and Turkish define the same words with the same placeholders", fun
   Object.keys(DICT.en).forEach(function (key) {
     assert.equal(Array.isArray(DICT.en[key]), Array.isArray(DICT.tr[key]), key);
     assert.deepEqual(placeholders(DICT.tr[key]).sort(), placeholders(DICT.en[key]).sort(), key);
-    assert.doesNotMatch(JSON.stringify(DICT.en[key]) + JSON.stringify(DICT.tr[key]), /—|–/, "natural punctuation: " + key);
+    assert.doesNotMatch(JSON.stringify(DICT.en[key]) + JSON.stringify(DICT.tr[key]), /\u2014|\u2013/, "natural punctuation: " + key);
   });
 });
 

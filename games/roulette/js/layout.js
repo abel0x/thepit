@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 37 — pure betting-layout and racetrack geometry
+   Table 37: pure betting-layout and racetrack geometry
    Abstract coordinates, hit-testing and chip anchors for the
    horizontal (desktop) and vertical (phone) table, plus the
    French racetrack. Exposed as window.BoardLayout and CommonJS.
@@ -18,7 +18,7 @@
 
   /* ---------------- Betting layout ----------------
      Abstract board, drawn as a casino layout seen from the player's side:
-       numbers   x 0..12, y 0..3   (cell c,r; row 0 holds 3, 6 … 36)
+       numbers   x 0..12, y 0..3   (cell c,r; row 0 holds 3, 6 ... 36)
        zero      x -1..0, y 0..3
        columns   x 12..13 ("2 to 1"), one per row
        dozens    y 3..3+dozenDepth, four cells each

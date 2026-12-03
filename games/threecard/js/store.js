@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 3 — saved state
+   Table 3: saved state
    Settings, statistics, the last bets and the snapshot of a hand in
    progress, all kept in the browser. The balance is the pit's shared
    wallet (shared/js/pit.js).

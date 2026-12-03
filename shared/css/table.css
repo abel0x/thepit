@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — the look every table shares
+   ThePit: the look every table shares
    Loaded after shared/css/pit.css and before the table's own
    stylesheet: sound control and mixer, rule profiles, switches,
    chips and buttons that every table draws the same way. The same

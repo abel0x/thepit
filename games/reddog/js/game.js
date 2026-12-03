@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 13 — the table
+   Table 13: the table
    Betting, the deal, the decision to raise or call, settlement and the
    statistics. All three cards of a hand are drawn and saved, with the
    stake already taken, before the first card is shown, and the decision
@@ -379,7 +379,7 @@
     $("stWagered").textContent = money(s.wagered);
     $("stReturned").textContent = money(s.returned);
     var netNode = $("stNet");
-    netNode.textContent = (net < 0 ? "−" : "") + money(Math.abs(net));
+    netNode.textContent = (net < 0 ? "-" : "") + money(Math.abs(net));
     netNode.classList.toggle("positive", net > 0);
     netNode.classList.toggle("negative", net < 0);
     $("stBiggest").textContent = money(s.biggestWin);

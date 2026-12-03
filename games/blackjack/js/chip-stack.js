@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 21 — scalable bet-stack model
+   Table 21: scalable bet-stack model
    Keeps small wagers literal and compresses very large piles gradually.
    ========================================================= */
 (function (root, factory) {

@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 9 — pure Punto Banco engine
+   Table 9: pure Punto Banco engine
    The shoe, the drawing rules, every bet's settlement, the Dragon
    Bonus and the two scoreboards. No DOM, storage, network, or third-party dependencies.
    Exposed as window.BaccaratEngine and CommonJS for tests.
@@ -91,7 +91,7 @@
     return buffer[0] % n;
   }
 
-  // Fisher–Yates, in place.
+  // Fisher-Yates, in place.
   function shuffle(cards, source) {
     for (var i = cards.length - 1; i > 0; i--) {
       var j = randomInt(i + 1, source);

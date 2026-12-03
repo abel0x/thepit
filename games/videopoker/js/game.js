@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Poker 11 — the machine
+   Poker 11: the machine
    The bet, the deal, the hold and the draw, the pays, the strategy
    hint with the value of every hold, and the statistics. Every hand is dealt and saved, with its stake already
    taken and the cards of its draw already chosen, before the first
@@ -347,7 +347,7 @@
     $("stWagered").textContent = money(s.wagered);
     $("stReturned").textContent = money(s.returned);
     var netNode = $("stNet");
-    netNode.textContent = (net < 0 ? "−" : "") + money(Math.abs(net));
+    netNode.textContent = (net < 0 ? "-" : "") + money(Math.abs(net));
     netNode.classList.toggle("positive", net > 0);
     netNode.classList.toggle("negative", net < 0);
     $("stBiggest").textContent = money(s.biggestWin);

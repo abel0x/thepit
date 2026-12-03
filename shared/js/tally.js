@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — the frequency charts of a table's last results
+   ThePit: the frequency charts of a table's last results
    How often each result has come in the record a table keeps, how many
    rounds ago it last came, and what its exact chance is, drawn as bars
    with the chance marked on each. The counting is pure (tested in Node);

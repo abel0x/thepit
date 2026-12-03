@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 3 — the table
+   Table 3: the table
    Betting, the deal, the decision to play or fold, settlement and the
    statistics. Every hand is dealt and saved, with its stake already
    taken, before the first card is shown, and the decision is saved
@@ -359,7 +359,7 @@
     $("stWagered").textContent = money(s.wagered);
     $("stReturned").textContent = money(s.returned);
     var netNode = $("stNet");
-    netNode.textContent = (net < 0 ? "−" : "") + money(Math.abs(net));
+    netNode.textContent = (net < 0 ? "-" : "") + money(Math.abs(net));
     netNode.classList.toggle("positive", net > 0);
     netNode.classList.toggle("negative", net < 0);
     $("stBiggest").textContent = money(s.biggestWin);

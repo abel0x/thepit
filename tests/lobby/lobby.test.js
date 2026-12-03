@@ -80,7 +80,7 @@ test("the lobby speaks of play money, never of banking", function () {
   ["en", "tr"].forEach(function (lang) {
     Object.keys(DICT[lang]).forEach(function (key) {
       assert.doesNotMatch(DICT[lang][key], /deposit|withdraw|cash out|para yatır|para çek/i, lang + " " + key);
-      assert.doesNotMatch(DICT[lang][key], /—|–/, "natural punctuation instead of long dashes: " + key);
+      assert.doesNotMatch(DICT[lang][key], /\u2014|\u2013/, "natural punctuation instead of long dashes: " + key);
     });
     assert.match(DICT[lang].disclaimerPlayMoney, /ThePit/);
     assert.ok(DICT[lang].disclaimerOdds.length > 60);

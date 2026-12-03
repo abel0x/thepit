@@ -7,7 +7,7 @@ var test = require("node:test");
 var assert = require("node:assert/strict");
 var Engine = require("../../games/threecard/js/engine.js");
 
-// "AS KS QS" → three cards.
+// "AS KS QS" -> three cards.
 function hand(text) {
   return text.split(" ").map(function (code) {
     var c = Engine.fromCode(code);

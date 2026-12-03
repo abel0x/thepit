@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — casino chips for every table
+   ThePit: casino chips for every table
    The one palette of the pit: each denomination has a single colour
    wherever it appears, in any tray, on any felt and in any payout.
    It also draws the clay chip of Table 21: the face in the tray and the

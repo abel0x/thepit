@@ -11,7 +11,7 @@ var SideBets = require("../../games/blackjack/js/sidebets.js");
 var Engine = require("../../games/blackjack/js/engine.js");
 var loadI18n = require("../helpers/i18n.js").loadI18n;
 
-// "A♠" → { rank: "A", suit: "♠" }
+// "A♠" -> { rank: "A", suit: "♠" }
 function card(text) {
   return { rank: text.slice(0, -1), suit: text.slice(-1) };
 }

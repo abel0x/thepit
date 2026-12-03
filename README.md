@@ -12,11 +12,11 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 ## Play
 
 - **Online:** open https://abel0x.github.io/thepit/ and pick a table. Install it from the browser menu (or *Add to Home Screen* on iOS) to keep a copy of the whole pit that works offline.
-- **Locally:** clone the repository and double‑click `index.html`. Every table works straight from `file://`, completely offline:
+- **Locally:** clone the repository and double-click `index.html`. Every table works straight from `file://`, completely offline:
   ```bash
   git clone https://github.com/abel0x/thepit.git
   ```
-- **Local server**, for PWA install and service‑worker offline caching:
+- **Local server**, for PWA install and service-worker offline caching:
   ```bash
   cd thepit
   python3 -m http.server 8000   # or: npm run serve
@@ -29,21 +29,21 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 
 - **Three real table profiles**: Las Vegas (6 decks, H17), Atlantic City (8 decks, S17 and late surrender) and European (6 decks, S17 and no hole card), each with its own dealing, peek, double, surrender and split rules; advanced deck and H17 edits make a custom table.
 - **Full action set**: hit, stand, double down, split up to four hands (two under European rules), late surrender, insurance and even money. Blackjack pays **3:2**.
-- **Truly random cards**: a multi‑deck shoe shuffled with **Fisher–Yates using `crypto.getRandomValues`**, reshuffled at 75% penetration.
-- **Physical table flow**: cards leave the shoe and settle into the discard tray, every split hand owns its own wager, and winnings arrive as denomination‑correct chips.
-- **Strategy coach**: optional basic‑strategy feedback or hints for the active rules, with a strategy‑accuracy statistic.
+- **Truly random cards**: a multi-deck shoe shuffled with **Fisher-Yates using `crypto.getRandomValues`**, reshuffled at 75% penetration.
+- **Physical table flow**: cards leave the shoe and settle into the discard tray, every split hand owns its own wager, and winnings arrive as denomination-correct chips.
+- **Strategy coach**: optional basic-strategy feedback or hints for the active rules, with a strategy-accuracy statistic.
 - **Side bets**: Perfect Pairs on your first two cards (25, 12 and 6 to 1) and 21+3 on those two and the dealer's up-card (100, 40, 30, 10 and 5 to 1), each up to the main bet, settled on the opening cards and paid with the round. Their house edges are counted exactly over every draw from a full shoe: 6.11% and 4.62% with six decks, 4.10% and 3.70% with eight. They are offered with six or eight decks only.
 - **Card counting trainer**: the Hi-Lo running and true count shown on the shoe, or a quiz between hands that asks for the running count and keeps score. The hole card counts only once it is turned.
 - **Keyboard shortcuts**: `Enter` deal · `D` deal/double · `H` hit · `S` stand · `P` split · `X` surrender · `R` rebet · `C` clear · `K` count quiz · `Y/N` insurance · `Esc` decline/close.
 
 ### Table 37 · Roulette
 
-- **A single‑zero wheel with two rule sets**: *European*, where every bet loses on zero (house edge 2.70%), and *French*, where La Partage returns half of each even‑money bet on zero (1.35% on those bets).
+- **A single-zero wheel with two rule sets**: *European*, where every bet loses on zero (house edge 2.70%), and *French*, where La Partage returns half of each even-money bet on zero (1.35% on those bets).
 - **Every bet on the table**: all 157 standard bets, placed on the cell, line or crossing they belong to, plus the French racetrack with Voisins du Zéro, Tiers du Cylindre, Orphelins, Jeu Zéro and neighbour bets.
 - **Fair, unbiased results**: every number is drawn with `crypto.getRandomValues` and rejection sampling before the ball is launched; the wheel is then choreographed to land on it.
 - **A wheel that behaves like one**: a locally painted mahogany wheel whose ball slows on the track, strikes a deflector, hops across the frets and rocks to rest in its pocket.
 - **Results and statistics**: recent numbers, hot and cold numbers and distributions over the last 500 spins.
-- **Keyboard shortcuts**: `Space`/`Enter` spin · `1`–`6` chips · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `T` racetrack · `I` statistics · `M` sound · `Esc` close.
+- **Keyboard shortcuts**: `Space`/`Enter` spin · `1` to `6` chips · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `T` racetrack · `I` statistics · `M` sound · `Esc` close.
 
 ### Table 9 · Baccarat
 
@@ -54,7 +54,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **A commission box, as at a real table**: a Banker win is paid at even money and its 5% commission is kept beside it to the cent; each whole dollar in the box comes off a later payout. So every stake, even $5, pays exactly 19 to 20 and the Banker's house edge is 1.06% at any size. Without commission, the half dollar of an odd stake on a Banker six waits in the box for the player.
 - **Dealt as the croupier does**: four cards face down, the Player's hand turned, then the Banker's, and any third card laid sideways; losing chips are swept away and winnings paid beside the stake.
 - **The scoreboards**: the bead plate and the big road, with its dragon tails and tie marks, follow the shoe and start again with every new one.
-- **Keyboard shortcuts**: `Space`/`Enter` deal · `1`–`6` chips · `P` Player · `B` Banker · `T` Tie · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` deal · `1` to `6` chips · `P` Player · `B` Banker · `T` Tie · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `M` sound.
 
 ### Table 3 · Three Card Poker
 
@@ -64,7 +64,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **The 6-Card Bonus**: up to $100 on the best five-card hand among the player's three cards and the dealer's three, played or folded: royal flush 1000:1, straight flush 200:1, four of a kind 100:1, full house 20:1, flush 15:1, straight 10:1, three of a kind 7:1. An exhaustive count of all 20,358,520 six-card deals gives its 8.56% house edge.
 - **An optional strategy hint**: play Queen-6-4 or better, fold anything less, shown on the banner and on the button it picks.
 - **Saved at every step**: the hand and its stake before the first card, the decision and the Play bet before the dealer's cards. A reload brings the same cards back to the decision, or settles a decided hand.
-- **Keyboard shortcuts**: `Space`/`Enter` deal or play · `1`–`6` chips · `A` Ante · `S` Pair Plus · `B` 6-Card Bonus · `P` play · `F` fold · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` deal or play · `1` to `6` chips · `A` Ante · `S` Pair Plus · `B` 6-Card Bonus · `P` play · `F` fold · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `M` sound.
 
 ### Table 7 · Craps
 
@@ -73,7 +73,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **Real table rules**: line bets before a point, come bets after; Place bets, Hardways and the odds behind a come bet are off on the come-out; a pass or come bet with a point plays until it is decided, other bets come down with a right-click.
 - **Dice from `crypto.getRandomValues`**, the puck on the point and the last rolls beside the dice. Every bet's house edge, worked out exactly from the 36 rolls, matches the published one: Pass 1.41%, Don't pass 1.36%, odds 0%.
 - **One round at a time**: while bets stand on the layout the round stays open and the other tables wait; the bets, the new money and the dice are saved before the dice are shown.
-- **Keyboard shortcuts**: `Space`/`Enter` roll · `1`–`6` chips · `P` Pass line · `F` Field · `H` hop bets · `Z` or `Backspace` undo · `C` clear · `R` rebet · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` roll · `1` to `6` chips · `P` Pass line · `F` Field · `H` hop bets · `Z` or `Backspace` undo · `C` clear · `R` rebet · `M` sound.
 
 ### Table 2 · Casino Hold'em
 
@@ -81,7 +81,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **The dealer qualifies with a pair of fours**: if not, the Ante pays by your hand and the Call is returned; if so, the best five of seven win the Ante by your hand (up to 100 to 1 for a royal flush) and the Call at 1 to 1.
 - **The AA Bonus**: a pair of aces or better among your two cards and the flop pays up to 100 to 1, call or fold. Counting all 2,598,960 five-card hands confirms its 6.26% house edge.
 - **Saved at every step**: all nine cards and the stake before the first card, the decision and the Call before the turn; a reload brings the same flop back to the decision, or settles a decided hand.
-- **Keyboard shortcuts**: `Space`/`Enter` deal or call · `1`–`6` chips · `A` Ante · `B` AA Bonus · `L` call · `F` fold · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` deal or call · `1` to `6` chips · `A` Ante · `B` AA Bonus · `L` call · `F` fold · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `M` sound.
 
 ### Slot 5 · Slot machine
 
@@ -93,7 +93,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **Chips for the bet**: a chip from $1 to $100 sets the bet on each of the 20 lines, and the total stands on the bet plate as the pit's chips.
 - **Saved before the reels turn**: the spin, its free spins and the stake; a reload settles the very same spin.
 - **Autoplay**: 10, 25, 50 or 100 spins that stop early at a loss limit or on a big win, both counted in total bets, when free spins start, when the balance cannot pay the next spin, or at a press of Stop. It is never saved, so a reload always stops it.
-- **Keyboard shortcuts**: `Space`/`Enter` spin, or stop autoplay · `A` autoplay · `1`–`6` bet per line · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` spin, or stop autoplay · `A` autoplay · `1` to `6` bet per line · `M` sound.
 
 ### Poker 11 · Video poker
 
@@ -103,7 +103,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **An exact strategy hint**: the hold that returns the most on average, worked out on your device from every possible draw of every one of the 32 holds. *All holds* lists the 32 with their value per coin, best first, and holds the one you pick; a different hold is told what it gave up.
 - **Strategy statistics**: how often your hold was the best one, and what the others gave up on average, in dollars.
 - **Saved before the first card**: the hand, the five cards of its draw and the stake, then the hold before the new cards are turned; a reload brings the same hand back to the hold, or settles a drawn one.
-- **Keyboard shortcuts**: `Space`/`Enter` deal or draw · `1`–`5` hold a card · `1`–`6` coin value between hands · `H` all holds · `B` bet one · `X` bet max · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` deal or draw · `1` to `5` hold a card · `1` to `6` coin value between hands · `H` all holds · `B` bet one · `X` bet max · `M` sound.
 
 ### Table 18 · Sic Bo
 
@@ -113,7 +113,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **The dice light the layout**: after each roll every spot the dice win lights up, losing chips are swept away and winners are paid beside their stake; the last rolls beside the dice show small, big and triples.
 - **Saved before the dice show**: the bets, the stake and the dice; a reload settles the very same roll.
 - **Statistics**: the last 500 rolls charted by total, by single number and by Small, Big, Odd, Even and triples, each bar marked with its exact chance and the rolls since it last came.
-- **Keyboard shortcuts**: `Space`/`Enter` roll · `1`–`6` chips · `S` Small · `B` Big · `I` statistics · `Z` or `Backspace` undo · `C` clear · `R` rebet · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` roll · `1` to `6` chips · `S` Small · `B` Big · `I` statistics · `Z` or `Backspace` undo · `C` clear · `R` rebet · `M` sound.
 
 ### Keno 80 · Keno
 
@@ -123,7 +123,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **Chips for the bet**: a chip from $1 to $100 sets the bet on a game, and the ticket stays marked for the next one.
 - **Multi-race**: play the same ticket for 1, 5, 10 or 20 draws in a row. Every draw is paid for, drawn and saved before the first ball, shown in turn with its catch and the winnings so far, and the lot is paid together.
 - **Saved before the first ball**: the ticket, the bet and every ball of every draw; a reload settles the very same game and shows its last draw.
-- **Keyboard shortcuts**: `Space`/`Enter` play · `1`–`6` bet · `D` draws · `Q` quick pick · `C` clear · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` play · `1` to `6` bet · `D` draws · `Q` quick pick · `C` clear · `M` sound.
 
 ### Wheel 54 · Big Six
 
@@ -132,7 +132,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **The wheel lights the layout**: the winning spot lights up, losing chips are swept away, winners are paid beside their stake, and the last spins line up beside the banner in the colours of the wheel.
 - **Saved before the wheel turns**: the bets, the stake and the segment; a reload settles the very same spin and shows the wheel where it stopped.
 - **Statistics**: the last 500 spins charted by symbol, each bar marked with its share of the wheel and the spins since it last came.
-- **Keyboard shortcuts**: `Space`/`Enter` spin · `1`–`6` chips · `I` statistics · `Z` or `Backspace` undo · `C` clear · `R` rebet · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` spin · `1` to `6` chips · `I` statistics · `Z` or `Backspace` undo · `C` clear · `R` rebet · `M` sound.
 
 ### Table 13 · Red Dog
 
@@ -141,7 +141,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **Pushes and three of a kind**: two ranks in a row are a push without a third card; a pair always draws one, cannot be raised, and pays 11 to 1 when it makes three of a kind, a push otherwise.
 - **A return worked out exactly**: counting every deal of three cards from the 416-card shoe gives a house edge of 2.75% of the Ante when raising every spread of 7 or more, the best strategy, and 7.88% when never raising. The optional strategy hint says which.
 - **Saved at every step**: all three cards and the stake before the first card, the decision and the Raise before the third; a reload brings the same cards back to the decision, or settles a decided hand.
-- **Keyboard shortcuts**: `Space`/`Enter` deal or call · `1`–`6` chips · `A` Ante · `R` raise or rebet · `C` call or clear · `Z` or `Backspace` undo · `D` double · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` deal or call · `1` to `6` chips · `A` Ante · `R` raise or rebet · `C` call or clear · `Z` or `Backspace` undo · `D` double · `M` sound.
 
 ### Drop 16 · Peg board
 
@@ -150,7 +150,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **Bets in tens**: a chip from $10 to $5,000 sets the bet on each ball, so every multiple with one decimal pays whole dollars.
 - **Up to twenty balls**: drop 1, 5, 10 or 20 balls at a time. Every ball's way down is drawn and saved before the first one falls, each lights the pegs it meets and the slot it lands in, and they are paid together.
 - **Saved before the first ball**: the board, the bet and every path; a reload settles the very same drop.
-- **Keyboard shortcuts**: `Space`/`Enter` drop · `1`–`6` bet · `B` balls · `W` rows · `K` risk · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` drop · `1` to `6` bet · `B` balls · `W` rows · `K` risk · `M` sound.
 
 ### Table 4 · Fan-Tan
 
@@ -159,7 +159,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **5% commission, paid to the cent**: every win is paid its odds less 5%. The whole dollars are paid at once and the change waits in the box beside the plaque for a later win, so every bet pays exactly its odds less 5%: a house edge of 3.75% on Fan, 2.50% on Nim, Kwok, Odd and Even, 1.25% on Nga Tan and Sheh Sam Hong, checked over every result.
 - **The layout lights up**: the spots the number wins are lit and their stacks grow to what they return, the spots returned are marked, losing chips are swept away, and the last results line up above the layout in the colour of each number.
 - **Saved before the bowl is lifted**: the bets, the stake and the pile; a reload settles the very same round and shows the beads counted.
-- **Keyboard shortcuts**: `Space`/`Enter` open · `1`–`6` chips · `O` Odd · `E` Even · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `M` sound.
+- **Keyboard shortcuts**: `Space`/`Enter` open · `1` to `6` chips · `O` Odd · `E` Even · `Z` or `Backspace` undo · `C` clear · `D` double · `R` rebet · `M` sound.
 
 ## One pit
 
@@ -172,7 +172,7 @@ A polished, **fully static & offline** casino of play-money table games. One lob
 - **Five cloths, one language**: Emerald, Midnight, Bordeaux, Onyx and Amethyst, each with its own card back at every card table, and the English or Turkish language follow the player from the lobby to every table and back.
 - **One installable app**: one manifest and one offline cache for the lobby and every table. Updates wait until no round is in play and do not force another open tab to reload.
 - **Built for every screen**: from 320 px phones to large desktops, with keyboard play, contained dialog focus, available zoom and reduced motion.
-- **Local sound and typography**: Ogg Vorbis samples with AAC (`.m4a`) twins for Safari, and a locally bundled OFL‑licensed WOFF2 font family.
+- **Local sound and typography**: Ogg Vorbis samples with AAC (`.m4a`) twins for Safari, and a locally bundled OFL-licensed WOFF2 font family.
 
 ## Privacy
 
@@ -186,7 +186,7 @@ The core test suite uses only Node's built-in test runner (Node.js 22.12 or newe
 npm test                 # node --test "tests/**/*.test.js" "tests/**/*.test.cjs"
 ```
 
-The suite currently executes **952 deterministic cases**. It covers every table's engine, rules, payouts and strategy charts (baccarat's odds against an exhaustive count of every coup an eight-deck shoe can deal, Three Card Poker's against every one of its 407,170,400 deals and its 6-Card Bonus against all 20,358,520 six-card deals, the blackjack side bets against every draw of a full shoe, the slot machine's against all 33,554,432 stops of its reels, every craps bet against the 36 rolls of two dice and the Fire Bet against every shooter, the AA Bonus against all 2,598,960 five-card hands, video poker's best play in each of its three games against every one of its 2,598,960 deals, every Sic Bo bet against the 216 rolls of three dice, every keno pay table against all 3,535,316,142,212,174,320 draws, every Big Six bet against the 54 segments of the wheel, Red Dog against every deal of three cards from its 416-card shoe, every peg board against each of its 256, 4,096 or 65,536 ways down, and every Fan-Tan bet against the four results), a pit-wide economy check that every table settles in whole dollars and accounts for every dollar staked over thousands of seeded rounds, that long runs return what the exact odds say and that whole-dollar rounding costs exactly what the rules texts say, the shared wallet and its Web Locks, the one-round-at-a-time rule, saved-state validation, translation parity on every page, the service worker and its safe updates, the complete offline shell of the lobby and every table, the one address each page and the sitemap give search engines, the lobby's structured description of the pit, and the browser suites' failure evidence. GitHub Actions runs it on Node 22, 24 and 26 for every push and pull request, and publishes a push to `main` on GitHub Pages only after it has passed on all three.
+The suite currently executes **953 deterministic cases**. It covers every table's engine, rules, payouts and strategy charts (baccarat's odds against an exhaustive count of every coup an eight-deck shoe can deal, Three Card Poker's against every one of its 407,170,400 deals and its 6-Card Bonus against all 20,358,520 six-card deals, the blackjack side bets against every draw of a full shoe, the slot machine's against all 33,554,432 stops of its reels, every craps bet against the 36 rolls of two dice and the Fire Bet against every shooter, the AA Bonus against all 2,598,960 five-card hands, video poker's best play in each of its three games against every one of its 2,598,960 deals, every Sic Bo bet against the 216 rolls of three dice, every keno pay table against all 3,535,316,142,212,174,320 draws, every Big Six bet against the 54 segments of the wheel, Red Dog against every deal of three cards from its 416-card shoe, every peg board against each of its 256, 4,096 or 65,536 ways down, and every Fan-Tan bet against the four results), a pit-wide economy check that every table settles in whole dollars and accounts for every dollar staked over thousands of seeded rounds, that long runs return what the exact odds say and that whole-dollar rounding costs exactly what the rules texts say, the shared wallet and its Web Locks, the one-round-at-a-time rule, saved-state validation, translation parity on every page, the service worker and its safe updates, the complete offline shell of the lobby and every table, the one address each page and the sitemap give search engines, the lobby's structured description of the pit, the browser suites' failure evidence, and plain keyboard punctuation in every file. GitHub Actions runs it on Node 22, 24 and 26 for every push and pull request, and publishes a push to `main` on GitHub Pages only after it has passed on all three.
 
 The optional real-browser suite adds **430 Chromium tests**: `file://` play, the shared balance between the lobby and every table, rounds resumed after reloads and closed tabs, offline PWA reloads, multiple tabs, keyboard use, both languages, screen sizes from 320 px to 1920 px, and every control within reach at twelve screen sizes on every table but Table 21, whose page scrolls instead. Puppeteer is declared as a development-only dependency in `package.json`; the pit itself never loads it:
 

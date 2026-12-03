@@ -118,7 +118,7 @@ test("every literal translation key resolves in English and Turkish", function (
   assert.equal(context.I18n._dict.tr.unmuteSound, "Sesi aç");
   assert.doesNotMatch(
     JSON.stringify(context.I18n._dict),
-    /—|–/,
+    /\u2014|\u2013/,
     "User-facing copy should use natural sentence punctuation instead of long dashes"
   );
   assert.doesNotMatch(

@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   ThePit — the lobby
+   ThePit: the lobby
    Shows the shared play-money balance and the tables of the pit, what
    each table has taken and paid back, and holds the settings every page
    shares: the language, the cloth and the save on file.
@@ -129,11 +129,11 @@
   }
 
   function signedMoney(n) {
-    return (n < 0 ? "−" : n > 0 ? "+" : "") + money(Math.abs(n));
+    return (n < 0 ? "-" : n > 0 ? "+" : "") + money(Math.abs(n));
   }
 
   function returnText(line) {
-    if (!line.wagered) return "–";
+    if (!line.wagered) return "-";
     return I18n.percent(line.returned / line.wagered, 1);
   }
 

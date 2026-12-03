@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 21 — game engine
+   Table 21: game engine
    Pure client-side, offline. Cryptographically-shuffled shoe.
    ========================================================= */
 (function () {
@@ -359,7 +359,7 @@
     el.bannerText.setAttribute("data-i18n-amount", String(amount));
   }
 
-  // Dealer remarks — give the table a living, personal feel.
+  // Dealer remarks give the table a living, personal feel.
   var dealerTimer = null;
   function dealerSay(eventKey) {
     if (!el.dealerLine) return;
@@ -379,7 +379,7 @@
   // round's net amount. It is the single visual verdict: while it shows, the
   // banner below it is visually hidden (still announced) and the dealer stays quiet.
   function signedMoney(amount) {
-    return (amount > 0 ? "+" : (amount < 0 ? "\u2212" : "")) + "$" + fmt(Math.abs(amount));
+    return (amount > 0 ? "+" : (amount < 0 ? "-" : "")) + "$" + fmt(Math.abs(amount));
   }
   function renderResultAmount() {
     var amountNode = el.resultBadge && el.resultBadge.querySelector(".result-amount");
@@ -951,15 +951,15 @@
     var decisions = state.stats.strategyDecisions;
     $("stStrategy").textContent = decisions
       ? I18n.percent(state.stats.strategyCorrect / decisions) + " (" + fmt(decisions) + ")"
-      : "\u2013";
+      : "-";
     var sideNet = state.stats.sideReturned - state.stats.sideWagered;
     $("stSide").textContent = state.stats.sideWagered
-      ? (sideNet < 0 ? "\u2212" : "") + "$" + fmt(Math.abs(sideNet)) + " / $" + fmt(state.stats.sideWagered)
-      : "\u2013";
+      ? (sideNet < 0 ? "-" : "") + "$" + fmt(Math.abs(sideNet)) + " / $" + fmt(state.stats.sideWagered)
+      : "-";
     var checks = state.stats.countChecks;
     $("stCount").textContent = checks
       ? I18n.percent(state.stats.countCorrect / checks) + " (" + fmt(checks) + ")"
-      : "\u2013";
+      : "-";
   }
 
   /* ---------------- Strategy coach ---------------- */
@@ -1760,7 +1760,7 @@
   }
 
   async function dealerPlay() {
-    // If every hand busted/surrendered, dealer need not draw — but still reveal.
+    // If every hand busted/surrendered, dealer need not draw, but still reveal.
     saveRound("dealer");
     state.phase = "dealer";
     setBannerKey("dealerTurn");

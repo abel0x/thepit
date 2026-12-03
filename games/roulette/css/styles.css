@@ -3,7 +3,7 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 
 /* =========================================================
-   Table 37 — offline European roulette
+   Table 37: offline European roulette
    ========================================================= */
 :root {
   --cell-green: #0b7a40;
@@ -763,6 +763,22 @@ body[data-phase="spinning"] .spin-ring { animation: ringTurn 1.2s linear infinit
   cursor: pointer;
 }
 .stepper-btn:not(:disabled):hover { background: rgba(217,182,95,.2); }
+/* The signs are drawn, so that "-" is as long and as bold as "+"; the
+   characters stay in the buttons for anything that reads their text. */
+.stepper-btn { position: relative; font-size: 0; }
+.stepper-btn::before,
+#neighboursUp::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 2.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+}
+#neighboursUp::after { transform: translate(-50%, -50%) rotate(90deg); }
 .stepper-btn:disabled { opacity: .35; cursor: not-allowed; }
 .stepper output {
   min-width: 40px;

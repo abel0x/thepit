@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 9 — the baccarat table's own words, in English and Turkish
+   Table 9: the baccarat table's own words, in English and Turkish
    The words every page shares are in shared/js/i18n.js.
    ========================================================= */
 (function (I18n) {
@@ -57,7 +57,7 @@
       returnedLine: "Returned {amount}",
       noWin: "No win this coup",
       netGain: "Net +{amount}",
-      netLoss: "Net −{amount}",
+      netLoss: "Net -{amount}",
       newShoe: "A fresh shoe: {count} cards burned",
 
       chipsLabel: "Chip value",
@@ -171,7 +171,7 @@
       returnedLine: "{amount} geri döndü",
       noWin: "Bu elde kazanç yok",
       netGain: "Net +{amount}",
-      netLoss: "Net −{amount}",
+      netLoss: "Net -{amount}",
       newShoe: "Yeni ayakkabı: {count} kart yakıldı",
 
       chipsLabel: "Jeton değeri",

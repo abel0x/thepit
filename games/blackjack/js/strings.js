@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 21 — the blackjack table's own words, in English and Turkish
+   Table 21: the blackjack table's own words, in English and Turkish
    The words every page shares are in shared/js/i18n.js.
    ========================================================= */
 (function (I18n) {
@@ -147,10 +147,10 @@
       // banners / messages
       placeBetPrompt: "Place your wager",
       yourTurn: "Your decision",
-      dealerTurn: "Dealer drawing…",
-      clearing: "Cards to discard…",
-      shuffling: "Shuffling cards…",
-      settlingWager: "Settling wager…",
+      dealerTurn: "Dealer drawing...",
+      clearing: "Cards to discard...",
+      shuffling: "Shuffling cards...",
+      settlingWager: "Settling wager...",
       insufficientFunds: "You don't have enough balance for that bet",
       insuranceTitle: "Take insurance?",
       insuranceLabel: "INSURANCE",
@@ -190,7 +190,7 @@
         "Table balance set to ${amount}."
       ],
 
-      // Short remarks from the dealer — give the table a pulse.
+      // Short remarks from the dealer give the table a pulse.
       sayWelcome: ["Place your wager."],
       sayDeal: ["Cards in play."]
     },
@@ -258,7 +258,7 @@
       coachFeedback: "Uyarı",
       coachHints: "İpucu",
       coachHint: "Etkin masa kurallarına göre temel strateji. Uyarı farklı bir hamleyi bildirir; İpucu ayrıca en iyi hamleyi işaretler.",
-      coachMiss: "Temel strateji: {situation} → {play}",
+      coachMiss: "Temel strateji: {play} ({situation})",
 
       countTrainer: "Kart sayma",
       countOff: "Kapalı",
@@ -331,10 +331,10 @@
 
       placeBetPrompt: "Bahsinizi yapın",
       yourTurn: "Karar sizde",
-      dealerTurn: "Krupiye kart çekiyor…",
-      clearing: "Kartlar ıskartaya alınıyor…",
-      shuffling: "Kartlar karılıyor…",
-      settlingWager: "El sonuçlandırılıyor…",
+      dealerTurn: "Krupiye kart çekiyor...",
+      clearing: "Kartlar ıskartaya alınıyor...",
+      shuffling: "Kartlar karılıyor...",
+      settlingWager: "El sonuçlandırılıyor...",
       insufficientFunds: "Bu bahsi karşılayacak bakiyeniz yok",
       insuranceTitle: "Sigorta ister misiniz?",
       insuranceLabel: "SİGORTA",

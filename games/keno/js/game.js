@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Keno 80 — the machine
+   Keno 80: the machine
    The ticket, the draw and the pays. The ticket, the bet and all
    twenty balls are saved before the first ball is shown, so a reload
    settles the very same game.
@@ -261,7 +261,7 @@
     body.toggleAttribute("data-empty-ticket", !spots);
     if (!spots) {
       el.paytableTitle.textContent = t("paysColumn");
-      el.tableRtp.textContent = "—";
+      el.tableRtp.textContent = "-";
       return;
     }
     el.paytableTitle.textContent = spots === 1 ? t("paytableTitleOne") : t("paytableTitle", { count: spots });
@@ -343,7 +343,7 @@
     $("stWagered").textContent = money(s.wagered);
     $("stReturned").textContent = money(s.returned);
     var netNode = $("stNet");
-    netNode.textContent = (net < 0 ? "−" : "") + money(Math.abs(net));
+    netNode.textContent = (net < 0 ? "-" : "") + money(Math.abs(net));
     netNode.classList.toggle("positive", net > 0);
     netNode.classList.toggle("negative", net < 0);
     $("stBiggest").textContent = money(s.biggestWin);

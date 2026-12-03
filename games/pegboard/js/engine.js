@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Drop 16 — pure peg board engine
+   Drop 16: pure peg board engine
    The boards of 8, 12 and 16 rows of pegs, the pay tables of three
    risks, the path of a ball bouncing left or right at every row, the
    slot it lands in and what it pays, and the exact return of every

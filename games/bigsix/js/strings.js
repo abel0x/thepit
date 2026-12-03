@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Wheel 54 — the Big Six wheel's own words, in English and Turkish
+   Wheel 54: the Big Six wheel's own words, in English and Turkish
    The words every page shares are in shared/js/i18n.js.
    ========================================================= */
 (function (I18n) {

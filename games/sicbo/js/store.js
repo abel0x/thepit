@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 18 — saved state
+   Table 18: saved state
    Settings, statistics, the last rolls and the bets of a roll in
    progress, all kept in the browser. A round is open only from the
    moment the dice are thrown until the roll is paid. The balance is

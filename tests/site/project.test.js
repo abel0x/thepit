@@ -229,10 +229,20 @@ test("continuous integration runs the core suite without installing anything", f
 
 test("the site is published only from main and only after the core suite passes", function () {
   var workflow = read(".github/workflows/tests.yml");
-  var pages = workflow.slice(workflow.indexOf("\n  pages:"));
-  assert.ok(pages.length > 1, "the workflow has a pages job");
-  assert.match(pages, /\n    needs: core\n/);
-  assert.match(pages, /\n    if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'\n/);
+  var start = workflow.indexOf("\n  package:");
+  var end = workflow.indexOf("\n  pages:");
+  assert.ok(start > 0 && end > start, "the workflow packages the site, then publishes it");
+  var pack = workflow.slice(start, end);
+  var pages = workflow.slice(end);
+  var mainOnly = /\n    if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'\n/;
+  assert.match(pack, /\n    needs: core\n/);
+  assert.match(pack, mainOnly);
+  assert.match(pack, /uses: actions\/upload-pages-artifact@v\d+/);
+  // The package is published by a job of its own, which only starts once
+  // the upload is done and visible.
+  assert.match(pages, /\n    needs: package\n/);
+  assert.match(pages, mainOnly);
   assert.match(pages, /uses: actions\/deploy-pages@v\d+/);
+  assert.doesNotMatch(pages, /upload-pages-artifact/);
   assert.match(pages, /cancel-in-progress: false/);
 });

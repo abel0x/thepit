@@ -5,7 +5,7 @@
 
 A casino of play-money table games that runs entirely in the browser, offline. One lobby, one balance, every table on your own device. There is no build step, no runtime dependency and no network call: open `index.html` and play.
 
-**[Enter ThePit in your browser](https://abel0x.github.io/thepit/)** · Version 1.0.1 · [GNU AGPL v3](LICENSE) · [![Tests](https://github.com/abel0x/thepit/actions/workflows/tests.yml/badge.svg)](https://github.com/abel0x/thepit/actions/workflows/tests.yml)
+**[Enter ThePit in your browser](https://abel0x.github.io/thepit/)** · Version 1.0.2 · [GNU AGPL v3](LICENSE) · [![Tests](https://github.com/abel0x/thepit/actions/workflows/tests.yml/badge.svg)](https://github.com/abel0x/thepit/actions/workflows/tests.yml)
 
 ![The fourteen tables of ThePit on green felt: blackjack, roulette, baccarat, poker, slots, craps, sic bo, keno, the big six wheel, red dog, a peg board and fan-tan](assets/social-preview.jpg)
 

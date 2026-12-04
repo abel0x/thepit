@@ -3,9 +3,9 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
    Table 21 basic strategy
-   Pure and dependency-free: given a hand, the dealer's up-card and the active
-   table rules, return the basic-strategy play. Used by the in-game coach and
-   covered exhaustively by tests/strategy*.test.js.
+   Given a hand, the dealer's up-card and the table's rules, returns the
+   basic-strategy play, with no DOM and no other files. The coach uses it, and
+   tests/blackjack/strategy.test.js checks it against every hand.
 
    Charts follow the standard total-dependent basic strategy for each deck
    class (1 deck, 2 decks, 4+ decks), with the usual S17/H17, double-after-

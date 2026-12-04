@@ -208,7 +208,7 @@
 }
 
 /* ----------------------- Chip tray ----------------------- */
-/* Realistic clay casino chip: solid body, 8 edge spots, centre inlay, bevel. */
+/* The clay chip: solid body, 8 edge spots, centre inlay, bevel. */
 .chip {
   --size: clamp(42px, min(5.4vw, 7vh), 60px);
   --body: #23232b;
@@ -263,7 +263,7 @@
 .chip:disabled { opacity: .32; cursor: not-allowed; filter: saturate(.6); }
 .chip.unaffordable:not(:disabled) { opacity: .5; filter: saturate(.7); }
 /* Each chip's colours come from the pit's one palette (shared/js/chips.js). */
-/* Shared anti-aliased vector anatomy for every chip face. */
+/* The parts every chip face is drawn from. */
 .chip-art { shape-rendering: geometricPrecision; }
 .chip-svg-groove { fill: var(--ringline, #cbb069); }
 .chip-svg-value {

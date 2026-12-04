@@ -3,8 +3,8 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
    Table 37: the table
-   Betting, the spin, settlement and every interaction. Pure client-side,
-   offline. Results come from RouletteEngine.spin (crypto.getRandomValues).
+   Betting, the spin, settlement and every interaction, all on this device.
+   Results come from RouletteEngine.spin (crypto.getRandomValues).
    ========================================================= */
 (function () {
   "use strict";

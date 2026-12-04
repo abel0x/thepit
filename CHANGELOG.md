@@ -5,6 +5,7 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 ## [Unreleased]
 
 - Table 9 calls its shoe "sabot" in Turkish, as the other card tables do, where it had read "ayakkabı".
+- Comments in the source say plainly what the code does. Words of praise are gone, two comments that named files which no longer exist now name the right ones, and one that said an unfinished blackjack hand is not saved now says how it is.
 
 ## [1.0.2] - 2026-12-04
 

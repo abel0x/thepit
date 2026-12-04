@@ -313,7 +313,7 @@ body[data-wheel="expanded"] .wheel-well {
 .info-total b { color: var(--gold-bright); font-size: 13px; font-variant-numeric: tabular-nums; }
 .info-total span + span b { color: rgba(214, 255, 233, .85); }
 
-/* Quiet engraved plate: table limits and the active rules. */
+/* The engraved plate: table limits and the rules in play. */
 .table-specs {
   flex: 0 0 auto;
   display: flex;

@@ -250,7 +250,7 @@
     osc.stop(t0 + opts.dur + 0.05);
   }
 
-  // Shaped, filtered noise for tactile textures.
+  // Shaped, filtered noise: the base of the wheel and chip sounds.
   function noise(opts) {
     var channel = opts.channel || "table";
     if (!audible(channel)) return;
@@ -374,7 +374,7 @@
       return { master: volumes.master, wheel: volumes.wheel, chips: volumes.chips, table: volumes.table };
     },
 
-    // Crisp chip click with a slight pitch drift so piles sound natural.
+    // A chip click whose pitch drifts a little, so a pile never repeats one note.
     chip: function (i) {
       var k = 1 + ((i || 0) % 5) * 0.045;
       var fallback = function () {
@@ -461,7 +461,7 @@
       voice({ channel: "table", freq: 523.25, dur: 0.5, gain: 0.036, when: 0.11, attack: 0.012 });
     },
 
-    // Restrained settlement cues.
+    // Short cues for a win, a big win and a loss.
     win: function () {
       voice({ channel: "table", freq: 392, dur: 0.28, gain: 0.055, attack: 0.018 });
       voice({ channel: "table", freq: 523.25, dur: 0.34, gain: 0.045, when: 0.09, attack: 0.018 });

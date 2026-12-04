@@ -184,13 +184,13 @@
       surrenderShort: "SURRENDER",
       handLabel: "Hand",
 
-      // Rotating, sincere re-stake lines when a player busts out.
+      // The banner when the house re-stakes a player who is out of chips; one line at random.
       restake: [
         "Balance restored to ${amount}.",
         "Table balance set to ${amount}."
       ],
 
-      // Short remarks from the dealer give the table a pulse.
+      // What the dealer says when betting opens and when the cards go out.
       sayWelcome: ["Place your wager."],
       sayDeal: ["Cards in play."]
     },

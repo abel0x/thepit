@@ -3,7 +3,7 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
    Table 21 unfinished-round snapshots
-   Pure and dependency-free. game.js saves a snapshot whenever the table waits
+   No DOM and no other files. game.js saves a snapshot whenever the table waits
    for the player or hands over to the dealer, and restores it after a reload
    or a closed tab, so refreshing can neither void nor replay a hand.
 

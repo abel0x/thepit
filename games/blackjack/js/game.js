@@ -2,8 +2,9 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Table 21: game engine
-   Pure client-side, offline. Cryptographically-shuffled shoe.
+   Table 21: the table
+   Betting, the deal, the dealer and settlement, all on this device. The
+   shoe is shuffled with crypto.getRandomValues.
    ========================================================= */
 (function () {
   "use strict";
@@ -234,8 +235,8 @@
       }
     }
     if (!sharedAccount) return run(true);
-    // Brief writes queue normally. An unfinished hand in another tab yields a
-    // visible, bounded refusal instead of leaving controls waiting indefinitely.
+    // Short writes wait their turn. If another tab holds an unfinished hand,
+    // the table says so after a short wait instead of leaving its controls hanging.
     var controller = new AbortController();
     lockTimer = setTimeout(function () { controller.abort(); }, patience || 700);
     return navigator.locks.request(Pit.LOCK_NAME, { signal: controller.signal }, run).catch(function (error) {
@@ -359,7 +360,7 @@
     el.bannerText.setAttribute("data-i18n-amount", String(amount));
   }
 
-  // Dealer remarks give the table a living, personal feel.
+  // A line from the dealer under the dealer's cards, gone after a few seconds.
   var dealerTimer = null;
   function dealerSay(eventKey) {
     if (!el.dealerLine) return;
@@ -678,7 +679,7 @@
     return Math.max(0, fullReturn - (handReturnsWager(hand.result) ? hand.bet : 0));
   }
 
-  // Bankroll number tweens toward its target for a satisfying count-up/down.
+  // The balance counts up or down to its new amount instead of jumping.
   var bankrollShown = state.bankroll;
   var bankrollRAF = null;
   function renderBankroll(instant) {
@@ -1044,9 +1045,9 @@
     if (el.btn.count) el.btn.count.disabled = !betting || state.busy || state.settings.count !== "check";
     el.sideSpots.forEach(function (spot) { spot.disabled = !betting || state.busy || !sideOffered(); });
 
-    // Deposits are deliberately limited to the interval between hands. A live
-    // round is not persisted, so changing the stored balance mid-hand would
-    // make a reload restore an ambiguous combination of bankroll and wager.
+    // Play money is added only between hands. A round in play is saved with
+    // the balance from before its deal, so money added mid-hand would make a
+    // reload restore a balance and a wager that do not belong together.
     var depositDisabled = !betting || state.busy;
     var depositInput = $("depositAmount");
     var depositButton = $("btnDeposit");
@@ -1339,8 +1340,8 @@
     updateControls();
   }
 
-  // Load a chosen amount onto the table between hands. Keeping this out of live
-  // rounds makes the intentionally fail-safe reload balance deterministic.
+  // Loads a chosen amount onto the table between hands, never during a round,
+  // so a reload always finds the balance the round was saved with.
   function deposit(amount) {
     if (state.phase !== "betting" || state.busy) return false;
     amount = Number(amount);

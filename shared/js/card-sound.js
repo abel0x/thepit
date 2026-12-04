@@ -3,7 +3,7 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
    ThePit: the sound of a card table
-   Local samples of cards, chips and the shuffle, with restrained
+   Local samples of cards, chips and the shuffle, with a few quiet
    Web Audio cues, shared by every card table. Every sample ships in
    shared/audio/ and works directly from file://.
    Exposed as window.Sound.
@@ -148,7 +148,7 @@
     if (built) return;
     built = true;
 
-    // Soft limiter to keep things smooth and "produced"
+    // A soft limiter, so that several sounds at once never clip.
     var limiter = ctx.createDynamicsCompressor();
     limiter.threshold.value = -16;
     limiter.knee.value = 26;
@@ -156,7 +156,7 @@
     limiter.attack.value = 0.003;
     limiter.release.value = 0.18;
 
-    // Gentle high shelf cut so synths never sound harsh
+    // A gentle cut of the highs, so the synthesized cues are never shrill.
     var tone = ctx.createBiquadFilter();
     tone.type = "highshelf";
     tone.frequency.value = 6500;
@@ -263,7 +263,7 @@
     osc.stop(t0 + opts.dur + 0.05);
   }
 
-  // Shaped noise (filtered) for tactile textures.
+  // Shaped, filtered noise: the base of the card, chip and table sounds.
   function noise(opts) {
     var channel = opts.channel || "table";
     if (!enabled || volumes.master <= 0 || volumes[channel] <= 0) return;
@@ -338,7 +338,7 @@
       if (!playSample("flip", "cards", .9, .98, fallback)) fallback();
     },
 
-    // Crisp chip clink, with a slight pitch drift so stacks sound natural.
+    // A chip clink whose pitch drifts a little, so a stack never repeats one note.
     chip: function (i) {
       var k = 1 + ((i || 0) % 5) * 0.045;
       var fallback = function () {
@@ -361,13 +361,13 @@
       if (!playSample("chipStack", "chips", .9, .98 + (n % 3) * .012, fallback)) fallback();
     },
 
-    // Restrained two-note settlement cue.
+    // A win: two notes, rising.
     win: function () {
       voice({ channel: "table", freq: 392, dur: .28, type: "sine", gain: .055, attack: .018 });
       voice({ channel: "table", freq: 523.25, dur: .34, type: "sine", gain: .045, when: .09, attack: .018 });
     },
 
-    // Slightly fuller, still quiet cue for a natural blackjack.
+    // A natural blackjack: three rising notes, a little fuller than a win.
     blackjack: function () {
       var seq = [392, 493.88, 587.33];
       seq.forEach(function (f, i) {
@@ -375,17 +375,17 @@
       });
     },
 
-    // Muted low settlement cue.
+    // A loss: one low note that sinks a little.
     lose: function () {
       voice({ channel: "table", freq: 246.94, to: 220, dur: .38, type: "sine", gain: .055, attack: .025 });
     },
 
-    // Neutral, calm tone.
+    // A push: one plain tone.
     push: function () {
       voice({ channel: "table", freq: 349.23, dur: .28, type: "sine", gain: .045, attack: .025 });
     },
 
-    // Soft muffled thud, no harsh buzz.
+    // A bust: a muffled thud.
     bust: function () {
       voice({ channel: "table", freq: 150, to: 90, dur: 0.34, type: "sine", gain: 0.16, send: false });
       noise({ channel: "table", dur: 0.2, gain: 0.08, filter: "lowpass", freq: 500, to: 160 });
@@ -412,7 +412,7 @@
       if (!playSample("chipStack", "chips", .96, .94, fallback)) fallback();
     },
 
-    // Physical shoe reset and riffle texture.
+    // A new shoe: the cards riffled and squared.
     shuffle: function () {
       var fallback = function () { noise({ channel: "cards", dur: .72, gain: .09, filter: "bandpass", freq: 1500, q: .55 }); };
       if (!playSample("shuffle", "cards", .84, 1, fallback)) fallback();

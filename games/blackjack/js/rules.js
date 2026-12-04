@@ -20,8 +20,8 @@
     "surrender", "doubleRule", "doubleAfterSplit", "maxHands"
   ];
 
-  // Each preset is intentionally explicit. Casino floors vary table by table;
-  // these three profiles model recognizable, internally consistent rule sets.
+  // Every rule is written out for each profile. Casino floors vary table by
+  // table; these three are common rule sets that each hold together.
   var PROFILES = {
     lasVegas: {
       decks: 6,

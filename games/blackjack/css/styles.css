@@ -148,7 +148,7 @@ html { height: 100%; }
     0 34px 68px rgba(0, 0, 0, .64);
   border: clamp(8px, 1.25vh, 12px) solid transparent;
   /* Viewport-relative height: constant during play, always fits one screen.
-     The cap (640) is sized to comfortably hold the capped inner zones + padding. */
+     The cap (640) holds the capped inner zones and their padding. */
   height: clamp(330px, 64vh, 640px);
   display: flex;
   flex-direction: column;
@@ -192,9 +192,9 @@ html { height: 100%; }
   user-select: none;
 }
 
-/* Screen-printed (serigraphy) felt layout: faint, champagne-gold curved
-   lines and text, like ink printed into real felt. Always below the cards
-   and chips (z-index 0); cards/chips are painted on top, never covered. */
+/* The layout printed on the felt: faint gold arcs and curved text, like
+   ink on a real table. It stays below the cards and chips (z-index 0), so
+   they are always painted over it. */
 .felt-print {
   position: absolute;
   inset: 0;
@@ -826,7 +826,7 @@ html[lang="tr"] .result-badge.lose {
 
 .banner.flash-lose { background: rgba(120, 30, 26, .5); border-color: var(--bad); color: #ffd9d6; }
 
-/* Quiet engraved table plate: limits, shoe size and dealer rule remain visible. */
+/* The engraved plate: limits, shoe size and dealer rule stay in sight. */
 .table-specs {
   position: absolute;
   left: clamp(68px, 9%, 96px);
@@ -978,9 +978,9 @@ body:not([data-count="check"]) .count-btn { display: none; }
   text-shadow: 0 1px 3px rgba(0,0,0,.7);
   z-index: 5;
 }
-/* Placed bet = complete vector cylinders stacked with deterministic offsets.
-   Each chip owns its curved wall and perspective face, so mixed piles keep
-   their physical layers without the rectangular/banded look of CSS blocks. */
+/* A placed bet is a pile of whole chip cylinders, each a fixed offset from
+   the one below. Every chip has its own curved wall and face, so a mixed
+   pile shows each chip instead of flat coloured bands. */
 .bet-stack {
   --stack-w: clamp(44px, 6.2vh, 56px);
   --stack-t: clamp(6px, .85vh, 8px);
@@ -1088,7 +1088,7 @@ body:not([data-phase="betting"]) .bet-circle-value { opacity: 0; }
   100% { opacity: 0; transform: translateX(calc(-50% + 18px)) translateY(120px) scale(.98); }
 }
 
-/* Shared anti-aliased vector anatomy for the circular tray chips. */
+/* The parts every round tray chip is drawn from. */
 .chip-art,
 .stack-chip-art {
   shape-rendering: geometricPrecision;
@@ -1108,7 +1108,7 @@ body:not([data-phase="betting"]) .bet-circle-value { opacity: 0; }
   font-weight: 700;
   letter-spacing: .15px;
 }
-/* Settled wagers are pushed to the player without arcade-like scaling or glow. */
+/* Settled wagers slide over to the player; they do not grow or glow. */
 .bet-stack.to-player { animation: toPlayer .72s cubic-bezier(.22, .7, .3, 1) forwards; }
 @keyframes toPlayer {
   0%   { transform: translateX(-50%) scale(1); }
@@ -1216,7 +1216,7 @@ body[data-phase="insurance"] .controls > :not(.ins-overlay) { opacity: 0; pointe
     0 12px 25px rgba(0,0,0,.24);
 }
 
-/* Realistic clay casino chip: solid body, 8 edge spots, centre inlay, bevel.
+/* The clay chip: solid body, 8 edge spots, centre inlay, bevel.
    Per-denomination colours are set via the variables below. */
 .chip {
   --size: clamp(46px, min(7vw, 8vh), 66px);
@@ -1531,7 +1531,7 @@ body[data-phase="insurance"] .controls > :not(.ins-overlay) { opacity: 0; pointe
   pointer-events: none;
 }
 
-/* Animation pace changes the physical table motion; hover feedback stays snappy. */
+/* The pace setting slows the dealing and the chips, not the hover effects. */
 body[data-animation-speed="fast"] .dealer-line { transition-duration: .23s; }
 body[data-animation-speed="fast"] .player-hand { transition-duration: .13s; }
 body[data-animation-speed="fast"] .card-inner { transition-duration: .4s; }

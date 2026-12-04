@@ -79,7 +79,7 @@ body[data-theme="bordeaux"] {
   --modal-bottom: #1b090f;
 }
 
-/* Charcoal felt under steel-grey light. */
+/* Onyx: charcoal felt. */
 body[data-theme="onyx"] {
   --page-highlight: #2a2c30;
   --page-mid: #141517;
@@ -95,7 +95,7 @@ body[data-theme="onyx"] {
   --modal-bottom: #131416;
 }
 
-/* Violet felt for a quieter, deeper room. */
+/* Amethyst: violet felt. */
 body[data-theme="amethyst"] {
   --page-highlight: #2f1d46;
   --page-mid: #150c22;

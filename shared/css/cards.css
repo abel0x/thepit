@@ -208,7 +208,7 @@ body[data-theme="amethyst"] {
 .card .br { bottom: 5px; right: 6px; transform: rotate(180deg); }
 .card.red { color: #c3262d; }
 .card.black { color: #111319; }
-/* Full pip field: authentic mirrored layouts for ace through ten. */
+/* Full pip field: the mirrored layouts of a real deck, ace through ten. */
 .pip-layout {
   position: absolute;
   inset: 13% 18%;
@@ -257,8 +257,8 @@ body[data-theme="amethyst"] {
   opacity: .12;
   box-shadow: 0 0 0 3px rgba(128,105,55,.08);
 }
-/* Locally drawn, mirrored court artwork. Each rank has its own headwear and
-   implement while sharing one restrained casino-print palette. */
+/* The court cards, drawn here and mirrored top to bottom. Each rank has its
+   own headwear and the thing it holds, all in the same few printing colours. */
 .court {
   --court-blue: #254875;
   --court-red: #a72d39;
@@ -317,7 +317,7 @@ body[data-theme="amethyst"] {
   font-weight: 700;
   text-anchor: middle;
 }
-/* Subtle sheen sweep as the hole card is revealed */
+/* A sheen crosses the hole card as it turns over. */
 .card-inner.revealing .card-face.front::before {
   content: "";
   position: absolute; inset: 0;

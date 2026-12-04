@@ -131,8 +131,8 @@
       statistics: "İstatistikler",
       baccaratTable: "Bakara masası",
       bettingAreas: "Bahis alanları",
-      shoeLabel: "Ayakkabı",
-      shoeCards: "Ayakkabıda {count} kart",
+      shoeLabel: "Sabot",
+      shoeCards: "Sabotta {count} kart",
       tableRulesLabel: "KURAL",
       boxLabel: "KOMİSYON",
       boxCreditLabel: "ALACAK",
@@ -172,7 +172,7 @@
       noWin: "Bu elde kazanç yok",
       netGain: "Net +{amount}",
       netLoss: "Net -{amount}",
-      newShoe: "Yeni ayakkabı: {count} kart yakıldı",
+      newShoe: "Yeni sabot: {count} kart yakıldı",
 
       chipsLabel: "Jeton değeri",
       undo: "Geri al",
@@ -186,8 +186,8 @@
       scoreboard: "Skor tablosu",
       beadPlate: "Boncuk tablosu",
       bigRoad: "Büyük yol",
-      roadCounts: "Bu ayakkabı: Oyuncu {player}, Banko {banker}, Beraberlik {tie}",
-      roadsEmpty: "Yeni bir ayakkabı",
+      roadCounts: "Bu sabot: Oyuncu {player}, Banko {banker}, Beraberlik {tie}",
+      roadsEmpty: "Yeni bir sabot",
 
       insufficientFunds: "Bu jeton için bakiyeniz yetersiz",
       tableLimit: "Bu bahsin masa üst sınırı: {amount}",
@@ -234,7 +234,7 @@
       statsHint: "Yalnızca eğlence için: her el bağımsızdır, skor tablosu bir sonraki sonucu daha olası ya da daha az olası yapmaz.",
 
       disclaimerPlayMoney: "Table 9 yalnızca eğlence amaçlı bir bakara simülasyonudur. Jetonlar ve bakiye nakit değeri olmayan oyun parasıdır: satın alınamaz, satılamaz, paraya ya da ödüle çevrilemez. Gerçek parayla kumar sunulmaz.",
-      disclaimerOdds: "Her kart cihazınızda, karıştırılmış sekiz desteli bir ayakkabıdan rastgele çekilir. Skor tablosu yalnızca geçmiş elleri gösterir ve bir sonraki elin olasılıklarını asla değiştirmez. Kumar sizin ya da bir yakınınız için sorun olmaya başladıysa lütfen yardım alın."
+      disclaimerOdds: "Her kart cihazınızda, karıştırılmış sekiz desteli bir sabottan rastgele çekilir. Skor tablosu yalnızca geçmiş elleri gösterir ve bir sonraki elin olasılıklarını asla değiştirmez. Kumar sizin ya da bir yakınınız için sorun olmaya başladıysa lütfen yardım alın."
     }
   });
 })((typeof window !== "undefined" ? window : globalThis).I18n);

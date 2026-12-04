@@ -112,7 +112,7 @@
       rouletteGame: "Rulet",
       rouletteSummary: "Avrupa ve Fransız kurallarıyla tek sıfırlı çark, yarış pisti ve 157 bahsin tamamı.",
       baccaratGame: "Bakara",
-      baccaratSummary: "Sekiz desteli ayakkabıdan Punto Banco: Oyuncu, Banko, Beraberlik, iki çift ve Dragon Bonus; boncuk tablosu ve büyük yol ile.",
+      baccaratSummary: "Sekiz desteli sabottan Punto Banco: Oyuncu, Banko, Beraberlik, iki çift ve Dragon Bonus; boncuk tablosu ve büyük yol ile.",
       threecardGame: "Üç Kartlı Poker",
       threecardSummary: "Krupiyeye karşı Ante ve Play, Ante Bonusu, Pair Plus ve 6 Kart Bonusu ile; her elde yeniden karıştırılan bir desteden.",
       slotGame: "Slot makinesi",

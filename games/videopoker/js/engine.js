@@ -12,16 +12,16 @@
 (function (root, factory) {
   "use strict";
 
-  var api = factory(root && root.crypto);
+  var random = typeof module === "object" && module.exports ? require("../../../shared/js/random.js") : root.PitRandom;
+  var api = factory(random.from(root && root.crypto));
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.VideoPokerEngine = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (cryptoSource) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (randomInt) {
   "use strict";
 
   var RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
   var SUITS = ["♠", "♥", "♦", "♣"];
   var SUIT_CODES = { "♠": "S", "♥": "H", "♦": "D", "♣": "C" };
-  var UINT32_RANGE = 0x100000000;
 
   // Five cards are dealt; a bet is one to five coins of one value, and the
   // values are the chips of the machine's tray.
@@ -107,23 +107,6 @@
   }
 
   /* ---------------- Randomness and the deck ---------------- */
-  // An unbiased integer in [0, n) from crypto.getRandomValues, with rejection
-  // sampling so that no value is favoured by the 2^32 range.
-  function randomInt(n, source) {
-    if (!(n >= 1) || n > UINT32_RANGE || Math.floor(n) !== n) throw new RangeError("Bad range: " + n);
-    if (typeof source === "function") {
-      var sample = source();
-      if (!(sample >= 0 && sample < 1)) throw new RangeError("Bad random source value");
-      return Math.floor(sample * n);
-    }
-    var crypto = cryptoSource;
-    if (!crypto || typeof crypto.getRandomValues !== "function") throw new Error("No secure random source");
-    var limit = UINT32_RANGE - (UINT32_RANGE % n);
-    var buffer = new Uint32Array(1);
-    do { crypto.getRandomValues(buffer); } while (buffer[0] >= limit);
-    return buffer[0] % n;
-  }
-
   function buildDeck() {
     var cards = [];
     SUITS.forEach(function (suit) {

@@ -6,6 +6,7 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 
 - Table 9 calls its shoe "sabot" in Turkish, as the other card tables do, where it had read "ayakkabı".
 - The site is packaged and published by two jobs, one after the other. Published from one job, the package was sometimes looked for a second after its upload, before GitHub showed it, and the publish failed.
+- Twelve table engines draw their random numbers from one file, `shared/js/random.js`, instead of a copy each; a test keeps it that way. Table 21 and Table 37 keep their own.
 - Comments in the source say plainly what the code does. Words of praise are gone, two comments that named files which no longer exist now name the right ones, and one that said an unfinished blackjack hand is not saved now says how it is.
 
 ## [1.0.2] - 2026-12-04

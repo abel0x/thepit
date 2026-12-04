@@ -260,7 +260,11 @@ test("cards survive being saved in their compact form", function () {
 test("random draws use the whole crypto range without bias", function () {
   var calls = 0;
   var fake = { getRandomValues: function (buffer) { buffer[0] = [4294967295, 4294967294, 7][calls++]; } };
-  var api = require("node:vm").runInNewContext(require("node:fs").readFileSync(require.resolve("../../games/baccarat/js/engine.js"), "utf8") + "\nBaccaratEngine", { crypto: fake });
+  var vm = require("node:vm");
+  var fs = require("node:fs");
+  var context = vm.createContext({ crypto: fake });
+  vm.runInContext(fs.readFileSync(require.resolve("../../shared/js/random.js"), "utf8"), context);
+  var api = vm.runInContext(fs.readFileSync(require.resolve("../../games/baccarat/js/engine.js"), "utf8") + "\nBaccaratEngine", context);
   assert.equal(api.randomInt(6), 1, "values in the incomplete top bucket are rejected");
   assert.equal(calls, 3);
   assert.throws(function () { Engine.randomInt(0); }, RangeError);

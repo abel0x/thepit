@@ -13,13 +13,13 @@
 (function (root, factory) {
   "use strict";
 
-  var api = factory(root && root.crypto);
+  var random = typeof module === "object" && module.exports ? require("../../../shared/js/random.js") : root.PitRandom;
+  var api = factory(random.from(root && root.crypto));
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.BigSixEngine = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (cryptoSource) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (randomInt) {
   "use strict";
 
-  var UINT32_RANGE = 0x100000000;
 
   // Every bet on the layout, by the symbol it stands on, and what it pays to one.
   var BETS = ["one", "two", "five", "ten", "twenty", "joker", "logo"];
@@ -39,23 +39,6 @@
   var LIMITS = { one: 5000, two: 2500, five: 1000, ten: 500, twenty: 250, joker: 125, logo: 125 };
 
   /* ---------------- The wheel ---------------- */
-  // An unbiased integer in [0, n) from crypto.getRandomValues, with rejection
-  // sampling so that no value is favoured by the 2^32 range.
-  function randomInt(n, source) {
-    if (!(n >= 1) || n > UINT32_RANGE || Math.floor(n) !== n) throw new RangeError("Bad range: " + n);
-    if (typeof source === "function") {
-      var sample = source();
-      if (!(sample >= 0 && sample < 1)) throw new RangeError("Bad random source value");
-      return Math.floor(sample * n);
-    }
-    var crypto = cryptoSource;
-    if (!crypto || typeof crypto.getRandomValues !== "function") throw new Error("No secure random source");
-    var limit = UINT32_RANGE - (UINT32_RANGE % n);
-    var buffer = new Uint32Array(1);
-    do { crypto.getRandomValues(buffer); } while (buffer[0] >= limit);
-    return buffer[0] % n;
-  }
-
   // The segment the wheel stops on, every one of the 54 as likely.
   function spin(source) {
     return randomInt(SEGMENTS.length, source);

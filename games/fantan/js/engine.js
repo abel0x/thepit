@@ -12,13 +12,13 @@
 (function (root, factory) {
   "use strict";
 
-  var api = factory(root && root.crypto);
+  var random = typeof module === "object" && module.exports ? require("../../../shared/js/random.js") : root.PitRandom;
+  var api = factory(random.from(root && root.crypto));
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.FanTanEngine = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (cryptoSource) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (randomInt) {
   "use strict";
 
-  var UINT32_RANGE = 0x100000000;
   var NUMBERS = [1, 2, 3, 4];
   // The croupier's pile holds 41 to 104 beads: sixty-four counts, sixteen of
   // them for each of the four remainders, so every number has the same chance.
@@ -72,23 +72,6 @@
   function maxBet(key) { return isBet(key) ? KINDS[kindOf(key)].limit : 0; }
 
   /* ---------------- Randomness and the beads ---------------- */
-  // An unbiased integer in [0, n) from crypto.getRandomValues, with rejection
-  // sampling so that no value is favoured by the 2^32 range.
-  function randomInt(n, source) {
-    if (!(n >= 1) || n > UINT32_RANGE || Math.floor(n) !== n) throw new RangeError("Bad range: " + n);
-    if (typeof source === "function") {
-      var sample = source();
-      if (!(sample >= 0 && sample < 1)) throw new RangeError("Bad random source value");
-      return Math.floor(sample * n);
-    }
-    var crypto = cryptoSource;
-    if (!crypto || typeof crypto.getRandomValues !== "function") throw new Error("No secure random source");
-    var limit = UINT32_RANGE - (UINT32_RANGE % n);
-    var buffer = new Uint32Array(1);
-    do { crypto.getRandomValues(buffer); } while (buffer[0] >= limit);
-    return buffer[0] % n;
-  }
-
   // What the beads leave when they are taken away four at a time: 1 to 4.
   function remainderOf(beads) {
     return ((beads - 1) % 4) + 1;

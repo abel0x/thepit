@@ -2,7 +2,7 @@
    SPDX-License-Identifier: AGPL-3.0-or-later
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
-   Sound: local wheel and chip samples with restrained Web Audio
+   Sound: local wheel and chip samples with a few Web Audio
    cues. The rolling ball is synthesized live so its pitch and
    texture follow the ball's speed. Works directly from file://.
    ========================================================= */

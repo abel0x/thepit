@@ -233,6 +233,6 @@ test("the top bar uses the Table 21 lockup and a local stateful sound icon", fun
 
   assert.match(html, /class="brand-word">TABLE<\/span><span class="brand-number"[^>]*>21<\/span>/);
   assert.match(html, /class="sound-glyph"[\s\S]*class="sound-slash"/);
-  assert.doesNotMatch(html, /🔊|🔇|Private High-Limit Table|VIP Blackjack/);
+  assert.doesNotMatch(html, /\u{1F50A}|\u{1F507}|Private High-Limit Table|VIP Blackjack/u);
   assert.match(read("../../shared/css/table.css"), /#soundToggle\[aria-pressed="false"\] \.sound-slash/);
 });

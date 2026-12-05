@@ -227,6 +227,16 @@ test("continuous integration runs the core suite without installing anything", f
   assert.match(pkg.scripts.test, /^node --test /);
 });
 
+test("Dependabot watches the workflow's actions and leaves Puppeteer to be updated by hand", function () {
+  var config = read(".github/dependabot.yml");
+  var ecosystems = config.match(/package-ecosystem: \S+/g) || [];
+  assert.deepEqual(ecosystems, ["package-ecosystem: github-actions"]);
+  assert.match(config, /interval: monthly/);
+  // A new Puppeteer would also need its allowScripts entry, and only the
+  // local browser suite tries it.
+  assert.ok(pkg.allowScripts["puppeteer@" + pkg.devDependencies.puppeteer], "allowScripts names the Puppeteer in devDependencies");
+});
+
 test("the site is published only from main and only after the core suite passes", function () {
   var workflow = read(".github/workflows/tests.yml");
   var start = workflow.indexOf("\n  package:");

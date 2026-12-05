@@ -1,0 +1,13 @@
+version: 2
+
+# Once a month, one pull request for any newer version of the actions the
+# workflow uses. Puppeteer is updated by hand: package.json names its version
+# twice, and the browser suite that would try a new one only runs locally.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

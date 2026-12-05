@@ -5,6 +5,7 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 ## [Unreleased]
 
 - Table 21 and Table 37 draw from `shared/js/random.js` too, so all fourteen engines share one random source and Table 21 shuffles with the shared shuffle. Where a browser has no `crypto.getRandomValues`, these two tables no longer fall back to `Math.random`: like the other twelve, they refuse to deal or spin.
+- Dependabot opens one pull request a month when the actions in the workflow have newer versions. Puppeteer is still updated by hand, since its version is named twice in `package.json` and only the local browser suite would try a new one.
 
 ## [1.0.3] - 2026-12-05
 

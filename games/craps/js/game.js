@@ -424,9 +424,16 @@
     }
   }
 
+  // The dice last shown, named again whenever the language changes.
+  var shownDice = null;
   function showDice(dice) {
+    shownDice = dice;
     el.dice.querySelectorAll(".die").forEach(function (die, index) { die.setAttribute("data-face", String(dice[index])); });
-    el.dice.setAttribute("aria-label", t("diceLabel", { first: dice[0], second: dice[1] }));
+    nameDice();
+  }
+
+  function nameDice() {
+    el.dice.setAttribute("aria-label", shownDice ? t("diceLabel", { first: shownDice[0], second: shownDice[1] }) : t("diceWaiting"));
   }
 
   function renderHistory() {
@@ -977,6 +984,9 @@
   /* ---------------- Start ---------------- */
   function translateAll() {
     I18n.apply(document);
+    nameDice();
+    Chips.nameTray(el.chipTray, I18n.locale());
+    renderLimits();
     applyLanguageUI();
     applySoundUI();
     renderNames();

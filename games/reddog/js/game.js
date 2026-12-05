@@ -1036,6 +1036,8 @@
   /* ---------------- Start ---------------- */
   function translateAll() {
     I18n.apply(document);
+    Chips.nameTray(el.chipTray, I18n.locale());
+    renderLimits();
     applyLanguageUI();
     applySoundUI();
     renderBanner();

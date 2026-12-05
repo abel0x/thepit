@@ -256,7 +256,10 @@
 
   function onChange(fn) { listeners.push(fn); }
   function get() { return current; }
-  function locale() { return current === "tr" ? "tr-TR" : "en-US"; }
+  // The locale each language writes its numbers and dates in. A language
+  // added to the dictionaries needs its line here too; a test checks it.
+  var LOCALES = { en: "en-US", tr: "tr-TR" };
+  function locale() { return LOCALES[current] || LOCALES[DEFAULT_LANG]; }
 
   // A share written the way the language writes it: 97.11% in English and
   // %97,11 in Turkish, the sign before the number. fraction is the share

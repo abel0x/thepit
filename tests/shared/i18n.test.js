@@ -201,3 +201,49 @@ test("in Turkish a shown word in capitals still counts as said", function () {
   var small = el("spot", [el("spot-name", [text("Küçük")]), el("spot-pay", [text("1'E 1")])]);
   assert.equal(I18n.labelFor(small, ["KÜÇÜK", "Bahis: $0"]), "Küçük 1'E 1. Bahis: $0");
 });
+
+// A third language must not fall back to another language's numbers, nor be
+// missing from a page's language buttons.
+var ALL_PAGES = ["index.html"].concat(fs.readdirSync(path.join(root, "games")).map(function (id) { return "games/" + id + "/index.html"; }));
+
+test("every language writes its numbers in a locale of its own", function () {
+  var I18n = bare(null);
+  var seen = {};
+  I18n.available.forEach(function (lang) {
+    I18n.setLanguage(lang);
+    var locale = I18n.locale();
+    assert.equal(Intl.NumberFormat.supportedLocalesOf([locale]).length, 1, lang + ": " + locale);
+    assert.equal(locale.split("-")[0], lang, lang + " is written in " + locale);
+    assert.ok(!seen[locale], locale + " is used twice");
+    seen[locale] = true;
+  });
+});
+
+test("only the language engine chooses a locale", function () {
+  var dirs = ["shared/js", "lobby/js"].concat(fs.readdirSync(path.join(root, "games")).map(function (id) { return "games/" + id + "/js"; }));
+  dirs.forEach(function (dir) {
+    fs.readdirSync(path.join(root, dir)).filter(function (file) { return /\.js$/.test(file); }).forEach(function (file) {
+      var where = dir + "/" + file;
+      if (where === "shared/js/i18n.js") return;
+      var source = fs.readFileSync(path.join(root, where), "utf8");
+      assert.doesNotMatch(source, /["'][a-z]{2}-[A-Z]{2}["']/, where + " names a locale");
+      assert.doesNotMatch(source, /I18n\.get\(\)\s*===?\s*["']/, where + " branches on one language");
+    });
+  });
+});
+
+test("every page offers a button for every language, marked with its language", function () {
+  var languages = Array.from(bare(null).available);
+  assert.equal(ALL_PAGES.length, 15);
+  ALL_PAGES.forEach(function (page) {
+    var html = fs.readFileSync(path.join(root, page), "utf8");
+    ["data-lang", "data-set-lang"].forEach(function (attr) {
+      var offered = (html.match(new RegExp("<button[^>]*\\b" + attr + '="[^"]*"[^>]*>', "g")) || []).map(function (tag) {
+        var lang = tag.match(new RegExp(attr + '="([^"]*)"'))[1];
+        assert.match(tag, new RegExp('\\blang="' + lang + '"'), page + ": " + tag);
+        return lang;
+      });
+      assert.deepEqual(offered.slice().sort(), languages.slice().sort(), page + " " + attr);
+    });
+  });
+});

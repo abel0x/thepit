@@ -2,6 +2,14 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- A page switched to Turkish now reads exactly as one opened in Turkish, and the other way round. Eleven tables kept their table maximum in the English number format ("$5,000" where Turkish writes "$5.000"), Poker 11, Slot 5 and Drop 16 kept the balance and the last win in it, and Table 21's chips kept their English hint about the largest safe wager.
+- Screen readers hear the dice of Table 7 and Table 18 and the wheel of Wheel 54 in the page's language. Before the first roll or spin they were named in English on a Turkish page, and after a roll or a spin they kept the language it happened in.
+- Every chip is named with its whole amount, written the way the page's language writes it, so "1K" is read as "1K: $1,000" in English and "1K: $1.000" in Turkish. The names were fixed in English and read "$1,000" on a Turkish page.
+- The language engine keeps the locale of each language in one table, and Table 21 reads it from there instead of choosing between two languages itself. Tests check that each language has a locale of its own, that no other file chooses one, and that every page offers a button for each language.
+- A new browser suite opens every page in each language and switches it to each other one. A switched page must read word for word as the same page opened in that language, no phrase of two or more words may stay in English unless the language's own words keep it, as names of games and bets do, and nothing may appear in the console.
+
 ## [1.0.5] - 2026-12-05
 
 Three accessibility faults that only showed on some screens or in some dialogs, found by checking every page at six sizes in both languages, are fixed.

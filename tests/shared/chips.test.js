@@ -98,3 +98,30 @@ test("a tray reads its values from the page and skips All-in", function () {
   var tray = { querySelectorAll: function () { return chips; } };
   assert.deepEqual(Chips.trayValues(tray), [5, 25]);
 });
+
+test("a chip is named with the whole amount, written the way the page's language writes it", function () {
+  assert.equal(Chips.chipName(25, "en-US"), "$25");
+  assert.equal(Chips.chipName(1000, "en-US"), "1K: $1,000");
+  assert.equal(Chips.chipName(5000, "tr-TR"), "5K: $5.000");
+  assert.equal(Chips.chipName(25000, "tr-TR", ""), "25K: 25.000");
+  var chips = [5, 1000, "allin"].map(function (value) {
+    var attributes = { "data-value": String(value), "aria-label": "All in" };
+    return { getAttribute: function (name) { return attributes[name]; }, setAttribute: function (name, text) { attributes[name] = text; }, attributes: attributes };
+  });
+  Chips.nameTray({ querySelectorAll: function () { return chips; } }, "tr-TR");
+  assert.deepEqual(chips.map(function (chip) { return chip.attributes["aria-label"]; }), ["$5", "1K: $1.000", "All in"]);
+});
+
+test("every table names its chips again whenever the language changes, and the page starts with those names", function () {
+  Object.keys(Pit.TABLES).forEach(function (id) {
+    var html = fs.readFileSync(path.join(__dirname, "../../games/" + id + "/index.html"), "utf8");
+    var game = fs.readFileSync(path.join(__dirname, "../../games/" + id + "/js/game.js"), "utf8");
+    var sign = id === "blackjack" ? "" : "$";
+    assert.match(game, /Chips\.nameTray\(.*I18n\.locale\(\)/, id);
+    (html.match(/<button class="chip chip-\w+"[^>]*>/g) || []).forEach(function (tag) {
+      var value = tag.match(/data-value="(\w+)"/)[1];
+      if (value === "allin") return;
+      assert.match(tag, new RegExp('aria-label="' + Chips.chipName(Number(value), "en-US", sign).replace(/\$/g, "\\$") + '"'), id + ": " + tag);
+    });
+  });
+});

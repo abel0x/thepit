@@ -215,7 +215,7 @@ test("every browser suite keeps the evidence of a failed scene", function () {
   // when it happened; see tests/browser/evidence.cjs.
   var suites = fs.readdirSync(path.join(root, "tests/browser")).filter(function (file) { return /\.spec\.cjs$/.test(file); });
   assert.deepEqual(suites.map(function (file) { return file.replace(/\.spec\.cjs$/, ""); }).sort(),
-    ["pit"].concat(Object.keys(Pit.TABLES)).sort(), "one suite for the lobby and one per table");
+    ["pit", "language"].concat(Object.keys(Pit.TABLES)).sort(), "one suite for the lobby, one for the languages and one per table");
   suites.forEach(function (file) {
     var source = read("tests/browser/" + file);
     assert.match(source, /\nconst evidence = require\("\.\/evidence\.cjs"\);\n/, file);

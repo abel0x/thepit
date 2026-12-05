@@ -336,10 +336,18 @@
     return next;
   }
 
+  // The segment the wheel last stopped on, named again whenever the
+  // language changes.
+  var shownSegment = null;
+  function nameWheel() {
+    el.wheel.setAttribute("aria-label", shownSegment == null ? t("wheelWaiting") : t("wheelLabel", { symbol: betName(Engine.symbolAt(shownSegment)) }));
+  }
+
   function showSegment(segment) {
     state.rotation = rotationFor(segment, 0);
     setRotation(state.rotation, 0);
-    el.wheel.setAttribute("aria-label", t("wheelLabel", { symbol: betName(Engine.symbolAt(segment)) }));
+    shownSegment = segment;
+    nameWheel();
     el.rotor.querySelectorAll(".wedge.landed").forEach(function (node) { node.classList.remove("landed"); });
   }
 
@@ -510,7 +518,8 @@
       Sound.chip(1);
     }
     await wait(seconds * 1000 * (1 - waited));
-    el.wheel.setAttribute("aria-label", t("wheelLabel", { symbol: betName(Engine.symbolAt(segment)) }));
+    shownSegment = segment;
+    nameWheel();
     var wedge = el.rotor.querySelector('.wedge[data-segment="' + segment + '"]');
     if (wedge) wedge.classList.add("landed");
     Sound.chip(3);
@@ -881,6 +890,9 @@
   /* ---------------- Start ---------------- */
   function translateAll() {
     I18n.apply(document);
+    nameWheel();
+    Chips.nameTray(el.chipTray, I18n.locale());
+    renderLimits();
     applyLanguageUI();
     applySoundUI();
     renderPays();

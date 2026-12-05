@@ -299,7 +299,7 @@
 
   /* ---------------- Helpers ---------------- */
   var t = function (k, p) { return I18n.t(k, p); };
-  function fmt(n) { return n.toLocaleString(I18n.get() === "tr" ? "tr-TR" : "en-US"); }
+  function fmt(n) { return n.toLocaleString(I18n.locale()); }
   function wagerLimit() {
     // The account itself can retain every safe integer. Only new wagers are
     // restricted when there is insufficient headroom for a winning return.
@@ -2282,6 +2282,7 @@
     I18n.apply(document);
     syncLangButtons();
     Chips.decorateTray($("chipTray"));
+    Chips.nameTray($("chipTray"), I18n.locale(), "");
 
     // Sound preference
     var soundOn = load(KEYS.sound, true);
@@ -2362,6 +2363,8 @@
     I18n.onChange(function () {
       syncLangButtons();
       applySettingsUI();
+      Chips.nameTray($("chipTray"), I18n.locale(), "");
+      updateControls();
       // re-render dynamic text that isn't data-i18n bound
       if (!state.pendingPayoutVisual) renderBankroll(true);
       else el.bankroll.textContent = fmt(bankrollShown);

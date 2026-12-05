@@ -397,9 +397,18 @@
   }
 
   /* ---------------- Rendering ---------------- */
+  // The amounts on show, which can trail the account while a payout plays
+  // out; a language change writes these again rather than the account's.
+  var shownMoney = null;
   function renderBankroll() {
-    el.bankroll.textContent = fmt(state.bankroll);
-    el.lastWin.textContent = fmt(state.lastWin);
+    shownMoney = { bankroll: state.bankroll, lastWin: state.lastWin };
+    paintBankroll();
+  }
+
+  function paintBankroll() {
+    if (!shownMoney) return;
+    el.bankroll.textContent = fmt(shownMoney.bankroll);
+    el.lastWin.textContent = fmt(shownMoney.lastWin);
   }
 
   function flashBalance() {
@@ -930,6 +939,9 @@
   /* ---------------- Start ---------------- */
   function translateAll() {
     I18n.apply(document);
+    paintBankroll();
+    Chips.nameTray(el.chipTray, I18n.locale());
+    renderLimits();
     applyLanguageUI();
     applySoundUI();
     renderBanner();

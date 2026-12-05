@@ -183,6 +183,25 @@
     });
   }
 
+  // A chip's name for a screen reader: the whole amount written the way the
+  // page's language writes it, after what the face prints when the face
+  // shortens it ("25" is "$25", "1K" is "1K: $1,000" or "1K: $1.000"). The
+  // sign defaults to "$"; Table 21 passes "", as it prints amounts bare.
+  function chipName(value, locale, sign) {
+    value = Number(value);
+    var amount = (sign == null ? "$" : sign) + value.toLocaleString(locale);
+    var printed = label(value);
+    return printed === String(value) ? amount : printed + ": " + amount;
+  }
+
+  // Names every chip of a tray in the page's language; All-in keeps its word.
+  function nameTray(tray, locale, sign) {
+    tray.querySelectorAll(".chip[data-value]").forEach(function (chip) {
+      var value = Number(chip.getAttribute("data-value"));
+      if (value > 0) chip.setAttribute("aria-label", chipName(value, locale, sign));
+    });
+  }
+
   // A stake on a crowded layout: one column of chips, the largest on top
   // carrying the total, with up to four more underneath.
   var STACK_DEPTH = 5;
@@ -219,6 +238,8 @@
     cylinder: cylinder,
     trayValues: trayValues,
     decorateTray: decorateTray,
+    chipName: chipName,
+    nameTray: nameTray,
     stack: stack
   };
 });

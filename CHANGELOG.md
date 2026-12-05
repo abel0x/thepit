@@ -2,7 +2,9 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.6] - 2026-12-05
+
+A page switched to the other language now reads exactly like one opened in it, chips are named in the page's number format, and a new browser suite checks every page in both directions.
 
 - A page switched to Turkish now reads exactly as one opened in Turkish, and the other way round. Eleven tables kept their table maximum in the English number format ("$5,000" where Turkish writes "$5.000"), Poker 11, Slot 5 and Drop 16 kept the balance and the last win in it, and Table 21's chips kept their English hint about the largest safe wager.
 - Screen readers hear the dice of Table 7 and Table 18 and the wheel of Wheel 54 in the page's language. Before the first roll or spin they were named in English on a Turkish page, and after a roll or a spin they kept the language it happened in.
@@ -100,6 +102,7 @@ The first release of the pit: nine tables, a money wheel, a slot machine, a vide
 - Keno 80, a keno machine: mark 1 to 10 of 80 numbers or quick pick, twenty balls drawn one by one, a pay table for every count of marks with its exact return, and a game left unfinished settled with the same balls. One ticket plays 1, 5, 10 or 20 draws in a row, every draw paid for, drawn and saved before the first ball, and the lot paid together.
 - Drop 16, a peg board machine: balls bounce down 8, 12 or 16 rows of pegs into slots that pay up to 1000 times the bet, under three risks with pay tables of its own and returns from 96.88% to 97.25% counted over every way down, with 1, 5, 10 or 20 balls a drop, all saved before the first one falls.
 
+[1.0.6]: https://github.com/abel0x/thepit/releases/tag/v1.0.6
 [1.0.5]: https://github.com/abel0x/thepit/releases/tag/v1.0.5
 [1.0.4]: https://github.com/abel0x/thepit/releases/tag/v1.0.4
 [1.0.3]: https://github.com/abel0x/thepit/releases/tag/v1.0.3

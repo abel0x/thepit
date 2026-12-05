@@ -214,6 +214,16 @@ test("language change during card collection preserves the discard animation", {
   });
 });
 
+test("a dealer line that has faded is not written again when the language changes", async () => {
+  await scene({}, async page => {
+    await page.waitForFunction(() => document.querySelector("#dealerLine.show"));
+    await page.waitForFunction(() => !document.querySelector("#dealerLine").textContent, { timeout: 6000 });
+    assert.equal(await page.$eval("#dealerLine", node => node.getAttribute("data-i18n-pick")), null);
+    await page.click('[data-lang="tr"]');
+    assert.equal(await page.$eval("#dealerLine", node => node.textContent), "");
+  });
+});
+
 test("a language change while the bankroll counts up cannot rewind the balance", async () => {
   await scene({}, async page => {
     await page.click("#settingsBtn");
@@ -474,6 +484,11 @@ test("four split hands fit the shortest landscape table and remain playable", as
       await page.click("#btnSplit");
       await page.waitForFunction(n => document.querySelectorAll(".player-hand").length === n && !document.querySelector("#btnStand").disabled, {}, count);
     }
+    // The banner fades out of the way of split rows. Where reduced motion
+    // cannot be asked for, as in Firefox, the fade runs: measure once it ends.
+    await page.evaluate(() => Promise.all(document.getAnimations()
+      .filter(animation => animation.effect && animation.effect.getComputedTiming().endTime !== Infinity)
+      .map(animation => animation.finished.catch(() => {}))));
     const clipped = await page.evaluate(() => {
       const felt = document.querySelector(".table-felt").getBoundingClientRect();
       return [...document.querySelectorAll(".card, .hand-tag, .hand-wager")].filter(node => {

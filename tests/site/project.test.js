@@ -131,6 +131,22 @@ test("every header cell of every table on every page has words for a screen read
   });
 });
 
+// Two faults the W3C validator found and the page's own scripts hid: a label
+// may name one control only, and a radio says whether it is chosen before
+// any script runs.
+test("every label names one control and every radio says whether it is chosen", function () {
+  PAGES.forEach(function (page) {
+    var html = read(page);
+    (html.match(/<label\b[^>]*>[\s\S]*?<\/label>/g) || []).forEach(function (label) {
+      var controls = label.match(/<(?:input|select|textarea|button|meter|output|progress)\b/g) || [];
+      assert.ok(controls.length <= 1, page + ": " + label.slice(0, 120));
+    });
+    (html.match(/<[^>]*\brole="radio"[^>]*>/g) || []).forEach(function (radio) {
+      assert.match(radio, /\baria-checked="(?:true|false)"/, page + ": " + radio);
+    });
+  });
+});
+
 test("GitHub Pages serves the files as they are, with a matching link preview", function () {
   assert.ok(fs.existsSync(path.join(root, ".nojekyll")), "without .nojekyll Pages runs the site through Jekyll");
   var homepage = pkg.homepage;

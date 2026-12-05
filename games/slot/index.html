@@ -306,28 +306,28 @@
         <div class="setting-row">
           <span class="setting-label" id="autoSpinsLabel" data-i18n="autoSpins">Spins</span>
           <div class="seg" role="radiogroup" aria-labelledby="autoSpinsLabel" data-auto="autoSpins">
-            <button class="seg-btn" data-value="10" type="button" role="radio">10</button>
-            <button class="seg-btn" data-value="25" type="button" role="radio">25</button>
-            <button class="seg-btn" data-value="50" type="button" role="radio">50</button>
-            <button class="seg-btn" data-value="100" type="button" role="radio">100</button>
+            <button class="seg-btn" data-value="10" type="button" role="radio" aria-checked="false" tabindex="-1">10</button>
+            <button class="seg-btn" data-value="25" type="button" role="radio" aria-checked="true">25</button>
+            <button class="seg-btn" data-value="50" type="button" role="radio" aria-checked="false" tabindex="-1">50</button>
+            <button class="seg-btn" data-value="100" type="button" role="radio" aria-checked="false" tabindex="-1">100</button>
           </div>
         </div>
         <div class="setting-row">
           <span class="setting-label" id="autoLossLabel" data-i18n="autoLoss">Stop after losing</span>
           <div class="seg" role="radiogroup" aria-labelledby="autoLossLabel" data-auto="autoLoss">
-            <button class="seg-btn" data-value="0" type="button" role="radio" data-i18n="autoNoLimit">No limit</button>
-            <button class="seg-btn" data-value="10" type="button" role="radio">10×</button>
-            <button class="seg-btn" data-value="25" type="button" role="radio">25×</button>
-            <button class="seg-btn" data-value="50" type="button" role="radio">50×</button>
+            <button class="seg-btn" data-value="0" type="button" role="radio" aria-checked="false" tabindex="-1" data-i18n="autoNoLimit">No limit</button>
+            <button class="seg-btn" data-value="10" type="button" role="radio" aria-checked="false" tabindex="-1">10×</button>
+            <button class="seg-btn" data-value="25" type="button" role="radio" aria-checked="true">25×</button>
+            <button class="seg-btn" data-value="50" type="button" role="radio" aria-checked="false" tabindex="-1">50×</button>
           </div>
         </div>
         <div class="setting-row">
           <span class="setting-label" id="autoWinLabel" data-i18n="autoWin">Stop on a win of</span>
           <div class="seg" role="radiogroup" aria-labelledby="autoWinLabel" data-auto="autoWin">
-            <button class="seg-btn" data-value="0" type="button" role="radio" data-i18n="autoNoLimit">No limit</button>
-            <button class="seg-btn" data-value="20" type="button" role="radio">20×</button>
-            <button class="seg-btn" data-value="50" type="button" role="radio">50×</button>
-            <button class="seg-btn" data-value="100" type="button" role="radio">100×</button>
+            <button class="seg-btn" data-value="0" type="button" role="radio" aria-checked="false" tabindex="-1" data-i18n="autoNoLimit">No limit</button>
+            <button class="seg-btn" data-value="20" type="button" role="radio" aria-checked="false" tabindex="-1">20×</button>
+            <button class="seg-btn" data-value="50" type="button" role="radio" aria-checked="true">50×</button>
+            <button class="seg-btn" data-value="100" type="button" role="radio" aria-checked="false" tabindex="-1">100×</button>
           </div>
         </div>
         <div class="setting-row">
@@ -415,19 +415,19 @@
           </div>
           <div class="audio-mixer" id="soundMixer" role="group" aria-label="Sound levels" data-i18n-aria-label="soundMixer">
             <label class="volume-control">
-              <span class="volume-head"><span id="soundMasterLabel" data-i18n="masterVolume">Master</span><output id="soundMasterValue" for="soundMaster">100%</output></span>
+              <span class="volume-head"><span id="soundMasterLabel" data-i18n="masterVolume">Master</span><span class="volume-value" id="soundMasterValue">100%</span></span>
               <input class="volume-slider" id="soundMaster" data-sound-level="master" type="range" min="0" max="100" step="5" value="100" aria-labelledby="soundMasterLabel" aria-valuetext="100%" />
             </label>
             <label class="volume-control">
-              <span class="volume-head"><span id="soundCardsLabel" data-i18n="cardVolume">Reels</span><output id="soundCardsValue" for="soundCards">100%</output></span>
+              <span class="volume-head"><span id="soundCardsLabel" data-i18n="cardVolume">Reels</span><span class="volume-value" id="soundCardsValue">100%</span></span>
               <input class="volume-slider" id="soundCards" data-sound-level="cards" type="range" min="0" max="100" step="5" value="100" aria-labelledby="soundCardsLabel" aria-valuetext="100%" />
             </label>
             <label class="volume-control">
-              <span class="volume-head"><span id="soundChipsLabel" data-i18n="chipVolume">Chips</span><output id="soundChipsValue" for="soundChips">100%</output></span>
+              <span class="volume-head"><span id="soundChipsLabel" data-i18n="chipVolume">Chips</span><span class="volume-value" id="soundChipsValue">100%</span></span>
               <input class="volume-slider" id="soundChips" data-sound-level="chips" type="range" min="0" max="100" step="5" value="100" aria-labelledby="soundChipsLabel" aria-valuetext="100%" />
             </label>
             <label class="volume-control">
-              <span class="volume-head"><span id="soundTableLabel" data-i18n="tableVolume">Machine cues</span><output id="soundTableValue" for="soundTable">100%</output></span>
+              <span class="volume-head"><span id="soundTableLabel" data-i18n="tableVolume">Machine cues</span><span class="volume-value" id="soundTableValue">100%</span></span>
               <input class="volume-slider" id="soundTable" data-sound-level="table" type="range" min="0" max="100" step="5" value="100" aria-labelledby="soundTableLabel" aria-valuetext="100%" />
             </label>
           </div>

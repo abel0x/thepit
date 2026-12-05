@@ -373,7 +373,15 @@
   }
   function dealerQuiet() {
     clearTimeout(dealerTimer);
-    if (el.dealerLine) el.dealerLine.classList.remove("show");
+    if (!el.dealerLine) return;
+    el.dealerLine.classList.remove("show");
+    // Once the line has faded it is gone, so a change of language has nothing
+    // to write again, and a screen reader nothing to read twice. The slowest
+    // fade takes .47 s.
+    dealerTimer = setTimeout(function () {
+      el.dealerLine.textContent = "";
+      el.dealerLine.removeAttribute("data-i18n-pick");
+    }, 600);
   }
 
   // Big centered outcome splash (BLACKJACK / WIN / PUSH / BUST / LOSE) with the

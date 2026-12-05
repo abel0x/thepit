@@ -2,6 +2,12 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- Every page passes the W3C HTML validator without an error. The sound sliders of the fourteen tables each sat in a label together with the box that shows their level, and a label may name only one control; the level is now plain text beside the slider, which still says its level to a screen reader. Slot 5's autoplay choices said whether they were chosen only once the dialog opened; the page now says it from the start. A test keeps both faults out of every page.
+- On Table 21 a line from the dealer is gone once it has faded. A change of language used to write the faded line again in the new language, and a screen reader could read it a second time.
+- Table 21's test of four split hands on the shortest landscape screen waits for the banner to finish fading before it measures. In Firefox, where the test cannot ask for reduced motion, it sometimes measured the banner halfway through its fade and failed.
+
 ## [1.0.6] - 2026-12-05
 
 A page switched to the other language now reads exactly like one opened in it, chips are named in the page's number format, and a new browser suite checks every page in both directions.

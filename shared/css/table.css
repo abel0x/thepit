@@ -440,7 +440,7 @@ body {
   font-size: 11px;
   line-height: 1.2;
 }
-.volume-head output { flex: 0 0 auto; color: var(--gold-bright); font-size: 10px; font-variant-numeric: tabular-nums; }
+.volume-head .volume-value { flex: 0 0 auto; color: var(--gold-bright); font-size: 10px; font-variant-numeric: tabular-nums; }
 .volume-slider {
   --fill: 100%;
   width: 100%;

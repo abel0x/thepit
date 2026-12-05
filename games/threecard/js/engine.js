@@ -14,10 +14,10 @@
   "use strict";
 
   var random = typeof module === "object" && module.exports ? require("../../../shared/js/random.js") : root.PitRandom;
-  var api = factory(random.from(root && root.crypto));
+  var api = factory(random.from(root && root.crypto), random.shuffle);
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.ThreeCardEngine = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (randomInt) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (randomInt, shuffle) {
   "use strict";
 
   var RANKS = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"];
@@ -85,14 +85,7 @@
 
   // One deck, shuffled again for every hand (Fisher-Yates).
   function newDeck(source) {
-    var cards = buildDeck();
-    for (var i = cards.length - 1; i > 0; i--) {
-      var j = randomInt(i + 1, source);
-      var swap = cards[i];
-      cards[i] = cards[j];
-      cards[j] = swap;
-    }
-    return cards;
+    return shuffle(buildDeck(), randomInt, source);
   }
 
   // Deals one card at a time, the player first: player, dealer, player,

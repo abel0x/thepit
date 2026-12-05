@@ -3,9 +3,10 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
    ThePit: the random numbers the tables draw
-   Every engine but those of Table 21 and Table 37, which brought their
-   own from their first projects, takes its draws from here. Loaded
-   before the engine on each page; the engines require it in Node.
+   Every table engine takes its draws and its shuffle from here, except
+   those of Table 21 and Table 37, which began as projects of their own
+   and keep the draws they came with. Loaded before the engine on each
+   page; the engines require it in Node.
    Exposed as window.PitRandom and CommonJS.
    ========================================================= */
 (function (root, factory) {
@@ -40,5 +41,16 @@
     };
   }
 
-  return { from: from, UINT32_RANGE: UINT32_RANGE };
+  // Fisher-Yates, in place: every order of the items is equally likely.
+  function shuffle(items, randomInt, source) {
+    for (var i = items.length - 1; i > 0; i--) {
+      var j = randomInt(i + 1, source);
+      var swap = items[i];
+      items[i] = items[j];
+      items[j] = swap;
+    }
+    return items;
+  }
+
+  return { from: from, shuffle: shuffle, UINT32_RANGE: UINT32_RANGE };
 });

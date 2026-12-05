@@ -11,10 +11,10 @@
   "use strict";
 
   var random = typeof module === "object" && module.exports ? require("../../../shared/js/random.js") : root.PitRandom;
-  var api = factory(random.from(root && root.crypto));
+  var api = factory(random.from(root && root.crypto), random.shuffle);
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.BaccaratEngine = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (randomInt) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (randomInt, shuffle) {
   "use strict";
 
   var RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
@@ -74,17 +74,6 @@
   }
 
   /* ---------------- Randomness and the shoe ---------------- */
-  // Fisher-Yates, in place.
-  function shuffle(cards, source) {
-    for (var i = cards.length - 1; i > 0; i--) {
-      var j = randomInt(i + 1, source);
-      var swap = cards[i];
-      cards[i] = cards[j];
-      cards[j] = swap;
-    }
-    return cards;
-  }
-
   function buildShoe(decks) {
     var cards = [];
     for (var d = 0; d < (decks || DECKS); d++) {
@@ -98,7 +87,7 @@
   // A fresh, shuffled shoe. The first card is turned over and as many cards
   // as it counts (ten for a ten or a court card) are burned with it.
   function newShoe(source, decks) {
-    var cards = shuffle(buildShoe(decks), source);
+    var cards = shuffle(buildShoe(decks), randomInt, source);
     var first = cards.shift();
     var count = value(first) || 10;
     var burned = [first].concat(cards.splice(0, count));
@@ -370,7 +359,6 @@
     isNatural: isNatural,
     isPair: isPair,
     randomInt: randomInt,
-    shuffle: shuffle,
     buildShoe: buildShoe,
     newShoe: newShoe,
     needsNewShoe: needsNewShoe,

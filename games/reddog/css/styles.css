@@ -563,7 +563,7 @@ body[data-animation-speed="cinematic"] .lane .card.deal-ready { animation-durati
   .bet-total { min-width: 0; }
   .bet-total .last-win { display: none; }
   .bet-actions { gap: 4px; }
-  .btn-tool span { display: none; }
+  .btn-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .deal-btn { min-width: 84px; padding: 0 14px; }
   .fold-btn { min-width: 72px; padding: 0 10px; }
   .rank-ladder li { font-size: 10px; border-radius: 4px; }
@@ -607,7 +607,7 @@ body[data-animation-speed="cinematic"] .lane .card.deal-ready { animation-durati
   .action-row { width: auto; gap: 8px; }
   .bet-actions { gap: 4px; }
   .btn-tool { min-width: 0; padding: 6px 7px; }
-  .btn-tool span { display: none; }
+  .btn-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   /* The stake stands on the felt; here only its amount is repeated. */
   .bet-total { min-width: 0; }
   .bet-total small { display: none; }

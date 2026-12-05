@@ -425,7 +425,7 @@
   .bet-total { min-width: 0; }
   .bet-total .last-win { display: none; }
   .bet-actions { gap: 4px; }
-  .btn-tool span { display: none; }
+  .btn-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .deal-btn { min-width: 84px; padding: 0 14px; }
   .meter-item { min-width: 52px; padding-inline: 7px; }
 }
@@ -458,7 +458,7 @@
   .action-row { gap: 8px; }
   .bet-actions { gap: 4px; }
   .btn-tool { min-width: 0; padding: 6px 7px; }
-  .btn-tool span { display: none; }
+  .btn-tool span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .bet-total { min-width: 0; }
   .races-picker .seg-btn { padding-inline: 6px; }
   .deal-btn { padding-inline: 12px; }

@@ -10,11 +10,12 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
+const { createRequire } = require("node:module");
 const root = path.resolve(__dirname, "../../games/blackjack");
 const source = file => fs.readFileSync(path.join(root, file), "utf8");
 
 function engine(crypto) {
-  const context = { module: { exports: {} }, crypto };
+  const context = { module: { exports: {} }, require: createRequire(path.join(root, "js/engine.js")), crypto };
   vm.runInNewContext(source("js/engine.js"), context);
   return context.module.exports;
 }
@@ -34,16 +35,21 @@ test("crypto sampling accepts the complete uint32 range", () => {
 });
 
 for (const [sample, expected] of [[0, 0], [0.25, 13], [0.5, 26], [0.9999999999, 51]]) {
-  test("non-crypto fallback bucket for " + sample, () => {
+  test("a given source puts " + sample + " in its bucket", () => {
     assert.equal(engine(undefined).randInt(52, () => sample), expected);
   });
 }
 
 for (const sample of [-0.01, 1, Infinity, NaN, "invalid"]) {
-  test("non-crypto fallback rejects " + String(sample), () => {
+  test("a given source may not return " + String(sample), () => {
     assert.throws(() => engine(undefined).randInt(52, () => sample), /random source/);
   });
 }
+
+test("without crypto and without a given source there is no draw at all", () => {
+  assert.throws(() => engine(undefined).randInt(52), /No secure random source/);
+  assert.throws(() => engine(undefined).shuffle(["A", "2"]), /No secure random source/);
+});
 
 test("all Fisher-Yates choices produce each three-card permutation once", () => {
   const api = engine(undefined);

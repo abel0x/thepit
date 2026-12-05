@@ -10,10 +10,11 @@
 (function (root, factory) {
   "use strict";
 
-  var api = factory(root && root.crypto);
+  var random = typeof module === "object" && module.exports ? require("../../../shared/js/random.js") : root.PitRandom;
+  var api = factory(random.from(root && root.crypto));
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.RouletteEngine = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (cryptoSource) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (randomInt) {
   "use strict";
 
   // Clockwise pocket order of a European single-zero wheel.
@@ -21,7 +22,6 @@
     5, 24, 16, 33, 1, 20, 14, 31, 9, 22, 18, 29, 7, 28, 12, 35, 3, 26];
   var POCKETS = WHEEL.length;
   var RED_NUMBERS = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
-  var UINT32_RANGE = 0x100000000;
 
   // Profit paid per unit staked, i.e. "35 to 1".
   var PAYOUTS = {
@@ -292,33 +292,9 @@
   }
 
   /* ---------------- Randomness ---------------- */
-  function randomInt(maxExclusive, fallbackRandom) {
-    maxExclusive = Math.floor(Number(maxExclusive));
-    if (!isFinite(maxExclusive) || maxExclusive <= 0 || maxExclusive > UINT32_RANGE) {
-      throw new RangeError("maxExclusive must be between 1 and 2^32");
-    }
-    if (cryptoSource && typeof cryptoSource.getRandomValues === "function") {
-      // Rejection sampling keeps every outcome exactly equiprobable.
-      var limit = Math.floor(UINT32_RANGE / maxExclusive) * maxExclusive;
-      var buffer = new Uint32Array(1);
-      var value;
-      do {
-        cryptoSource.getRandomValues(buffer);
-        value = buffer[0];
-      } while (value >= limit);
-      return value % maxExclusive;
-    }
-    var random = typeof fallbackRandom === "function" ? fallbackRandom : Math.random;
-    var sample = Number(random());
-    if (!isFinite(sample) || sample < 0 || sample >= 1) {
-      throw new RangeError("random source must return a number from 0 up to, but not including, 1");
-    }
-    return Math.floor(sample * maxExclusive);
-  }
-
   // The winning number. The wheel animation is choreographed to land on it.
-  function spin(fallbackRandom) {
-    return WHEEL[randomInt(POCKETS, fallbackRandom)];
+  function spin(source) {
+    return WHEEL[randomInt(POCKETS, source)];
   }
 
   /* ---------------- History statistics ---------------- */

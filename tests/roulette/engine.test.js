@@ -176,12 +176,13 @@ test("spin results are uniform over 37 pockets", function () {
   assert.ok(chi < 76, "chi-square " + chi.toFixed(1));
 });
 
-test("a fallback random source must stay in [0, 1)", function () {
+test("a given random source must stay in [0, 1), and none means no spin", function () {
   var engine = loadWithCrypto(null);
   assert.equal(engine.randomInt(37, function () { return 0.999999; }), 36);
   // The engine was loaded in its own realm, so match the error by name.
   assert.throws(function () { engine.randomInt(37, function () { return 1; }); }, { name: "RangeError" });
   assert.throws(function () { engine.randomInt(0); }, { name: "RangeError" });
+  assert.throws(function () { engine.spin(); }, /No secure random source/);
 });
 
 test("summarize counts colours, ranges, dozens and hot or cold numbers", function () {
@@ -207,7 +208,7 @@ function makeBet(key, amount) {
 function loadWithCrypto(cryptoSource) {
   var path = require.resolve("../../games/roulette/js/engine.js");
   var source = require("node:fs").readFileSync(path, "utf8");
-  var sandbox = { crypto: cryptoSource, module: { exports: {} } };
+  var sandbox = { crypto: cryptoSource, module: { exports: {} }, require: require("node:module").createRequire(path) };
   sandbox.globalThis = sandbox;
   require("node:vm").runInNewContext(source, sandbox);
   return sandbox.module.exports;

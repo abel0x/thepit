@@ -60,7 +60,7 @@ test("runtime scripts load in dependency order", function () {
     return match[1];
   });
   assert.deepEqual(scripts, [
-    "../../shared/js/pit.js", "../../shared/js/i18n.js", "js/strings.js", "../../shared/js/card-sound.js", "../../shared/js/cards.js", "js/engine.js", "js/rules.js",
+    "../../shared/js/pit.js", "../../shared/js/i18n.js", "js/strings.js", "../../shared/js/card-sound.js", "../../shared/js/cards.js", "../../shared/js/random.js", "js/engine.js", "js/rules.js",
     "../../shared/js/chips.js", "js/chip-stack.js", "js/strategy.js", "js/sidebets.js", "js/count.js", "js/round.js", "js/game.js", "../../shared/js/pwa.js"
   ]);
 });

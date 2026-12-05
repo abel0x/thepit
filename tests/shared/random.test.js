@@ -11,10 +11,9 @@ var PitRandom = require("../../shared/js/random.js");
 
 var ROOT = path.join(__dirname, "..", "..");
 
-// The engines that draw through shared/js/random.js. Table 21 and Table 37
-// keep the draws they brought with them.
-var ENGINES = ["baccarat", "bigsix", "craps", "fantan", "holdem", "keno", "pegboard",
-  "reddog", "sicbo", "slot", "threecard", "videopoker"];
+// Every table engine draws through shared/js/random.js.
+var ENGINES = ["baccarat", "bigsix", "blackjack", "craps", "fantan", "holdem", "keno", "pegboard",
+  "reddog", "roulette", "sicbo", "slot", "threecard", "videopoker"];
 
 test("a draw rejects the values that would favour the low numbers", function () {
   var values = [4294967295, 4294967294, 7];
@@ -56,7 +55,8 @@ test("the engines draw through the pit's one random source, not copies of it", f
     assert.match(source, /require\("\.\.\/\.\.\/\.\.\/shared\/js\/random\.js"\)/, id);
     assert.match(source, /root\.PitRandom/, id);
     assert.doesNotMatch(source, /getRandomValues\(/, id);
-    assert.doesNotMatch(source, /var swap = cards\[i\]/, id + " shuffles with the shared shuffle");
+    assert.doesNotMatch(source, /Math\.random/, id + " never falls back to Math.random");
+    assert.doesNotMatch(source, /cards\[i\] = cards\[j\]/, id + " shuffles with the shared shuffle");
     var page = fs.readFileSync(path.join(ROOT, "games", id, "index.html"), "utf8");
     assert.ok(page.indexOf("shared/js/random.js") >= 0 && page.indexOf("shared/js/random.js") < page.indexOf("js/engine.js"), id + " loads it before its engine");
   });

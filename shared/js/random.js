@@ -3,10 +3,9 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* =========================================================
    ThePit: the random numbers the tables draw
-   Every table engine takes its draws and its shuffle from here, except
-   those of Table 21 and Table 37, which began as projects of their own
-   and keep the draws they came with. Loaded before the engine on each
-   page; the engines require it in Node.
+   Every table engine takes its draws from here, and every card table
+   its shuffle. Loaded before the engine on each page; the engines
+   require it in Node.
    Exposed as window.PitRandom and CommonJS.
    ========================================================= */
 (function (root, factory) {

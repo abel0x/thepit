@@ -9,10 +9,11 @@
 (function (root, factory) {
   "use strict";
 
-  var api = factory(root && root.crypto);
+  var random = typeof module === "object" && module.exports ? require("../../../shared/js/random.js") : root.PitRandom;
+  var api = factory(random.from(root && root.crypto), random.shuffle);
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.BlackjackEngine = api;
-})(typeof globalThis !== "undefined" ? globalThis : this, function (cryptoSource) {
+})(typeof globalThis !== "undefined" ? globalThis : this, function (randInt, fisherYates) {
   "use strict";
 
   var SUITS = [
@@ -22,7 +23,6 @@
     { s: "♣", c: "black" }
   ];
   var RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
-  var UINT32_RANGE = 0x100000000;
   // Keep ample headroom for four hands, doubling and insurance arithmetic.
   var MAX_WAGER = Math.floor(Number.MAX_SAFE_INTEGER / 16);
 
@@ -30,32 +30,6 @@
     value = Math.floor(Number(value));
     if (isFinite(value) && value > MAX_WAGER) throw new RangeError("Wager exceeds the safe table limit");
     return isFinite(value) && value > 0 ? value : 0;
-  }
-
-  function randInt(maxExclusive, fallbackRandom) {
-    maxExclusive = Math.floor(Number(maxExclusive));
-    if (!isFinite(maxExclusive) || maxExclusive <= 0 || maxExclusive > UINT32_RANGE) {
-      throw new RangeError("maxExclusive must be between 1 and 2^32");
-    }
-
-    if (cryptoSource && typeof cryptoSource.getRandomValues === "function") {
-      // Rejection sampling keeps every possible index exactly equiprobable.
-      var limit = Math.floor(UINT32_RANGE / maxExclusive) * maxExclusive;
-      var buffer = new Uint32Array(1);
-      var value;
-      do {
-        cryptoSource.getRandomValues(buffer);
-        value = buffer[0];
-      } while (value >= limit);
-      return value % maxExclusive;
-    }
-
-    var random = typeof fallbackRandom === "function" ? fallbackRandom : Math.random;
-    var sample = Number(random());
-    if (!isFinite(sample) || sample < 0 || sample >= 1) {
-      throw new RangeError("random source must return a number from 0 up to, but not including, 1");
-    }
-    return Math.floor(sample * maxExclusive);
   }
 
   function buildShoe(deckCount) {
@@ -78,16 +52,15 @@
     return shoe;
   }
 
+  // randomIndex(n), when given, picks each swap in place of the pit's draw;
+  // the tests use it to replay a shuffle.
   function shuffle(cards, randomIndex) {
     if (!Array.isArray(cards)) throw new TypeError("cards must be an array");
-    for (var i = cards.length - 1; i > 0; i--) {
-      var j = randomIndex ? randomIndex(i + 1) : randInt(i + 1);
-      if (j < 0 || j > i || Math.floor(j) !== j) throw new RangeError("random index is out of bounds");
-      var temporary = cards[i];
-      cards[i] = cards[j];
-      cards[j] = temporary;
-    }
-    return cards;
+    return fisherYates(cards, function (n) {
+      var j = randomIndex ? randomIndex(n) : randInt(n);
+      if (j < 0 || j >= n || Math.floor(j) !== j) throw new RangeError("random index is out of bounds");
+      return j;
+    });
   }
 
   function cardValue(rank) {

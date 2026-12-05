@@ -152,6 +152,9 @@ test("settings and insurance dialogs declare modal semantics", function () {
   var html = read("index.html");
   assert.match(html, /class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"/);
   assert.match(html, /class="ins-panel" role="dialog" aria-modal="true" aria-labelledby="insTitle" aria-describedby="insDesc"/);
+  // Like the other dialogs of the page, it is titled one level under the page's h1.
+  assert.match(html, /<h2 id="insTitle"/);
+  assert.match(html, /<h2 id="settingsTitle"/);
 });
 
 test("settings switches and grouped controls have accessible names", function () {

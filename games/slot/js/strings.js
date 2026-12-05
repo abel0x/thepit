@@ -25,6 +25,7 @@
       symbolSet: "Symbols",
       symbolsClassic: "Cards",
       symbolsFruit: "Fruits",
+      symbolHeader: "Symbol",
 
       placeBet: "Pick a chip for each line and spin",
       goodLuck: "Good luck",
@@ -113,6 +114,7 @@
       symbolSet: "Semboller",
       symbolsClassic: "Kartlar",
       symbolsFruit: "Meyveler",
+      symbolHeader: "Sembol",
 
       placeBet: "Her çizgi için bir jeton seçin ve çevirin",
       goodLuck: "Bol şans",

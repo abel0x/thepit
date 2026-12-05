@@ -2,6 +2,10 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- An accessibility check with axe on every page, at six screen sizes from 320 px to 1366 px, in both languages and with every dialog open, found three faults, now fixed. On a narrow screen the lobby's "Your play" table scrolls sideways, and the keyboard can now reach and scroll it. Table 21 titles its insurance dialog one level under the page title, as its other dialogs are. Slot 5's pays table gives its first column a header a screen reader can read. A test now checks that no table header on any page is empty.
+
 ## [1.0.4] - 2026-12-05
 
 One random source for all fourteen tables, Dependabot for the workflow's actions, names for the tool buttons on narrow screens, and Table 37 and Poker 11 drawn without a jump as they load.
@@ -86,6 +90,7 @@ The first release of the pit: nine tables, a money wheel, a slot machine, a vide
 - Keno 80, a keno machine: mark 1 to 10 of 80 numbers or quick pick, twenty balls drawn one by one, a pay table for every count of marks with its exact return, and a game left unfinished settled with the same balls. One ticket plays 1, 5, 10 or 20 draws in a row, every draw paid for, drawn and saved before the first ball, and the lot paid together.
 - Drop 16, a peg board machine: balls bounce down 8, 12 or 16 rows of pegs into slots that pay up to 1000 times the bet, under three risks with pay tables of its own and returns from 96.88% to 97.25% counted over every way down, with 1, 5, 10 or 20 balls a drop, all saved before the first one falls.
 
+[Unreleased]: https://github.com/abel0x/thepit/compare/v1.0.4...HEAD
 [1.0.4]: https://github.com/abel0x/thepit/releases/tag/v1.0.4
 [1.0.3]: https://github.com/abel0x/thepit/releases/tag/v1.0.3
 [1.0.2]: https://github.com/abel0x/thepit/releases/tag/v1.0.2

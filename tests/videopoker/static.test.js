@@ -71,7 +71,7 @@ test("the pay table has a column for every coin, its rows laid by the machine fo
   var head = html.match(/<thead>([\s\S]*?)<\/thead>/)[1];
   assert.deepEqual(Array.from(head.matchAll(/data-coins="(\d)"/g), function (m) { return Number(m[1]); }), [1, 2, 3, 4, 5]);
   // Until game.js lays the rows, empty ones hold the place of the default pay table.
-  var rows = html.match(/<tbody id="payRows">([\s\S]*?)<\/tbody>/)[1].match(/<tr aria-hidden="true"><th><\/th>(?:<td><\/td>){5}<\/tr>/g) || [];
+  var rows = html.match(/<tbody id="payRows">([\s\S]*?)<\/tbody>/)[1].match(/<tr aria-hidden="true">(?:<td><\/td>){6}<\/tr>/g) || [];
   assert.equal(rows.length, Engine.PAY_ROWS.nineSix.length);
   assert.match(read("js/store.js"), /payTable: "nineSix"/);
   assert.match(game, /Engine\.PAY_ROWS\[payTable\]\.forEach/);

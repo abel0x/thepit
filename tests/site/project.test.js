@@ -124,6 +124,13 @@ test("the only way out of the pit is its source code, in a new tab", function ()
   assert.equal(pkg.repository.url, "git+https://github.com/abel0x/thepit.git");
 });
 
+test("every header cell of every table on every page has words for a screen reader", function () {
+  PAGES.forEach(function (page) {
+    var empty = read(page).match(/<th\b[^>]*>\s*<\/th>/g) || [];
+    assert.deepEqual(empty, [], page);
+  });
+});
+
 test("GitHub Pages serves the files as they are, with a matching link preview", function () {
   assert.ok(fs.existsSync(path.join(root, ".nojekyll")), "without .nojekyll Pages runs the site through Jekyll");
   var homepage = pkg.homepage;

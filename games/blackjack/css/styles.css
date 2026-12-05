@@ -1180,7 +1180,7 @@ body[data-phase="insurance"] .controls > :not(.ins-overlay) { opacity: 0; pointe
   font-size: 10px; letter-spacing: 5px; color: rgba(244, 226, 166, .55);
   margin-bottom: 4px;
 }
-.ins-panel h3 {
+.ins-panel h2 {
   font-family: var(--font-display);
   font-size: 22px; letter-spacing: 1px; color: var(--gold-bright); margin-bottom: 4px;
 }
@@ -1621,7 +1621,7 @@ body[data-animation-speed="cinematic"] .ins-panel { animation-duration: .47s; }
   .ins-panel { grid-template-columns: 1fr; row-gap: 8px; text-align: center; padding: 10px 14px; }
   .ins-panel > .ins-actions { grid-column: 1; grid-row: auto; }
   .ins-line { display: none; }
-  .ins-panel h3 { font-size: 19px; margin-bottom: 0; }
+  .ins-panel h2 { font-size: 19px; margin-bottom: 0; }
   .ins-panel p { font-size: 12px; }
   body[data-phase="betting"] .btn-action { display: none; }
   body:not([data-phase="betting"]) .btn-bet-control { display: none; }
@@ -1838,7 +1838,7 @@ body[data-animation-speed="cinematic"] .ins-panel { animation-duration: .47s; }
   body:not([data-phase="betting"]) .bet-spot { visibility: hidden; }
   .ins-panel { padding: 4px 6px 4px 14px; }
   .ins-line { display: none; }
-  .ins-panel h3 { font-size: 16px; margin-bottom: 0; }
+  .ins-panel h2 { font-size: 16px; margin-bottom: 0; }
   .ins-panel p { font-size: 11px; line-height: 1.3; }
   .toast { max-width: calc(100vw - 24px); font-size: 13px; padding: 8px 14px; text-align: center; }
 }

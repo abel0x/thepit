@@ -106,6 +106,11 @@ test("every table of the pit has a card that leads to its page", function () {
   assert.equal((html.match(/class="table-card" data-game=/g) || []).length, Object.keys(Pit.TABLES).length);
 });
 
+test("the keyboard can scroll the play table where it is wider than the screen", function () {
+  assert.match(html, /<div class="play-table-wrap" tabindex="0" role="region" aria-labelledby="statsHeading">/);
+  assert.match(read("lobby/css/styles.css"), /\.play-table-wrap:focus-visible \{ outline:/);
+});
+
 test("the cloth picker offers exactly the pit's cloths", function () {
   var themes = Array.from(html.matchAll(/data-set-theme="([^"]+)"/g), function (match) { return match[1]; });
   assert.deepEqual(themes, Pit.THEMES);

@@ -596,6 +596,8 @@ body {
 
 /* ----------------------- Your play ----------------------- */
 .play-table-wrap { overflow-x: auto; }
+/* On a narrow screen the table scrolls sideways, and the keyboard can scroll it too. */
+.play-table-wrap:focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
 .play-table {
   width: 100%;
   border-collapse: collapse;

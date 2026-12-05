@@ -7,6 +7,7 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 - Table 21 and Table 37 draw from `shared/js/random.js` too, so all fourteen engines share one random source and Table 21 shuffles with the shared shuffle. Where a browser has no `crypto.getRandomValues`, these two tables no longer fall back to `Math.random`: like the other twelve, they refuse to deal or spin.
 - Dependabot opens one pull request a month when the actions in the workflow have newer versions. Puppeteer is still updated by hand, since its version is named twice in `package.json` and only the local browser suite would try a new one.
 - On a narrow screen the undo, clear, double and rebet buttons of nine tables still show only their icons, but screen readers can read their names again. The words were hidden with `display: none`, which left those buttons without a name. A test keeps the words in place.
+- Table 37 no longer jumps on a phone or tablet as it loads. It used to draw the desktop layout and a 360 px wheel first and change both once its script ran; it now picks the layout before the first paint and starts the wheel close to its final size. Lighthouse measured the jump on a phone at 0.41 and now at 0.002. Poker 11 keeps room for its pay table until the rows are laid, so its cards no longer move down while the page loads.
 
 ## [1.0.3] - 2026-12-05
 

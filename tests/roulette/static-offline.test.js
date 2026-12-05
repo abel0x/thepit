@@ -23,6 +23,23 @@ function pageRefs() {
   return refs;
 }
 
+test("the layout is chosen before the first paint, as game.js would choose it", function () {
+  var html = read("index.html");
+  var early = html.match(/<body[^>]*>\s*(?:<!--[^]*?-->\s*)?<script>([^<]+)<\/script>/);
+  assert.ok(early, "a script right after <body> picks the layout");
+  assert.match(read("js/game.js"), /if \(w > h\) return "wide";\n    return w >= 600 \? "stacked" : "narrow";/);
+  [[1366, 768, "wide"], [800, 800, "stacked"], [600, 960, "stacked"], [599, 900, "narrow"], [412, 823, "narrow"]].forEach(function (size) {
+    var set = {};
+    var sandbox = { innerWidth: size[0], innerHeight: size[1], document: { body: { setAttribute: function (name, value) { set[name] = value; } } } };
+    require("node:vm").runInNewContext(early[1], sandbox);
+    assert.equal(set["data-layout"], size[2], size.join(" "));
+  });
+  // Until game.js sizes the wheel, phones and tablets start close to its size.
+  var css = read("css/styles.css");
+  assert.match(css, /body\[data-layout="narrow"\] \.table-felt \{[^}]*--wheel-size: clamp\(/);
+  assert.match(css, /body\[data-layout="stacked"\] \.table-felt \{ --wheel-size: min\(/);
+});
+
 test("every runtime asset is local and present", function () {
   pageRefs().forEach(function (ref) {
     assert.doesNotMatch(ref, /^(?:https?:)?\/\//, "external runtime reference: " + ref);

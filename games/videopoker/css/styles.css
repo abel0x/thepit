@@ -200,6 +200,8 @@
   text-transform: uppercase;
   white-space: nowrap;
 }
+/* An empty row from the page stands as tall as a row of the pay table. */
+.paytable tbody tr:not([data-category]) th::before { content: "0"; visibility: hidden; }
 .paytable td {
   padding: 1px 10px;
   font-weight: 700;

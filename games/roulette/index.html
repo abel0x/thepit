@@ -34,6 +34,8 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body data-phase="betting" data-theme="emerald" data-layout="wide" data-profile="european" data-animation-speed="normal" data-view="board">
+  <!-- The same choice as chooseLayout() in js/game.js, made before the first paint so that a phone does not see the wide layout first. -->
+  <script>document.body.setAttribute("data-layout", innerWidth > innerHeight ? "wide" : innerWidth >= 600 ? "stacked" : "narrow");</script>
   <div class="ambient"></div>
 
   <header class="topbar">

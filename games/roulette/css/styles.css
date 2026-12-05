@@ -857,6 +857,8 @@ body[data-animation-speed="cinematic"] .wheel-well { transition-duration: .85s; 
 
 /* ----------------------- Responsive ----------------------- */
 /* Tablet portrait: the wheel heads the table, the layout runs below it. */
+/* Close to the wheel game.js sizes for a tablet, as for a phone below. */
+body[data-layout="stacked"] .table-felt { --wheel-size: min((100vw - 80px) * .44, (100vh - 355px) * .34); }
 body[data-layout="stacked"] .info-zone {
   flex-direction: column;
   align-items: stretch;
@@ -888,6 +890,9 @@ body[data-layout="narrow"] .balance-value { font-size: 17px; }
 body[data-layout="narrow"] .icon-btn { width: 36px; height: 36px; }
 body[data-layout="narrow"] .table-wrap { padding: 6px 6px max(6px, env(safe-area-inset-bottom)); gap: 6px; }
 body[data-layout="narrow"] .table-felt {
+  /* Close to the size game.js gives the wheel on a phone, so that the page
+     does not jump when the script sets it. */
+  --wheel-size: clamp(92px, min(34vw - 18px, (100vh - 262px) * .2), 150px);
   gap: 8px 10px;
   padding: 10px;
   border-radius: 22px;

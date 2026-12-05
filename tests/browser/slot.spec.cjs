@@ -14,6 +14,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
+const { needsMotion, launch, motion } = require("./engine.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const Engine = require("../../games/slot/js/engine.js");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
@@ -31,7 +32,7 @@ const FREE = Array.from({ length: Engine.FREE_SPINS }, (unused, i) => [i, i * 3 
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (1000 + workerRevision));
-  browser = await puppeteer.launch({ headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  browser = await launch(puppeteer);
   console.log("Browser: " + await browser.version());
   console.log("Screenshots: " + artifacts);
 });
@@ -57,7 +58,7 @@ async function scene(options, run) {
     if (/^https?:/.test(request.url()) && !request.url().startsWith(server.origin + "/")) remote.push(request.url());
   });
   await page.setViewport({ width: options.width || 1280, height: options.height || 800 });
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: options.motion ? "no-preference" : "reduce" }]);
+  await motion(page, options.motion);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
     // Seed once per scene; every scene starts from an empty profile.
@@ -146,7 +147,7 @@ test("five stars pay and bring ten free spins at triple pay", async () => {
   });
 });
 
-test("the free spins show their count while they play", async () => {
+test("the free spins show their count while they play", { skip: needsMotion }, async () => {
   await scene({ spins: [{ stops: STARS, free: FREE }], motion: true }, async page => {
     await page.click("#btnSpin");
     await page.waitForFunction(() => /Free spin 1 of 10 · ×3/.test(document.getElementById("featureBar").textContent), { timeout: 15000 });
@@ -155,7 +156,7 @@ test("the free spins show their count while they play", async () => {
   });
 });
 
-test("a reload while the reels turn settles the same spin, free spins and all", async () => {
+test("a reload while the reels turn settles the same spin, free spins and all", { skip: needsMotion }, async () => {
   const spin = { stops: STARS, free: FREE };
   const expected = Engine.settle(spin, 5);
   await scene({ spins: [spin], motion: true, settings: { animationSpeed: "cinematic" } }, async page => {
@@ -272,10 +273,19 @@ test("autoplay spins the count chosen, and stops at its loss limit", async () =>
     await page.waitForFunction(() => !document.getElementById("autoModal").hidden);
     assert.equal(await page.$eval('[data-auto="autoSpins"] .active', node => node.textContent), "25");
     assert.equal(await page.$eval('[data-auto="autoLoss"] .active', node => node.textContent), "10×");
+    // With reduced motion the ten spins can be over before a test could look,
+    // so the page notes the spin button each time the label counts down.
+    await page.evaluate(() => {
+      const label = document.getElementById("autoLabel");
+      window.spinWhileAuto = [];
+      new MutationObserver(() => {
+        if (/^Stop · \d+$/.test(label.textContent)) window.spinWhileAuto.push(document.getElementById("btnSpin").disabled);
+      }).observe(label, { childList: true, characterData: true, subtree: true });
+    });
     await page.click("#btnAutoStart");
-    await page.waitForFunction(() => /^Stop · \d+$/.test(document.getElementById("autoLabel").textContent));
-    assert.equal(await page.$eval("#btnSpin", node => node.disabled), true, "the spin button rests while autoplay runs");
     await autoplayEnds(page);
+    const seen = await page.evaluate(() => window.spinWhileAuto);
+    assert.ok(seen.length >= 10 && seen.every(Boolean), "the spin button rests while autoplay runs: " + JSON.stringify(seen));
     // Ten losing spins of $100 reach the limit of ten total bets.
     assert.equal((await stored(page, "pit.slot.stats")).spins, 10);
     assert.equal(await stored(page, "pit.bankroll"), 10000 - 1000);
@@ -297,7 +307,7 @@ test("autoplay stops for the free spins", async () => {
   });
 });
 
-test("Stop ends autoplay once the spin in the air has landed", async () => {
+test("Stop ends autoplay once the spin in the air has landed", { skip: needsMotion }, async () => {
   const lose = Array.from({ length: 30 }, () => ({ stops: LOSE }));
   await scene({ spins: lose, motion: true, settings: { animationSpeed: "normal", autoSpins: 25, autoLoss: 0 } }, async page => {
     await page.click("#btnAuto");

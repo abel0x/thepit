@@ -16,6 +16,7 @@ const Pit = require("../../shared/js/pit.js");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
+const { launch, motion } = require("./engine.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-lobby-"));
@@ -24,7 +25,7 @@ evidence.start(test, "pit");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (700 + workerRevision));
-  browser = await puppeteer.launch({ headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  browser = await launch(puppeteer);
   console.log("Browser: " + await browser.version());
   console.log("Screenshots: " + artifacts);
 });
@@ -50,7 +51,7 @@ async function scene(options, run) {
     if (/^https?:/.test(request.url()) && !request.url().startsWith(server.origin + "/")) remote.push(request.url());
   });
   await page.setViewport({ width: options.width || 1280, height: options.height || 800 });
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+  await motion(page, false);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
     // Seed once per scene. Every scene starts from an empty profile, and this
@@ -480,5 +481,47 @@ test("a failed scene leaves its evidence behind and names the folder in the erro
     fs.rmSync(process.env.PIT_FAILURES_DIR, { recursive: true, force: true });
     if (saved === undefined) delete process.env.PIT_FAILURES_DIR; else process.env.PIT_FAILURES_DIR = saved;
     await context.close();
+  }
+});
+
+// Everything a top bar paints, word by word and drawing by drawing, that runs
+// under something from another of its parts, or past the right edge.
+function topbarOverlaps() {
+  const bar = document.querySelector(".topbar");
+  const parts = ".brand, .balance-pill, .topbar-actions > *";
+  const boxes = [];
+  const walker = document.createTreeWalker(bar, NodeFilter.SHOW_TEXT);
+  let text;
+  while ((text = walker.nextNode())) {
+    const node = text.parentElement;
+    if (!text.textContent.trim() || node.closest("[hidden], .sr-only") || getComputedStyle(node).visibility === "hidden") continue;
+    const range = document.createRange();
+    range.selectNodeContents(text);
+    for (const box of range.getClientRects()) if (box.width > 1 && box.height > 1) boxes.push({ what: text.textContent.trim(), box, part: node.closest(parts) });
+  }
+  bar.querySelectorAll("svg").forEach(svg => {
+    const box = svg.getBoundingClientRect();
+    if (box.width > 1) boxes.push({ what: "<svg>", box, part: svg.closest(parts) });
+  });
+  const found = [];
+  boxes.forEach((a, i) => boxes.slice(i + 1).forEach(b => {
+    if (a.part && b.part && (a.part.contains(b.part) || b.part.contains(a.part))) return;
+    const x = Math.min(a.box.right, b.box.right) - Math.max(a.box.left, b.box.left);
+    const y = Math.min(a.box.bottom, b.box.bottom) - Math.max(a.box.top, b.box.top);
+    if (x > 1 && y > 1) found.push(a.what + " under " + b.what);
+  }));
+  if (boxes.some(entry => entry.box.right > innerWidth + 1)) found.push("past the right edge");
+  return found;
+}
+
+// On a phone the name of the table, the balance and three buttons share one
+// bar. The narrowest phones drop the word of the name, and a balance too long
+// for the bar runs onto another line inside its pill.
+test("no word in a top bar runs under another, even at the largest balance", async () => {
+  const pages = ["index.html"].concat(Object.keys(Pit.TABLES).map(id => "games/" + id + "/index.html"));
+  for (const target of pages) for (const lang of ["en", "tr"]) for (const [width, height] of [[320, 568], [600, 900]]) {
+    await scene({ page: target, lang, width, height, bankroll: Pit.MAX_BANKROLL }, async page => {
+      assert.deepEqual(await page.evaluate(topbarOverlaps), [], target + " in " + lang + " at " + width + "x" + height);
+    });
   }
 });

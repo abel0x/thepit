@@ -879,10 +879,6 @@ body[data-layout="narrow"] .brand { gap: 8px; }
 body[data-layout="narrow"] .brand-mark svg { width: 34px; height: 34px; }
 /* On phones the way back to the lobby stands in for the table's mark. */
 body[data-layout="narrow"] .brand-mark { display: none; }
-/* The narrowest phones keep the table number and drop the word beside it. */
-@media (max-width: 380px) {
-  body[data-layout="narrow"] .brand-word { display: none; }
-}
 body[data-layout="narrow"] .brand-text h1 { font-size: 14px; letter-spacing: 2.2px; gap: 6px; }
 body[data-layout="narrow"] .brand-number { min-width: 28px; padding: 2px 5px; }
 body[data-layout="narrow"] .balance-pill { min-width: 0; padding: 4px 10px; }

@@ -14,6 +14,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
+const { needsMotion, launch, motion } = require("./engine.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -23,7 +24,7 @@ evidence.start(test, "baccarat");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (800 + workerRevision));
-  browser = await puppeteer.launch({ headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  browser = await launch(puppeteer);
   console.log("Browser: " + await browser.version());
   console.log("Screenshots: " + artifacts);
 });
@@ -50,7 +51,7 @@ async function scene(options, run) {
     if (/^https?:/.test(request.url()) && !request.url().startsWith(server.origin + "/")) remote.push(request.url());
   });
   await page.setViewport({ width: options.width || 1280, height: options.height || 800 });
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: options.motion ? "no-preference" : "reduce" }]);
+  await motion(page, options.motion);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
     // Seed once per scene; every scene starts from an empty profile.
@@ -190,7 +191,7 @@ test("the Dragon Bonus pays a nine-point win 30 to 1 and is named in the languag
   });
 });
 
-test("third cards follow the tableau and lie sideways on the felt", async () => {
+test("third cards follow the tableau and lie sideways on the felt", { skip: needsMotion }, async () => {
   // Player 2+K = 2 draws a 5; Banker 4+3 = 7 stands: Player 7, Banker 7.
   await scene({ cards: ["2S", "4H", "KC", "3D", "5S"], motion: true, settings: { animationSpeed: "fast" } }, async page => {
     await bet(page, "player");
@@ -214,7 +215,7 @@ test("without commission a Banker six pays one to two", async () => {
   });
 });
 
-test("a reload during the deal settles the same coup with the same stake", async () => {
+test("a reload during the deal settles the same coup with the same stake", { skip: needsMotion }, async () => {
   await scene({ cards: ["2S", "8H", "3C", "KD"], motion: true, settings: { animationSpeed: "cinematic" } }, async page => {
     await chip(page, 500); await bet(page, "player");
     await page.click("#btnDeal");
@@ -298,7 +299,7 @@ test("a round left open at another table holds the deal back", async () => {
 });
 
 for (const size of [[320, 568], [360, 640], [390, 844], [768, 1024], [844, 390], [1280, 720], [1920, 1080]]) {
-  test("the table fits " + size[0] + "×" + size[1] + " without scrolling", async () => {
+  test("the table fits " + size[0] + "×" + size[1] + " without scrolling", { skip: needsMotion }, async () => {
     // Player 2+3 draws a 4; Banker 3+K draws a 5: six cards, both third cards sideways.
     const cards = ["2S", "3H", "3C", "KD", "4S", "5C"];
     await scene({ width: size[0], height: size[1], cards, motion: true, settings: { animationSpeed: "cinematic" } }, async page => {

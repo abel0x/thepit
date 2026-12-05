@@ -14,6 +14,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
+const { needsMotion, launch, motion } = require("./engine.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -23,7 +24,7 @@ evidence.start(test, "bigsix");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (1500 + workerRevision));
-  browser = await puppeteer.launch({ headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  browser = await launch(puppeteer);
   console.log("Browser: " + await browser.version());
   console.log("Screenshots: " + artifacts);
 });
@@ -48,7 +49,7 @@ async function scene(options, run) {
     if (/^https?:/.test(request.url()) && !request.url().startsWith(server.origin + "/")) remote.push(request.url());
   });
   await page.setViewport({ width: options.width || 1280, height: options.height || 800 });
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: options.motion ? "no-preference" : "reduce" }]);
+  await motion(page, options.motion);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
     if (!localStorage.getItem("spec.seeded")) {
@@ -137,7 +138,7 @@ test("a spin plays straight from file:// and pays the symbol that comes up", asy
   });
 });
 
-test("the Joker pays 40 to 1 and counts as a jackpot; the wheel always turns forward", async () => {
+test("the Joker pays 40 to 1 and counts as a jackpot; the wheel always turns forward", { skip: needsMotion }, async () => {
   await scene({ spins: [0, 2], motion: true }, async page => {
     await chip(page, 5);
     await bet(page, "joker");
@@ -159,7 +160,7 @@ test("the Joker pays 40 to 1 and counts as a jackpot; the wheel always turns for
   });
 });
 
-test("a reload while the wheel turns settles the same spin", async () => {
+test("a reload while the wheel turns settles the same spin", { skip: needsMotion }, async () => {
   await scene({ spins: [27], motion: true, settings: { animationSpeed: "cinematic" } }, async page => {
     await bet(page, "logo");
     await page.click("#btnSpin");
@@ -264,7 +265,9 @@ for (const size of [[320, 568], [360, 640], [390, 844], [768, 1024], [844, 390],
         return {
           scroll: document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight,
           controls: inside("#btnSpin, .chips-tray .chip, #bankroll, .spot"),
-          wheel: wheel.width >= 150 && wheel.top >= felt.top - 1 && wheel.bottom <= felt.bottom + 1 && wheel.left >= felt.left - 1 && wheel.right <= felt.right + 1,
+          // At 320×568 Chromium draws the wheel 151 px wide and Firefox, whose
+          // lines of text stand a little taller, 148 px.
+          wheel: wheel.width >= 144 && wheel.top >= felt.top - 1 && wheel.bottom <= felt.bottom + 1 && wheel.left >= felt.left - 1 && wheel.right <= felt.right + 1,
           room: spots.every(b => b.width >= 50 && b.height >= 28),
           overlaps: overlaps || onWheel
         };

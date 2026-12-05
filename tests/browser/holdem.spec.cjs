@@ -14,6 +14,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
+const { needsMotion, launch, motion } = require("./engine.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -23,7 +24,7 @@ evidence.start(test, "holdem");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (1200 + workerRevision));
-  browser = await puppeteer.launch({ headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  browser = await launch(puppeteer);
   console.log("Browser: " + await browser.version());
   console.log("Screenshots: " + artifacts);
 });
@@ -49,7 +50,7 @@ async function scene(options, run) {
     if (/^https?:/.test(request.url()) && !request.url().startsWith(server.origin + "/")) remote.push(request.url());
   });
   await page.setViewport({ width: options.width || 1280, height: options.height || 800 });
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: options.motion ? "no-preference" : "reduce" }]);
+  await motion(page, options.motion);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
     // Seed once per scene; every scene starts from an empty profile.
@@ -167,7 +168,7 @@ test("a reload while the hand waits brings back the same cards and the flop", as
   });
 });
 
-test("a reload after the Call settles the decided hand", async () => {
+test("a reload after the Call settles the decided hand", { skip: needsMotion }, async () => {
   await scene({ player: "2S 3D", dealer: "QC QD", board: "9S 5H 4C JD 8H", motion: true, settings: { animationSpeed: "cinematic" } }, async page => {
     await chip(page, 500); await bet(page, "ante");
     await dealToDecision(page);

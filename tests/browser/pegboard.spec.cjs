@@ -14,6 +14,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
+const { needsMotion, launch, motion } = require("./engine.cjs");
 const { unreachableControls } = require("./reach.cjs");
 const Engine = require("../../games/pegboard/js/engine.js");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
@@ -24,7 +25,7 @@ evidence.start(test, "pegboard");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (1600 + workerRevision));
-  browser = await puppeteer.launch({ headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  browser = await launch(puppeteer);
   console.log("Browser: " + await browser.version());
   console.log("Screenshots: " + artifacts);
 });
@@ -50,7 +51,7 @@ async function scene(options, run) {
     if (/^https?:/.test(request.url()) && !request.url().startsWith(server.origin + "/")) remote.push(request.url());
   });
   await page.setViewport({ width: options.width || 1280, height: options.height || 800 });
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: options.motion ? "no-preference" : "reduce" }]);
+  await motion(page, options.motion);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
     // Seed once per scene; every scene starts from an empty profile.
@@ -160,7 +161,7 @@ test("a drop the balance cannot pay is refused before any ball falls", async () 
   });
 });
 
-test("a reload while the balls fall settles the very same drop", async () => {
+test("a reload while the balls fall settles the very same drop", { skip: needsMotion }, async () => {
   const paths = Array.from({ length: 20 }, (_, i) => Array.from({ length: 16 }, (_, row) => ((i * 7 + row * 3) % 5) < 2 ? "R" : "L").join(""));
   const expected = Engine.settle(100, 16, "medium", paths);
   await scene({ motion: true, settings: { rows: 16, risk: "medium", balls: 20, bet: 100, animationSpeed: "cinematic" }, paths }, async page => {

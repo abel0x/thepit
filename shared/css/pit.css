@@ -169,6 +169,15 @@ body[data-theme="amethyst"] {
   color: rgba(244, 239, 226, .55);
 }
 .currency { opacity: .7; margin-right: 1px; }
+/* When the bar runs short, as on a phone with a large balance, the name and
+   the buttons keep their room and the balance gives way: it runs onto another
+   line inside its pill rather than under the name. */
+.topbar .brand { flex-shrink: 0; }
+.topbar .topbar-actions { min-width: 0; }
+.topbar .lang-switch, .topbar .icon-btn { flex-shrink: 0; }
+.topbar .balance-pill { flex-shrink: 1; }
+@media (max-width: 600px) { .topbar .balance-pill { min-width: 0; } }
+.topbar .balance-value { white-space: normal; overflow-wrap: anywhere; text-align: right; }
 .balance-pill.win-flash { animation: balanceFlash .8s ease; }
 @keyframes balanceFlash {
   0%, 100% { box-shadow: none; }

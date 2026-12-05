@@ -72,6 +72,12 @@ body {
 }
 
 /* ----------------------- Top bar ----------------------- */
+/* The narrowest phones keep the table number and drop the word beside it:
+   with the balance and three buttons beside it, the whole name would run
+   under the balance. The heading's name still says it in full. */
+@media (max-width: 380px) {
+  .brand-word { display: none; }
+}
 .brand-number {
   min-width: 32px;
   display: inline-grid;

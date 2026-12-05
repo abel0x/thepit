@@ -14,6 +14,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
+const { launch, motion } = require("./engine.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 let browser, server;
@@ -31,7 +32,7 @@ const LANGUAGES = (() => {
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v900");
-  browser = await puppeteer.launch({ headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  browser = await launch(puppeteer);
   console.log("Browser: " + await browser.version());
 });
 
@@ -100,7 +101,7 @@ async function scene(target, lang, run) {
   page.on("requestfailed", request => problems.push("request failed: " + request.url()));
   page.on("response", response => { if (response.status() >= 400) problems.push(response.status() + ": " + response.url()); });
   await page.setViewport({ width: 1366, height: 900 });
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+  await motion(page, false);
   await page.evaluateOnNewDocument(language => {
     localStorage.setItem("pit.lang", language);
     let seed = 20261205;

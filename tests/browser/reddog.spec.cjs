@@ -14,6 +14,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
+const { needsMotion, launch, motion } = require("./engine.cjs");
 const { unreachableControls } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -23,7 +24,7 @@ evidence.start(test, "reddog");
 
 test.before(async () => {
   server = await startServer(root, () => "pit-v" + (1300 + workerRevision));
-  browser = await puppeteer.launch({ headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+  browser = await launch(puppeteer);
   console.log("Browser: " + await browser.version());
   console.log("Screenshots: " + artifacts);
 });
@@ -49,7 +50,7 @@ async function scene(options, run) {
     if (/^https?:/.test(request.url()) && !request.url().startsWith(server.origin + "/")) remote.push(request.url());
   });
   await page.setViewport({ width: options.width || 1280, height: options.height || 800 });
-  await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: options.motion ? "no-preference" : "reduce" }]);
+  await motion(page, options.motion);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
     // Seed once per scene; every scene starts from an empty profile.
@@ -163,7 +164,7 @@ test("a spread of one pays 5 to 1 on a call", async () => {
   });
 });
 
-test("a third card of either rank is out and loses the Ante and the Raise", async () => {
+test("a third card of either rank is out and loses the Ante and the Raise", { skip: needsMotion }, async () => {
   await scene({ hands: ["4S 9D 9H"], motion: true }, async page => {
     await chip(page, 10); await ante(page);
     await dealToDecision(page);
@@ -246,7 +247,7 @@ test("a reload while the hand waits brings back the same cards for the decision"
   });
 });
 
-test("a reload after the Raise settles the hand with the third card it was dealt", async () => {
+test("a reload after the Raise settles the hand with the third card it was dealt", { skip: needsMotion }, async () => {
   await scene({ hands: ["2S AD 8H"], motion: true, settings: { animationSpeed: "cinematic" } }, async page => {
     await chip(page, 500); await ante(page);
     await dealToDecision(page);

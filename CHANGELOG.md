@@ -2,7 +2,9 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.9] - 2026-12-06
+
+The browser tests run on GitHub Actions before every publish, and no longer fail now and then.
 
 - GitHub Actions runs the 462 Chromium browser tests for every push and pull request, not only the core suite, and the site is published only after both have passed. The browser suite is split by file into six parts that run at the same time, each installing the exact Puppeteer and Chrome that the new `package-lock.json` pins. A part that fails keeps the screenshots, markup and reports of its failed scenes with the run. Tests check that the parts cover every suite, that they run the same command as `npm run test:browser`, and that the lockfile carries the version of the pit.
 - The browser suites no longer lose what a page wrote when it reloads or opens another page. On GitHub Actions a Wheel 54 spin, a Red Dog Raise and a cloth chosen in the lobby each vanished once: the next page found an empty profile and filled it again. Every suite filled its profile from a script that runs as each document starts, and in Chromium a document whose storage was touched that early now and then wrote nowhere, about once in two hundred pages on a busy machine. Each scene now writes its saved values from a loaded page of the same origin, the icon beside the page under test, and then opens that page. The same steps with the values written from a loaded page lost nothing in a thousand and six hundred runs on one busy processor, and twelve runs of the three suites that had failed, four at a time on one processor each, all passed. A test keeps storage out of the scripts that run as a document starts, and another checks that every page names its icon and has it beside it, so the language suite can leave aside the browser's look for /favicon.ico from the icon it fills the profile from.
@@ -124,6 +126,7 @@ The first release of the pit: nine tables, a money wheel, a slot machine, a vide
 - Keno 80, a keno machine: mark 1 to 10 of 80 numbers or quick pick, twenty balls drawn one by one, a pay table for every count of marks with its exact return, and a game left unfinished settled with the same balls. One ticket plays 1, 5, 10 or 20 draws in a row, every draw paid for, drawn and saved before the first ball, and the lot paid together.
 - Drop 16, a peg board machine: balls bounce down 8, 12 or 16 rows of pegs into slots that pay up to 1000 times the bet, under three risks with pay tables of its own and returns from 96.88% to 97.25% counted over every way down, with 1, 5, 10 or 20 balls a drop, all saved before the first one falls.
 
+[1.0.9]: https://github.com/abel0x/thepit/releases/tag/v1.0.9
 [1.0.8]: https://github.com/abel0x/thepit/releases/tag/v1.0.8
 [1.0.7]: https://github.com/abel0x/thepit/releases/tag/v1.0.7
 [1.0.6]: https://github.com/abel0x/thepit/releases/tag/v1.0.6

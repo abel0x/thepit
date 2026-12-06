@@ -2,6 +2,10 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- The browser suites run with Puppeteer 26.0.0 and the Chrome 158 it brings, in place of Puppeteer 25.13.0 and Chrome 155. All 462 tests pass in Chromium, and Firefox runs and passes the same 433 as before.
+
 ## [1.0.9] - 2026-12-06
 
 The browser tests run on GitHub Actions before every publish, and no longer fail now and then.

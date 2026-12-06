@@ -2,7 +2,9 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.8] - 2026-12-06
+
+The name of a table no longer runs under the balance on a phone, and every browser suite runs in Firefox as well as in Chromium.
 
 - On a phone the name of a table no longer runs under the balance. With a balance in the millions, Wheel 54, Table 18, Table 21 and Poker 11 drew the number of their name under the balance pill at 320 px, and the first three still did at 360 px; at 320 px Wheel 54 and Table 18 did it even with the starting balance. On the narrowest phones every table now keeps the number of its name and drops the word, as Table 37 already did, and the heading still gives the whole name to screen readers. A balance too long for the bar, up to the pit's limit of a trillion, runs onto another line inside its pill instead of under the name, at every screen width. A browser test opens every page in both languages at the largest balance and fails if any word in the top bar runs under another.
 - The browser suites run in Firefox as well as in Chromium. All sixteen share one way of starting the browser, in `tests/browser/engine.cjs`. With `PIT_BROWSER=firefox`, 435 of the 462 tests run and pass; the 27 that need motion or a page taken offline, which WebDriver BiDi cannot do for one page, are skipped with that reason. Running them in Firefox showed two tests that only passed by timing: Slot 5's autoplay test looked for the spin button resting after the ten spins could already be over, and now notes it each time autoplay counts down; Wheel 54's narrowest fit test asked for a wheel at least 150 px wide, which Chromium drew at 151 px and Firefox at 148 px, and now asks for 144 px.
@@ -116,6 +118,7 @@ The first release of the pit: nine tables, a money wheel, a slot machine, a vide
 - Keno 80, a keno machine: mark 1 to 10 of 80 numbers or quick pick, twenty balls drawn one by one, a pay table for every count of marks with its exact return, and a game left unfinished settled with the same balls. One ticket plays 1, 5, 10 or 20 draws in a row, every draw paid for, drawn and saved before the first ball, and the lot paid together.
 - Drop 16, a peg board machine: balls bounce down 8, 12 or 16 rows of pegs into slots that pay up to 1000 times the bet, under three risks with pay tables of its own and returns from 96.88% to 97.25% counted over every way down, with 1, 5, 10 or 20 balls a drop, all saved before the first one falls.
 
+[1.0.8]: https://github.com/abel0x/thepit/releases/tag/v1.0.8
 [1.0.7]: https://github.com/abel0x/thepit/releases/tag/v1.0.7
 [1.0.6]: https://github.com/abel0x/thepit/releases/tag/v1.0.6
 [1.0.5]: https://github.com/abel0x/thepit/releases/tag/v1.0.5

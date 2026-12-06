@@ -15,6 +15,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
+const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const Engine = require("../../games/slot/js/engine.js");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
@@ -166,7 +167,7 @@ test("a reload while the reels turn settles the same spin, free spins and all", 
     assert.deepEqual(round.stops, STARS);
     assert.equal(round.free.length, 10);
     assert.equal(await stored(page, "pit.bankroll"), 9900, "the stake left the balance before the reels turned");
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => localStorage.getItem("pit.slot.round") === null && document.body.dataset.busy === "false");
     assert.equal(await stored(page, "pit.bankroll"), 9900 + expected.returned);
     assert.match(await text(page, "#toast"), new RegExp("settled: You win \\$" + expected.returned.toLocaleString("en-US").replace(",", ",")));
@@ -241,7 +242,7 @@ test("the fruit set dresses the letters as fruits and pays the same", async () =
     assert.deepEqual(await page.$$eval("#winList li", nodes => nodes.map(n => n.textContent)), ["Line 1: 4 × Seven, $700", "Line 18: 3 × Jack, $25"]);
     assert.equal((await stored(page, "pit.slot.settings")).symbolSet, "classic");
     await page.click('[data-set-symbols="fruit"]');
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     assert.equal(await page.$eval("body", b => b.dataset.symbolSet), "fruit");
     assert.equal(await page.$eval('[data-set-symbols="fruit"]', b => b.getAttribute("aria-checked")), "true");
@@ -377,11 +378,11 @@ test("installed, the machine spins offline", async () => {
   workerRevision++;
   await scene({ web: true, spins: [{ stops: WIN }, { stops: WIN }] }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await page.reload();
+      await reload(page);
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await spinAndSettle(page);
     assert.equal(await stored(page, "pit.bankroll"), 10000 - 100 + 725);

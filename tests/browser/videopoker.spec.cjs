@@ -15,6 +15,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
+const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -243,7 +244,7 @@ test("a reload while the hand waits brings back the same cards for the hold", as
   await scene({ deck: "AS AD 7C 2H 9S AH 3D 4C 5C 6C" }, async page => {
     await dealToHold(page);
     await hold(page, [0]);
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.phase === "holding" && document.body.dataset.busy === "false");
     assert.match(await text(page, "#toast"), /still on the machine/);
     assert.deepEqual((await cardLabels(page)).slice(0, 2), ["Ace of spades", "Ace of diamonds"]);
@@ -265,7 +266,7 @@ test("a reload after the draw settles the held hand with its very cards", { skip
     await page.waitForFunction(() => document.body.dataset.phase === "drawing");
     const round = await stored(page, "pit.videopoker.round");
     assert.deepEqual(round.held, [true, true, false, false, false], "the hold is saved before the new cards are turned");
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => localStorage.getItem("pit.videopoker.round") === null && document.body.dataset.busy === "false");
     assert.equal(await stored(page, "pit.bankroll"), 9975 + 75);
     assert.match(await text(page, "#toast"), /Three of a kind: you win \$75/);
@@ -382,11 +383,11 @@ test("installed, the machine deals offline", async () => {
   workerRevision++;
   await scene({ web: true, deck: "JS JD 3C 7S 9D JH 2C 4D 5H 6S" }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await page.reload();
+      await reload(page);
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await dealToHold(page);
     await hold(page, [0, 1]);

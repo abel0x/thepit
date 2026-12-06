@@ -15,6 +15,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
+const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -169,7 +170,7 @@ test("a reload while the wheel turns settles the same spin", { skip: needsMotion
     assert.equal(round.segment, 27);
     assert.deepEqual(round.bets, { logo: 25 });
     assert.equal(await stored(page, "pit.bankroll"), 9975, "the bet left the balance before the wheel turned");
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false" && localStorage.getItem("pit.bigsix.round") === null);
     assert.equal(await stored(page, "pit.bankroll"), 9975 + 25 * 41);
     assert.match(await text(page, "#toast"), /The wheel stops on Logo\. You win \$1,025/);
@@ -302,11 +303,11 @@ test("installed, the wheel spins offline", async () => {
   workerRevision++;
   await scene({ web: true, spins: [2, 2] }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await page.reload();
+      await reload(page);
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await bet(page, "one");
     await spin(page);

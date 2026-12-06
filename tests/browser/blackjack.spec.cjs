@@ -14,6 +14,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { isFirefox, launch, motion } = require("./engine.cjs");
+const { reload } = require("./reload.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-blackjack-"));
@@ -281,7 +282,7 @@ test("maximum accepted all-in wager survives a winning round and reload exactly"
     await deal(page, "allin"); await phase(page, "player"); await page.click("#btnStand"); await phase(page, "betting");
     const before = await page.evaluate(() => localStorage.getItem("pit.bankroll"));
     assert.equal(before, String(bankroll * 2), "the whole balance was staked and paid even money");
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     assert.equal(await page.evaluate(() => localStorage.getItem("pit.bankroll")), before, "reload must not silently discard winnings");
   });
 });
@@ -292,7 +293,7 @@ test("an account at the wallet's ceiling is preserved while unsafe wagers are di
     assert.equal(await page.$eval('.chip[data-value="allin"]', node => node.disabled), true);
     assert.equal(await page.$eval('.chip[data-value="100"]', node => node.disabled), true);
     assert.match(await page.$eval('.chip[data-value="allin"]', node => node.title), /Maximum safe wager/);
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     assert.equal(await page.evaluate(() => localStorage.getItem("pit.bankroll")), String(1e12));
   });
 });
@@ -428,7 +429,7 @@ test("without cross-tab locks the offline game keeps an isolated reloadable sess
     await page.click("#settingsBtn"); await page.click('[data-deposit="1000"]');
     await page.waitForFunction(() => sessionStorage.getItem("pit.session.bankroll") === "11000");
     assert.equal(await page.evaluate(() => localStorage.getItem("pit.bankroll")), "10000");
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     assert.equal(await page.$eval("#bankroll", node => node.textContent), "11,000");
     await deal(page); await phase(page, "player"); await page.click("#btnStand"); await phase(page, "betting");
     assert.equal(await page.evaluate(() => sessionStorage.getItem("pit.session.bankroll")), "11100");
@@ -518,7 +519,7 @@ test("an offline PWA can reload and finish a complete deterministic hand", { ski
   await scene({ web: true, draw: ["10", "9", "9", "8"] }, async page => {
     await page.evaluate(() => navigator.serviceWorker.ready);
     await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-    await page.setOfflineMode(true); await page.reload({ waitUntil: "load" });
+    await page.setOfflineMode(true); await reload(page, { waitUntil: "load" });
     await deal(page); await phase(page, "player"); await page.click("#btnStand"); await phase(page, "betting");
     assert.equal(await page.evaluate(() => lastSettlement.profit), 100);
   });
@@ -527,7 +528,7 @@ test("an offline PWA can reload and finish a complete deterministic hand", { ski
 test("installing a new real service worker preserves a live player decision", async () => {
   await scene({ web: true, draw: ["10", "9", "7", "8"] }, async page => {
     await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForFunction(() => !!navigator.serviceWorker.controller);
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await deal(page); await phase(page, "player");
     workerRevision++;
     const navigation = page.waitForNavigation({ waitUntil: "load", timeout: 2500 }).then(() => true, error => {
@@ -771,7 +772,7 @@ test("a browser without Ogg support plays the bundled AAC samples", async () => 
 // neither refund a bad hand nor replay its cards.
 const savedRound = page => page.evaluate(() => JSON.parse(localStorage.getItem("pit.blackjack.round")));
 const ranks = (page, selector) => page.$$eval(selector, nodes => nodes.map(node => node.className.match(/\brank-(\w+)/)[1].toUpperCase()));
-const reloadTable = async page => { await page.reload({ waitUntil: "load" }); await page.waitForFunction(() => document.body.dataset.busy === "false"); };
+const reloadTable = async page => { await reload(page, { waitUntil: "load" }); await page.waitForFunction(() => document.body.dataset.busy === "false"); };
 
 test("a reload during a decision resumes the hand and cannot refund a losing stake", async () => {
   await scene({ draw: ["10", "9", "6", "8"] }, async page => {
@@ -997,7 +998,7 @@ test("a reload mid-hand keeps the side bets already settled", async () => {
     assert.match(await page.$eval("#toast", node => node.textContent), /perfect pair pays \$2,600/);
     const saved = JSON.parse(await page.evaluate(() => localStorage.getItem("pit.blackjack.round")));
     assert.deepEqual(saved.side, { pairs: 100, trio: 0, returned: 2600 });
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await phase(page, "player");
     assert.equal(await page.$$eval(".side-spot.won", nodes => nodes.length), 0, "the result marks belong to the deal, not to the reload");
     await page.click("#btnStand");

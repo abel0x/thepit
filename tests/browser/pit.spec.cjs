@@ -17,6 +17,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { launch, motion } = require("./engine.cjs");
+const { reload } = require("./reload.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-lobby-"));
@@ -435,11 +436,11 @@ test("installed, the whole pit opens offline: the lobby and both tables", async 
   workerRevision++;
   await scene({ web: true }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await page.reload();
+      await reload(page);
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     assert.equal(await balance(page), "10,000");
     await enterTable(page, "blackjack");
     await page.waitForFunction(() => document.body.dataset.phase === "betting");

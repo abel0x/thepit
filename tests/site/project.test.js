@@ -242,6 +242,18 @@ test("every browser suite keeps the evidence of a failed scene", function () {
   });
 });
 
+test("every browser suite reloads a page only once the browser holds its writes", function () {
+  // On a slow machine a reload once found none of the page's writes; see
+  // tests/browser/reload.cjs.
+  var suites = fs.readdirSync(path.join(root, "tests/browser")).filter(function (file) { return /\.spec\.cjs$/.test(file); });
+  suites.forEach(function (file) {
+    var source = read("tests/browser/" + file);
+    assert.doesNotMatch(source, /\.reload\(/, file + " reloads a page by itself");
+    if (/\breload\(page/.test(source)) assert.match(source, /\nconst \{ reload \} = require\("\.\/reload\.cjs"\);\n/, file);
+  });
+  assert.match(read("tests/browser/reload.cjs"), /\n  return page\.reload\(options\);\n/);
+});
+
 // The text of one job of the workflow, from its name to the next job.
 function workflowJob(workflow, name) {
   var start = workflow.indexOf("\n  " + name + ":\n");

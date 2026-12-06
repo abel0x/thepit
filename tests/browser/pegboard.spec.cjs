@@ -15,6 +15,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
+const { reload } = require("./reload.cjs");
 const { unreachableControls } = require("./reach.cjs");
 const Engine = require("../../games/pegboard/js/engine.js");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
@@ -171,7 +172,7 @@ test("a reload while the balls fall settles the very same drop", { skip: needsMo
     assert.deepEqual(round.paths, paths, "every path is saved before the first ball falls");
     assert.equal(round.stake, 2000);
     assert.equal(await stored(page, "pit.bankroll"), 8000, "the stake left the balance first");
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => localStorage.getItem("pit.pegboard.round") === null && document.body.dataset.busy === "false");
     assert.equal(await stored(page, "pit.bankroll"), 8000 + expected.returned);
     assert.match(await text(page, "#toast"), /Your unfinished drop was settled: 20 balls/);
@@ -320,11 +321,11 @@ test("installed, the machine drops offline", async () => {
   workerRevision++;
   await scene({ web: true, settings: { rows: 8, risk: "low", balls: 1, bet: 10 }, paths: ["LLLLLLLL"] }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await page.reload();
+      await reload(page);
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await page.reload({ waitUntil: "load" });
+    await reload(page, { waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await drop(page);
     assert.equal(await stored(page, "pit.bankroll"), 10000 - 10 + 60, "the edge of the 8-row low board pays 6×");

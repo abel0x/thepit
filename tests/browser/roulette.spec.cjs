@@ -14,6 +14,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { launch, motion } = require("./engine.cjs");
+const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -166,7 +167,7 @@ test("a reload during the spin settles the same, already drawn result", async ()
     const round = await stored(page, "pit.roulette.round");
     assert.equal(round.result, 32);
     assert.equal(await stored(page, "pit.bankroll"), 9800, "the stake left the balance before the ball was launched");
-    await page.reload();
+    await reload(page);
     await page.waitForFunction(() => localStorage.getItem("pit.roulette.round") === null);
     assert.equal(await stored(page, "pit.bankroll"), 9800 + 200);
     assert.deepEqual(await stored(page, "pit.roulette.history"), [32]);
@@ -369,11 +370,11 @@ test("installed, the table loads offline", async () => {
   workerRevision++;
   await scene({}, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await page.reload();
+      await reload(page);
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await page.reload();
+    await reload(page);
     await page.waitForFunction(() => document.getElementById("board").style.width !== "");
     assert.equal(await page.$eval("#bannerText", node => node.textContent), "Place your bets");
     await page.setOfflineMode(false);

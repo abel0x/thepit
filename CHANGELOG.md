@@ -5,6 +5,7 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 ## [Unreleased]
 
 - The browser suites run with Puppeteer 26.0.0 and the Chrome 158 it brings, in place of Puppeteer 25.13.0 and Chrome 155. All 462 tests pass in Chromium, and Firefox runs and passes the same 433 as before.
+- GitHub Actions splits the browser suite into eight parts instead of six. A part takes every eighth file, so the two longest, blackjack and language, each share a part with one short file. Before, the language suite shared its part with Wheel 54 and Slot 5, and that part took more than three and a half minutes.
 
 ## [1.0.9] - 2026-12-06
 

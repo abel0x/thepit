@@ -24,13 +24,16 @@ jobs:
       - run: npm test
 
   browser:
-    name: Browser suite (part ${{ matrix.shard }} of 6)
+    name: Browser suite (part ${{ matrix.shard }} of 8)
     runs-on: ubuntu-latest
     strategy:
       # Every part runs to the end, so one failure does not hide another.
       fail-fast: false
+      # Part n takes every eighth file from the n-th. With eight parts the two
+      # longest files, blackjack and language, each share a part with one
+      # short file, and no part runs much over three minutes.
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -38,8 +41,8 @@ jobs:
           node-version: 24
       # Installs the Puppeteer of package-lock.json and the Chrome it drives.
       - run: npm ci
-      # The suite of npm run test:browser, one sixth of its files per part.
-      - run: node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/6 "tests/browser/*.spec.cjs"
+      # The suite of npm run test:browser, one eighth of its files per part.
+      - run: node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/8 "tests/browser/*.spec.cjs"
         env:
           PIT_FAILURES_DIR: ${{ runner.temp }}/thepit-failures
       - if: failure()

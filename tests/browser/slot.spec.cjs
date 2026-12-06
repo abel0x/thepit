@@ -15,6 +15,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
+const { openSeeded } = require("./seed.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const Engine = require("../../games/slot/js/engine.js");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
@@ -44,6 +45,16 @@ test.after(async () => {
 
 const fileURL = () => pathToFileURL(path.join(root, "games/slot/index.html")).href;
 
+// What the empty profile of a scene holds before its first page opens.
+function seed(config) {
+  localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
+  localStorage.setItem("pit.lang", config.lang || "en");
+  localStorage.setItem("pit.slot.settings", JSON.stringify(Object.assign({ animationSpeed: "fast", lineBet: 5 }, config.settings)));
+  localStorage.setItem("pit.slot.sound", "false");
+  localStorage.setItem("spec.spins", JSON.stringify(config.spins || []));
+  Object.keys(config.seed || {}).forEach(key => localStorage.setItem(key, JSON.stringify(config.seed[key])));
+}
+
 // Opens Slot 5 in a fresh profile. options: web, width, height, motion,
 // bankroll, lang, settings, spins (the paid spins to come, each { stops,
 // free }) and seed (more saved values).
@@ -61,16 +72,6 @@ async function scene(options, run) {
   await motion(page, options.motion);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
-    // Seed once per scene; every scene starts from an empty profile.
-    if (!localStorage.getItem("spec.seeded")) {
-      localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
-      localStorage.setItem("pit.lang", config.lang || "en");
-      localStorage.setItem("pit.slot.settings", JSON.stringify(Object.assign({ animationSpeed: "fast", lineBet: 5 }, config.settings)));
-      localStorage.setItem("pit.slot.sound", "false");
-      localStorage.setItem("spec.spins", JSON.stringify(config.spins || []));
-      Object.keys(config.seed || {}).forEach(key => localStorage.setItem(key, JSON.stringify(config.seed[key])));
-      localStorage.setItem("spec.seeded", "true");
-    }
     Object.defineProperty(window, "SlotEngine", {
       configurable: true,
       set(api) {
@@ -88,7 +89,7 @@ async function scene(options, run) {
     });
   }, options);
   try {
-    await page.goto(options.web ? server.origin + "/games/slot/index.html" : fileURL(), { waitUntil: "load" });
+    await openSeeded(page, options.web ? server.origin + "/games/slot/index.html" : fileURL(), seed, options, { waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await run(page, context);
     assert.deepEqual(errors, [], "page errors");

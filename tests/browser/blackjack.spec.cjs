@@ -14,6 +14,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { isFirefox, launch, motion } = require("./engine.cjs");
+const { openSeeded } = require("./seed.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-blackjack-"));
@@ -32,6 +33,14 @@ test.after(async () => {
   if (browser) await browser.close();
   if (server) await server.close();
 });
+
+// What the empty profile of a scene holds before its first page opens.
+function seed(config) {
+  localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
+  localStorage.setItem("pit.blackjack.settings", JSON.stringify(Object.assign({ ruleProfile: "atlanticCity", theme: "emerald", animationSpeed: "fast" }, config.settings)));
+  localStorage.setItem("pit.lang", config.lang || "en");
+  localStorage.setItem("pit.blackjack.sound", "false");
+}
 
 async function scene(options, run) {
   const context = await browser.createBrowserContext();
@@ -66,14 +75,6 @@ async function scene(options, run) {
         if (!held) parked.splice(0).forEach(run => nativeSetTimeout(run, 0));
       };
     }
-    if (!sessionStorage.getItem("spec.initialized")) {
-      localStorage.clear();
-      localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
-      localStorage.setItem("pit.blackjack.settings", JSON.stringify(Object.assign({ ruleProfile: "atlanticCity", theme: "emerald", animationSpeed: "fast" }, config.settings)));
-      localStorage.setItem("pit.lang", config.lang || "en");
-      localStorage.setItem("pit.blackjack.sound", "false");
-      sessionStorage.setItem("spec.initialized", "true");
-    }
     Object.defineProperty(window, "BlackjackEngine", {
       configurable: true,
       set(api) {
@@ -100,7 +101,7 @@ async function scene(options, run) {
     });
   }, options);
   try {
-    await page.goto(options.web ? baseURL : pathToFileURL(path.join(root, "games/blackjack/index.html")).href, { waitUntil: "load" });
+    await openSeeded(page, options.web ? baseURL : pathToFileURL(path.join(root, "games/blackjack/index.html")).href, seed, options, { waitUntil: "load" });
     await run(page);
     assert.deepEqual(errors, [], "browser runtime errors");
     assert.deepEqual(remote, [], "external requests");

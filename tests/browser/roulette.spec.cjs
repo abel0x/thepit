@@ -14,6 +14,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { launch, motion } = require("./engine.cjs");
+const { openSeeded } = require("./seed.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -34,6 +35,15 @@ test.after(async () => {
   if (server) await server.close();
 });
 
+// What the empty profile of a scene holds before its first page opens.
+function seed(config) {
+  localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
+  localStorage.setItem("pit.roulette.settings", JSON.stringify(Object.assign({ animationSpeed: "fast" }, config.settings)));
+  localStorage.setItem("pit.lang", config.lang || "en");
+  localStorage.setItem("pit.roulette.sound", "false");
+  if (config.history) localStorage.setItem("pit.roulette.history", JSON.stringify(config.history));
+}
+
 // Opens Table 37 in a fresh profile. options: width, height, touch, motion,
 // results (forced spin results, in order), bankroll, settings, lang, url.
 async function scene(options, run) {
@@ -50,15 +60,6 @@ async function scene(options, run) {
   await motion(page, options.motion);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
-    if (!sessionStorage.getItem("spec.initialized")) {
-      localStorage.clear();
-      localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
-      localStorage.setItem("pit.roulette.settings", JSON.stringify(Object.assign({ animationSpeed: "fast" }, config.settings)));
-      localStorage.setItem("pit.lang", config.lang || "en");
-      localStorage.setItem("pit.roulette.sound", "false");
-      if (config.history) localStorage.setItem("pit.roulette.history", JSON.stringify(config.history));
-      sessionStorage.setItem("spec.initialized", "true");
-    }
     Object.defineProperty(window, "RouletteEngine", {
       configurable: true,
       set(api) {
@@ -70,7 +71,7 @@ async function scene(options, run) {
     });
   }, options);
   try {
-    await page.goto(options.url || baseURL);
+    await openSeeded(page, options.url || baseURL, seed, options);
     await page.waitForFunction(() => document.getElementById("board").style.width !== "");
     await run(page, context);
     assert.deepEqual(errors, [], "page errors");

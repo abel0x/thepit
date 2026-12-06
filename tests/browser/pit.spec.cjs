@@ -17,6 +17,7 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { launch, motion } = require("./engine.cjs");
+const { openSeeded } = require("./seed.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 const artifacts = fs.mkdtempSync(path.join(os.tmpdir(), "thepit-lobby-"));
@@ -37,6 +38,17 @@ test.after(async () => {
 
 function fileURL(page) { return pathToFileURL(path.join(root, page)).href; }
 
+// What the empty profile of a scene holds before its first page opens.
+function seed(config) {
+  localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
+  localStorage.setItem("pit.lang", config.lang || "en");
+  if (config.theme) localStorage.setItem("pit.theme", JSON.stringify(config.theme));
+  localStorage.setItem("pit.blackjack.settings", JSON.stringify({ ruleProfile: "atlanticCity", animationSpeed: "fast" }));
+  localStorage.setItem("pit.roulette.settings", JSON.stringify({ animationSpeed: "fast" }));
+  localStorage.setItem("pit.blackjack.sound", "false");
+  localStorage.setItem("pit.roulette.sound", "false");
+}
+
 // Opens a page of the pit in a fresh profile. options: web (serve over http
 // instead of file://), page, width, height, bankroll, lang, theme, results
 // (forced roulette numbers) and draw (forced blackjack cards, in deal order).
@@ -54,19 +66,6 @@ async function scene(options, run) {
   await motion(page, false);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
-    // Seed once per scene. Every scene starts from an empty profile, and this
-    // marker lives in localStorage because a sessionStorage flag does not
-    // reliably follow file:// navigations from page to page.
-    if (!localStorage.getItem("spec.seeded")) {
-      localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
-      localStorage.setItem("pit.lang", config.lang || "en");
-      if (config.theme) localStorage.setItem("pit.theme", JSON.stringify(config.theme));
-      localStorage.setItem("pit.blackjack.settings", JSON.stringify({ ruleProfile: "atlanticCity", animationSpeed: "fast" }));
-      localStorage.setItem("pit.roulette.settings", JSON.stringify({ animationSpeed: "fast" }));
-      localStorage.setItem("pit.blackjack.sound", "false");
-      localStorage.setItem("pit.roulette.sound", "false");
-      localStorage.setItem("spec.seeded", "true");
-    }
     Object.defineProperty(window, "RouletteEngine", {
       configurable: true,
       set(api) {
@@ -91,7 +90,7 @@ async function scene(options, run) {
     });
   }, options);
   try {
-    await page.goto(options.web ? server.origin + "/" + (options.page || "index.html") : fileURL(options.page || "index.html"), { waitUntil: "load" });
+    await openSeeded(page, options.web ? server.origin + "/" + (options.page || "index.html") : fileURL(options.page || "index.html"), seed, options, { waitUntil: "load" });
     await run(page, context);
     assert.deepEqual(errors, [], "page errors");
     assert.deepEqual(remote, [], "remote requests");

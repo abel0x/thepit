@@ -15,6 +15,7 @@ const vm = require("node:vm");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { launch, motion } = require("./engine.cjs");
+const { openSeeded } = require("./seed.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
 let browser, server;
@@ -97,21 +98,26 @@ async function scene(target, lang, run) {
   const problems = [];
   page.setDefaultTimeout(8000);
   page.on("pageerror", error => problems.push("pageerror: " + error.message));
-  page.on("console", message => { if (["error", "warn"].includes(message.type())) problems.push(message.type() + ": " + message.text()); });
+  // The icon the profile is filled from, opened as a page, has no icon of its
+  // own, so the browser looks for /favicon.ico. Every page of the pit names
+  // its icon, which a site test checks.
+  const favicon = url => url === server.origin + "/favicon.ico";
+  page.on("console", message => {
+    if (["error", "warn"].includes(message.type()) && !favicon(message.location().url)) problems.push(message.type() + ": " + message.text());
+  });
   page.on("requestfailed", request => problems.push("request failed: " + request.url()));
-  page.on("response", response => { if (response.status() >= 400) problems.push(response.status() + ": " + response.url()); });
+  page.on("response", response => { if (response.status() >= 400 && !favicon(response.url())) problems.push(response.status() + ": " + response.url()); });
   await page.setViewport({ width: 1366, height: 900 });
   await motion(page, false);
-  await page.evaluateOnNewDocument(language => {
-    localStorage.setItem("pit.lang", language);
+  await page.evaluateOnNewDocument(() => {
     let seed = 20261205;
     crypto.getRandomValues = function (array) {
       for (let i = 0; i < array.length; i++) { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; array[i] = seed; }
       return array;
     };
-  }, lang);
+  });
   try {
-    await page.goto(server.origin + "/" + target, { waitUntil: "load" });
+    await openSeeded(page, server.origin + "/" + target, language => localStorage.setItem("pit.lang", language), lang, { waitUntil: "load" });
     await settle(page);
     const result = await run(page);
     assert.deepEqual(problems, [], "console");

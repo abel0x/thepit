@@ -242,6 +242,22 @@ test("every browser suite keeps the evidence of a failed scene", function () {
   });
 });
 
+test("every browser suite fills its profile from a loaded page, never as a document starts", function () {
+  // Storage touched by a script that runs as a document starts was now and
+  // then lost in Chromium; see tests/browser/seed.cjs.
+  var suites = fs.readdirSync(path.join(root, "tests/browser")).filter(function (file) { return /\.spec\.cjs$/.test(file); });
+  suites.forEach(function (file) {
+    var source = read("tests/browser/" + file);
+    assert.match(source, /\nconst \{ openSeeded \} = require\("\.\/seed\.cjs"\);\n/, file);
+    assert.match(source, /\n    await openSeeded\(page, /, file + " opens its first page with its seed");
+    var early = source.slice(source.indexOf("evaluateOnNewDocument("));
+    early = early.slice(0, early.search(/\n  \}(?:, \w+)?\);\n/));
+    // An engine may keep a queue in localStorage, read when it is called.
+    var start = early.replace(/\n      set\(api\) \{[\s\S]*$/, "");
+    assert.doesNotMatch(start, /localStorage|sessionStorage/, file + " touches storage as a document starts");
+  });
+});
+
 // The text of one job of the workflow, from its name to the next job.
 function workflowJob(workflow, name) {
   var start = workflow.indexOf("\n  " + name + ":\n");

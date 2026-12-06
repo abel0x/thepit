@@ -77,6 +77,9 @@ test("every page loads the shared module first and the app bootstrap last", func
     assert.equal(list[list.length - 1], "shared/js/pwa.js", page);
     assert.match(read(page), /<link rel="manifest" href="(?:\.\.\/\.\.\/)?manifest\.json" \/>/, page);
     assert.match(read(page), /<link rel="apple-touch-icon" href="(?:\.\.\/\.\.\/)?apple-touch-icon\.png" \/>/, page);
+    // Its own icon, so that no browser asks the server for /favicon.ico.
+    assert.match(read(page), /<link rel="icon" type="image\/svg\+xml" href="icon\.svg" \/>/, page);
+    assert.ok(fs.existsSync(path.join(root, path.dirname(page), "icon.svg")), page + " has an icon beside it");
   });
 });
 

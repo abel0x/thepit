@@ -15,7 +15,6 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
-const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -172,7 +171,7 @@ test("a reload while the dice shake settles the same roll", { skip: needsMotion 
     assert.deepEqual(round.dice, [5, 5, 1]);
     assert.deepEqual(round.bets, { big: 100, double5: 100 });
     assert.equal(await stored(page, "pit.bankroll"), 9800, "the bets left the balance before the dice showed");
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false" && localStorage.getItem("pit.sicbo.round") === null);
     assert.equal(await stored(page, "pit.bankroll"), 9800 + 200 + 1100, "eleven is big and two fives pay the double");
     assert.match(await text(page, "#toast"), /11, big\. You win \$1,300/);
@@ -323,11 +322,11 @@ test("installed, the table rolls offline", async () => {
   workerRevision++;
   await scene({ web: true, rolls: [[1, 2, 3], [1, 2, 3]] }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await reload(page);
+      await page.reload();
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await bet(page, "small");
     await roll(page);

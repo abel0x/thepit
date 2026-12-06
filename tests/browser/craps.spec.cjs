@@ -15,7 +15,6 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
-const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -200,7 +199,7 @@ test("a reload while the dice roll settles the same roll", { skip: needsMotion }
     const round = await stored(page, "pit.craps.round");
     assert.deepEqual(round.roll, { dice: [6, 5] });
     assert.equal(await stored(page, "pit.bankroll"), 9800, "the bets left the balance before the dice showed");
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false" && JSON.parse(localStorage.getItem("pit.craps.round") || "{}").roll === null);
     assert.equal(await stored(page, "pit.bankroll"), 9800 + 100 + 100, "eleven wins the pass line and the field");
     assert.match(await text(page, "#toast"), /11, a winner on the pass line/);
@@ -360,11 +359,11 @@ test("installed, the table rolls offline", async () => {
   workerRevision++;
   await scene({ web: true, rolls: [[3, 4], [3, 4]] }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await reload(page);
+      await page.reload();
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await bet(page, "pass");
     await roll(page);

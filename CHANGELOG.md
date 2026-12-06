@@ -5,7 +5,6 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 ## [Unreleased]
 
 - GitHub Actions runs the 462 Chromium browser tests for every push and pull request, not only the core suite, and the site is published only after both have passed. The browser suite is split by file into six parts that run at the same time, each installing the exact Puppeteer and Chrome that the new `package-lock.json` pins. A part that fails keeps the screenshots, markup and reports of its failed scenes with the run. Tests check that the parts cover every suite, that they run the same command as `npm run test:browser`, and that the lockfile carries the version of the pit.
-- The first run of the browser suite on GitHub Actions failed once: Wheel 54's test reloaded a page while its wheel turned, and the new page found nothing the old one had written, not even the stake. Chromium hands a page's writes to the browser on its own time, and on a busy machine the reload came first. In Chromium every reload in the browser suites now waits until a second page of the same origin sees a mark the page wrote last, then brings the page back to the front, and a test keeps the suites from reloading a page any other way. Firefox, which has never lost a write here, still reloads at once.
 
 ## [1.0.8] - 2026-12-06
 

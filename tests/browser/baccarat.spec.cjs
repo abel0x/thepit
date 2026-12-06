@@ -15,7 +15,6 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
-const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -140,7 +139,7 @@ test("the commission box keeps the cents of every Banker win and collects each w
         assert.equal(await page.$eval("#boxSpec", node => node.hidden), false);
         assert.equal(await page.$eval("#boxLabel", node => node.textContent), "COMMISSION");
         assert.equal(await page.$eval("#tableBox", node => node.textContent), "$0.25");
-        await reload(page, { waitUntil: "load" });
+        await page.reload({ waitUntil: "load" });
         await page.waitForFunction(() => document.body.dataset.busy === "false");
         assert.equal(await page.$eval("#tableBox", node => node.textContent), "$0.25", "the box survives a reload");
       }
@@ -224,7 +223,7 @@ test("a reload during the deal settles the same coup with the same stake", { ski
     const round = await stored(page, "pit.baccarat.round");
     assert.deepEqual([round.player, round.banker], [["2S", "3C"], ["8H", "KD"]]);
     assert.equal(await stored(page, "pit.bankroll"), 9500, "the stake left the balance before the first card");
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => localStorage.getItem("pit.baccarat.round") === null && document.body.dataset.busy === "false");
     assert.equal(await stored(page, "pit.bankroll"), 9500, "the Player lost: the reload refunds nothing");
     assert.match(await page.$eval("#toast", node => node.textContent), /Banker wins, 8 to 5/);
@@ -353,11 +352,11 @@ test("installed, the table deals offline", async () => {
   workerRevision++;
   await scene({ web: true, cards: ["2S", "8H", "3C", "KD"] }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await reload(page);
+      await page.reload();
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await bet(page, "banker");
     await dealAndSettle(page);

@@ -15,7 +15,6 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
-const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -156,7 +155,7 @@ test("a reload while the hand waits brings back the same cards and the flop", as
   await scene({ player: "QS QD", dealer: "3C 2H", board: "QC 7H 5S KD 9D" }, async page => {
     await chip(page, 100); await bet(page, "ante");
     await dealToDecision(page);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.phase === "deciding" && document.body.dataset.busy === "false");
     assert.match(await text(page, "#toast"), /still on the table/);
     assert.equal(await text(page, "#playerHand"), "Three Queens");
@@ -179,7 +178,7 @@ test("a reload after the Call settles the decided hand", { skip: needsMotion }, 
     assert.equal(round.decision, "call");
     assert.equal(round.stake, 1500);
     assert.equal(await stored(page, "pit.bankroll"), 8500, "the Call left the balance before the turn");
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => localStorage.getItem("pit.holdem.round") === null && document.body.dataset.busy === "false");
     assert.equal(await stored(page, "pit.bankroll"), 8500);
     assert.match(await text(page, "#toast"), /Dealer wins: Pair of Queens beats Jack high/);
@@ -280,11 +279,11 @@ test("installed, the table deals offline", async () => {
   workerRevision++;
   await scene({ web: true, player: "AH KH", dealer: "4C 4D", board: "2H 7H 9H JS QC" }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await reload(page);
+      await page.reload();
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await bet(page, "ante");
     await dealToDecision(page);

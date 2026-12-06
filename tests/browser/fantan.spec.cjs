@@ -15,7 +15,6 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { launch, motion } = require("./engine.cjs");
-const { reload } = require("./reload.cjs");
 const { unreachableControls } = require("./reach.cjs");
 const Engine = require("../../games/fantan/js/engine.js");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
@@ -167,7 +166,7 @@ test("the pile is saved before the bowl is lifted, and a reload settles the very
     assert.equal(round.beads, 80);
     assert.deepEqual(round.bets, bets);
     assert.equal(await stored(page, "pit.bankroll"), 9700, "the stake left the balance first");
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => localStorage.getItem("pit.fantan.round") === null && document.body.dataset.busy === "false");
     assert.equal(await stored(page, "pit.bankroll"), 9700 + expected.paid);
     assert.equal(await stored(page, "pit.fantan.box"), expected.box);
@@ -353,11 +352,11 @@ test("installed, the table plays offline", async () => {
   workerRevision++;
   await scene({ web: true, piles: [41] }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await reload(page);
+      await page.reload();
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await chip(page, 100); await bet(page, "odd");
     await open(page);

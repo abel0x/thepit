@@ -15,7 +15,6 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { needsMotion, launch, motion } = require("./engine.cjs");
-const { reload } = require("./reload.cjs");
 const { unreachableControls } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -236,7 +235,7 @@ test("a reload while the hand waits brings back the same cards for the decision"
   await scene({ hands: ["4S 9D 7C"] }, async page => {
     await chip(page, 100); await ante(page);
     await dealToDecision(page);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.phase === "deciding" && document.body.dataset.busy === "false");
     assert.match(await text(page, "#toast"), /still on the table/);
     assert.deepEqual(await page.$$eval(".slot", nodes => nodes.map(node => node.getAttribute("aria-label"))),
@@ -258,7 +257,7 @@ test("a reload after the Raise settles the hand with the third card it was dealt
     assert.equal(round.decision, "raise");
     assert.equal(round.stake, 1000);
     assert.equal(await stored(page, "pit.bankroll"), 9000, "the Raise left the balance before the third card");
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => localStorage.getItem("pit.reddog.round") === null && document.body.dataset.busy === "false");
     assert.equal(await stored(page, "pit.bankroll"), 9000 + 2000, "the eight fell between: even money on both bets");
     assert.match(await text(page, "#toast"), /Your unfinished hand was settled: Eight falls between: you win/);
@@ -450,11 +449,11 @@ test("installed, the table deals offline", async () => {
   workerRevision++;
   await scene({ web: true, hands: ["4S 9D 7C"] }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await reload(page);
+      await page.reload();
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await chip(page, 25); await ante(page);
     await dealToDecision(page);

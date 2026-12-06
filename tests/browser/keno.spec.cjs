@@ -15,7 +15,6 @@ const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
 const { launch, motion } = require("./engine.cjs");
-const { reload } = require("./reload.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
 const root = path.resolve(__dirname, "../..");
@@ -167,7 +166,7 @@ test("a reload in the middle of five draws settles all of them", async () => {
   await scene({ draws: [OTHER, OTHER, BALLS, OTHER, OTHER], motion: true, settings: { picks: [3, 17, 80], bet: 10, races: 5, animationSpeed: "cinematic" } }, async page => {
     await page.click("#btnPlay");
     await page.waitForFunction(() => /^Draw 2 of 5/.test(document.getElementById("bannerText").textContent), { timeout: 20000 });
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => localStorage.getItem("pit.keno.round") === null && document.body.dataset.busy === "false");
     assert.equal(await stored(page, "pit.bankroll"), 10000 - 50 + 20);
     assert.match(await text(page, "#toast"), /5 draws played\. You win \$20/);
@@ -206,7 +205,7 @@ test("a reload while the balls come out settles the same game", async () => {
     assert.deepEqual(round.races, [BALLS]);
     assert.deepEqual(round.picks, [22, 60]);
     assert.equal(await stored(page, "pit.bankroll"), 9990, "the bet left the balance before the first ball");
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false" && localStorage.getItem("pit.keno.round") === null);
     assert.equal(await stored(page, "pit.bankroll"), 9990 + 150, "two of two pay 15 for 1");
     assert.match(await text(page, "#toast"), /Caught 2 of 2\. You win \$150/);
@@ -295,11 +294,11 @@ test("installed, the machine draws offline", async () => {
   workerRevision++;
   await scene({ web: true, draws: [BALLS, BALLS], settings: { picks: [3] } }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
-      await reload(page);
+      await page.reload();
       await page.waitForFunction(() => navigator.serviceWorker.controller !== null, { timeout: 15000 });
     });
     await page.setOfflineMode(true);
-    await reload(page, { waitUntil: "load" });
+    await page.reload({ waitUntil: "load" });
     await page.waitForFunction(() => document.body.dataset.busy === "false");
     await play(page);
     assert.equal(await stored(page, "pit.bankroll"), 10000 - 5 + 15);

@@ -2,7 +2,9 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.0.10] - 2026-12-06
+
+Every page has an address in each language for search engines, a first visit opens in the browser's language, and the browser tests run with Puppeteer 26 in eight parts on GitHub Actions.
 
 - Every page has an address in each language, so search engines can find the Turkish pit as well as the English one. English keeps each page's own address and Turkish adds `?lang=tr` to it. Opened at either, the page shows that language and keeps it as the player's choice, as its button would. Switching language changes the address to match, so a copied address opens the page in the language it was copied in. Each page names both addresses with `hreflang` links, its canonical link is the address of the language shown, and `sitemap.xml` lists every page in both languages. A table opened offline at its Turkish address comes from the cache like the table itself, instead of falling back to the lobby.
 - A first visit opens in the first of the browser's languages that the pit speaks, so a browser set to Turkish opens the pit in Turkish, and any other opens it in English as before. Nothing is saved until the player chooses, and a saved choice still wins. The browser suites now start both browsers in American English, so that a fresh profile opens in English on any machine.
@@ -133,6 +135,7 @@ The first release of the pit: nine tables, a money wheel, a slot machine, a vide
 - Keno 80, a keno machine: mark 1 to 10 of 80 numbers or quick pick, twenty balls drawn one by one, a pay table for every count of marks with its exact return, and a game left unfinished settled with the same balls. One ticket plays 1, 5, 10 or 20 draws in a row, every draw paid for, drawn and saved before the first ball, and the lot paid together.
 - Drop 16, a peg board machine: balls bounce down 8, 12 or 16 rows of pegs into slots that pay up to 1000 times the bet, under three risks with pay tables of its own and returns from 96.88% to 97.25% counted over every way down, with 1, 5, 10 or 20 balls a drop, all saved before the first one falls.
 
+[1.0.10]: https://github.com/abel0x/thepit/releases/tag/v1.0.10
 [1.0.9]: https://github.com/abel0x/thepit/releases/tag/v1.0.9
 [1.0.8]: https://github.com/abel0x/thepit/releases/tag/v1.0.8
 [1.0.7]: https://github.com/abel0x/thepit/releases/tag/v1.0.7

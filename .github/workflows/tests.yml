@@ -23,11 +23,37 @@ jobs:
       # The core suite has no dependencies, so there is nothing to install.
       - run: npm test
 
+  browser:
+    name: Browser suite (part ${{ matrix.shard }} of 6)
+    runs-on: ubuntu-latest
+    strategy:
+      # Every part runs to the end, so one failure does not hide another.
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # Installs the Puppeteer of package-lock.json and the Chrome it drives.
+      - run: npm ci
+      # The suite of npm run test:browser, one sixth of its files per part.
+      - run: node --test --test-concurrency=1 --test-shard=${{ matrix.shard }}/6 "tests/browser/*.spec.cjs"
+        env:
+          PIT_FAILURES_DIR: ${{ runner.temp }}/thepit-failures
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: failures-part-${{ matrix.shard }}
+          path: ${{ runner.temp }}/thepit-failures
+          if-no-files-found: ignore
+
   package:
     name: Package the site
     # Only a push to main is published, and only once every Node version has
-    # passed the core suite.
-    needs: core
+    # passed the core suite and every part of the browser suite has passed.
+    needs: [core, browser]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

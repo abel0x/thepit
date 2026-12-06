@@ -1,4 +1,4 @@
-# Dependencies (only the optional browser tests need npm install)
+# Dependencies (only the browser tests need npm ci)
 node_modules/
 
 # Logs and coverage reports

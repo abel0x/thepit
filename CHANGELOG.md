@@ -2,6 +2,10 @@
 
 All notable changes to ThePit are documented here. The project follows [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+- GitHub Actions runs the 462 Chromium browser tests for every push and pull request, not only the core suite, and the site is published only after both have passed. The browser suite is split by file into six parts that run at the same time, each installing the exact Puppeteer and Chrome that the new `package-lock.json` pins. A part that fails keeps the screenshots, markup and reports of its failed scenes with the run. Tests check that the parts cover every suite, that they run the same command as `npm run test:browser`, and that the lockfile carries the version of the pit.
+
 ## [1.0.8] - 2026-12-06
 
 The name of a table no longer runs under the balance on a phone, and every browser suite runs in Firefox as well as in Chromium.

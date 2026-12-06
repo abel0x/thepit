@@ -242,12 +242,46 @@ test("every browser suite keeps the evidence of a failed scene", function () {
   });
 });
 
+// The text of one job of the workflow, from its name to the next job.
+function workflowJob(workflow, name) {
+  var start = workflow.indexOf("\n  " + name + ":\n");
+  assert.ok(start > 0, "the workflow has a " + name + " job");
+  var next = workflow.slice(start + 1).search(/\n  [a-z]+:\n/);
+  return next < 0 ? workflow.slice(start) : workflow.slice(start, start + 1 + next);
+}
+
 test("continuous integration runs the core suite without installing anything", function () {
-  var workflow = read(".github/workflows/tests.yml");
-  assert.match(workflow, /node: \[22, 24, 26\]/);
-  assert.match(workflow, /- run: npm test/);
-  assert.doesNotMatch(workflow, /npm (?:install|ci)/);
+  var core = workflowJob(read(".github/workflows/tests.yml"), "core");
+  assert.match(core, /node: \[22, 24, 26\]/);
+  assert.match(core, /- run: npm test/);
+  assert.doesNotMatch(core, /npm (?:install|ci)/);
   assert.match(pkg.scripts.test, /^node --test /);
+});
+
+test("continuous integration runs every browser suite, split into parts that cover them all", function () {
+  var browser = workflowJob(read(".github/workflows/tests.yml"), "browser");
+  assert.match(browser, /\n      - run: npm ci\n/);
+  assert.match(browser, /fail-fast: false/);
+  var shards = browser.match(/shard: \[([\d, ]+)\]/);
+  var command = browser.match(/- run: node --test --test-concurrency=1 --test-shard=\$\{\{ matrix\.shard \}\}\/(\d+) ("[^"]+")\n/);
+  assert.ok(shards && command, "the browser job runs its share of the suite");
+  var count = Number(command[1]);
+  assert.deepEqual(shards[1].split(/, */).map(Number), Array.from({ length: count }, function (_, index) { return index + 1; }));
+  // The same files, one at a time, as npm run test:browser.
+  assert.equal(pkg.scripts["test:browser"], "node --test --test-concurrency=1 " + command[2]);
+  // A failed scene leaves its evidence with the run.
+  assert.match(browser, /PIT_FAILURES_DIR: \$\{\{ runner\.temp \}\}\/thepit-failures\n/);
+  assert.match(browser, /- if: failure\(\)\n        uses: actions\/upload-artifact@v\d+\n(?:        .*\n)*?          path: \$\{\{ runner\.temp \}\}\/thepit-failures\n/);
+});
+
+test("package-lock.json pins the Puppeteer of package.json and carries its version", function () {
+  var lock = JSON.parse(read("package-lock.json"));
+  assert.equal(lock.version, pkg.version);
+  assert.equal(lock.packages[""].version, pkg.version);
+  assert.deepEqual(lock.packages[""].devDependencies, pkg.devDependencies);
+  assert.equal(lock.packages["node_modules/puppeteer"].version, pkg.devDependencies.puppeteer);
+  // The pit itself still needs nothing from npm.
+  assert.equal(lock.packages[""].dependencies, undefined);
 });
 
 test("Dependabot watches the workflow's actions and leaves Puppeteer to be updated by hand", function () {
@@ -255,12 +289,11 @@ test("Dependabot watches the workflow's actions and leaves Puppeteer to be updat
   var ecosystems = config.match(/package-ecosystem: \S+/g) || [];
   assert.deepEqual(ecosystems, ["package-ecosystem: github-actions"]);
   assert.match(config, /interval: monthly/);
-  // A new Puppeteer would also need its allowScripts entry, and only the
-  // local browser suite tries it.
+  // A new Puppeteer would also need its allowScripts entry.
   assert.ok(pkg.allowScripts["puppeteer@" + pkg.devDependencies.puppeteer], "allowScripts names the Puppeteer in devDependencies");
 });
 
-test("the site is published only from main and only after the core suite passes", function () {
+test("the site is published only from main and only after the core and browser suites pass", function () {
   var workflow = read(".github/workflows/tests.yml");
   var start = workflow.indexOf("\n  package:");
   var end = workflow.indexOf("\n  pages:");
@@ -268,7 +301,7 @@ test("the site is published only from main and only after the core suite passes"
   var pack = workflow.slice(start, end);
   var pages = workflow.slice(end);
   var mainOnly = /\n    if: github\.event_name == 'push' && github\.ref == 'refs\/heads\/main'\n/;
-  assert.match(pack, /\n    needs: core\n/);
+  assert.match(pack, /\n    needs: \[core, browser\]\n/);
   assert.match(pack, mainOnly);
   assert.match(pack, /uses: actions\/upload-pages-artifact@v\d+/);
   // The package is published by a job of its own, which only starts once

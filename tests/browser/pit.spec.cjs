@@ -113,10 +113,13 @@ const stored = (page, key) => page.evaluate(key => JSON.parse(localStorage.getIt
 async function rouletteReady(page) {
   await page.waitForFunction(() => document.getElementById("board").style.width !== "");
 }
+// Waits for the count of spins to grow rather than for the spin to be seen,
+// which with reduced motion is over in a moment.
 async function spinAndSettle(page) {
+  const before = await page.evaluate(() => (JSON.parse(localStorage.getItem("pit.roulette.stats")) || { spins: 0 }).spins);
   await page.click("#btnSpin");
-  await page.waitForFunction(() => document.body.dataset.phase !== "betting");
-  await page.waitForFunction(() => document.body.dataset.phase === "betting" && document.body.dataset.busy === "false", { timeout: 20000 });
+  await page.waitForFunction(spins => document.body.dataset.phase === "betting" && document.body.dataset.busy === "false" &&
+    (JSON.parse(localStorage.getItem("pit.roulette.stats")) || { spins: 0 }).spins === spins + 1, { timeout: 20000 }, before);
 }
 // Places one chip on a bet of the roulette layout.
 async function rouletteBet(page, key) {

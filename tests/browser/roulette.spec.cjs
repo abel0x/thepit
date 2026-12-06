@@ -13,7 +13,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
-const { launch, motion } = require("./engine.cjs");
+const { needsMotion, launch, motion } = require("./engine.cjs");
 const { openSeeded } = require("./seed.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
@@ -117,10 +117,13 @@ async function chip(page, value) {
   await page.click('.chip[data-value="' + value + '"]');
 }
 
+// Waits for the count of spins to grow rather than for the spin to be seen,
+// which with reduced motion is over in a moment.
 async function spinAndSettle(page) {
+  const before = await page.evaluate(() => (JSON.parse(localStorage.getItem("pit.roulette.stats")) || { spins: 0 }).spins);
   await page.click("#btnSpin");
-  await page.waitForFunction(() => document.body.dataset.phase !== "betting");
-  await page.waitForFunction(() => document.body.dataset.phase === "betting" && document.body.dataset.busy === "false", { timeout: 20000 });
+  await page.waitForFunction(spins => document.body.dataset.phase === "betting" && document.body.dataset.busy === "false" &&
+    (JSON.parse(localStorage.getItem("pit.roulette.stats")) || { spins: 0 }).spins === spins + 1, { timeout: 20000 }, before);
 }
 
 function stored(page, key) {
@@ -329,7 +332,7 @@ test("on phones the wheel comes forward for the spin and goes back after", async
   });
 });
 
-test("two tabs share one balance and never spin it at once", async () => {
+test("two tabs share one balance and never spin it at once", { skip: needsMotion }, async () => {
   await scene({ motion: true, results: [3], settings: { animationSpeed: "fast" } }, async (page, context) => {
     const other = await context.newPage();
     await other.goto(baseURL);

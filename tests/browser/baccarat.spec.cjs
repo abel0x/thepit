@@ -96,10 +96,13 @@ const stored = (page, key) => page.evaluate(key => JSON.parse(localStorage.getIt
 const balance = page => page.$eval("#bankroll", node => node.textContent);
 async function chip(page, value) { await page.click('.chip[data-value="' + value + '"]'); }
 async function bet(page, key, times) { for (let i = 0; i < (times || 1); i++) await page.click('.spot[data-bet="' + key + '"]'); }
+// Waits for the count of coups to grow rather than for the deal to be seen:
+// with reduced motion a coup can come and go between two looks at the page.
 async function dealAndSettle(page) {
+  const before = await page.evaluate(() => (JSON.parse(localStorage.getItem("pit.baccarat.stats")) || { coups: 0 }).coups);
   await page.click("#btnDeal");
-  await page.waitForFunction(() => document.body.dataset.phase !== "betting");
-  await page.waitForFunction(() => document.body.dataset.phase === "betting" && document.body.dataset.busy === "false", { timeout: 20000 });
+  await page.waitForFunction(coups => document.body.dataset.phase === "betting" && document.body.dataset.busy === "false" &&
+    (JSON.parse(localStorage.getItem("pit.baccarat.stats")) || { coups: 0 }).coups === coups + 1, { timeout: 20000 }, before);
 }
 
 test("a coup plays straight from file:// and the Banker pays 19 to 20", async () => {

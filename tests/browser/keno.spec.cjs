@@ -14,7 +14,7 @@ const os = require("node:os");
 const { pathToFileURL } = require("node:url");
 const { startServer } = require("./server.cjs");
 const evidence = require("./evidence.cjs");
-const { launch, motion } = require("./engine.cjs");
+const { needsMotion, launch, motion } = require("./engine.cjs");
 const { openSeeded } = require("./seed.cjs");
 const { resizeTo, sweepReach } = require("./reach.cjs");
 const puppeteer = require(process.env.PIT_PUPPETEER_PATH || "puppeteer");
@@ -163,7 +163,7 @@ test("one ticket plays five draws in a row, paid together", async () => {
   });
 });
 
-test("a reload in the middle of five draws settles all of them", async () => {
+test("a reload in the middle of five draws settles all of them", { skip: needsMotion }, async () => {
   const OTHER = [80, 1, 2, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 21, 23];
   await scene({ draws: [OTHER, OTHER, BALLS, OTHER, OTHER], motion: true, settings: { picks: [3, 17, 80], bet: 10, races: 5, animationSpeed: "cinematic" } }, async page => {
     await page.click("#btnPlay");

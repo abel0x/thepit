@@ -210,7 +210,7 @@ npm ci                   # also downloads the Chrome build Puppeteer drives
 npm run test:browser
 ```
 
-The same suites run in Firefox with `PIT_BROWSER=firefox npm run test:browser`; `PIT_BROWSER_PATH` names the binary when it is not `/usr/bin/firefox`. Puppeteer drives Firefox through WebDriver BiDi, which cannot turn motion on or the network off for one page, so Firefox starts with reduced motion and skips the 27 scenes that need either: 435 run there.
+The same suites run in Firefox with `PIT_BROWSER=firefox npm run test:browser`; `PIT_BROWSER_PATH` names the binary when it is not `/usr/bin/firefox`. Puppeteer drives Firefox through WebDriver BiDi, which cannot turn motion on or the network off for one page, so Firefox starts with reduced motion and skips the 29 scenes that need either: 433 run there.
 
 When a browser test fails, its error ends with the folder that keeps the evidence, by default under the system's temporary folder in `thepit-failures/` (set `PIT_FAILURES_DIR` to move it): a full-page screenshot, the page's markup, and `report.json` with the test's name, the error, the page's address, viewport, focus, open dialogs, `localStorage` and `sessionStorage`, and its last 200 console lines, page errors, failed requests and navigations. A failure that comes once in many runs can be studied from it afterwards.
 

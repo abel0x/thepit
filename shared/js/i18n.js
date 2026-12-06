@@ -7,6 +7,9 @@
    with I18n.define(), and may never redefine a shared one: a word
    means the same thing everywhere in the pit. The chosen language
    is saved in the browser and follows the player from page to page.
+   Each language also has an address of its own: the page's address
+   for English and ?lang=tr for Turkish, so that a search engine can
+   find every page in every language.
    ========================================================= */
 (function (global) {
   "use strict";
@@ -191,13 +194,64 @@
     });
   }
 
+  // The language the address names with ?lang=, or null.
+  function addressed() {
+    try {
+      var lang = new URLSearchParams(global.location.search).get("lang");
+      return lang && has(DICT, lang) ? lang : null;
+    } catch (e) { return null; }
+  }
+
   function detectInitial() {
-    // A previously saved choice always wins and is remembered across visits.
+    // An address that names a language opens the page in it, as a click on
+    // its button would, and the choice is saved.
+    var asked = addressed();
+    if (asked) {
+      try { localStorage.setItem(STORAGE_KEY, asked); } catch (e) {}
+      return asked;
+    }
+    // Otherwise a saved choice wins and is remembered across visits.
     var saved = null;
     try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
     if (saved && has(DICT, saved)) return saved;
-    // First-ever visit: English is the primary language.
+    // A first visit opens in the first of the browser's languages the pit
+    // speaks, without saving it, and in English when it speaks none of them.
+    var wanted = [];
+    try { wanted = [].concat(global.navigator.languages || global.navigator.language || []); } catch (e) {}
+    for (var i = 0; i < wanted.length; i++) {
+      var lang = String(wanted[i]).toLowerCase().split("-")[0];
+      if (has(DICT, lang)) return lang;
+    }
     return DEFAULT_LANG;
+  }
+
+  // Keeps the address and the canonical link in step with the language shown,
+  // so that a copied address opens the page in the same language. Each page
+  // names its published address in every language with a link of
+  // rel="alternate" and hreflang; the canonical link is the one of the
+  // language shown, and only the language engine writes it.
+  function follow() {
+    try {
+      var params = new URLSearchParams(global.location.search);
+      if (current === DEFAULT_LANG) params.delete("lang"); else params.set("lang", current);
+      var query = params.toString();
+      var address = global.location.pathname + (query ? "?" + query : "") + global.location.hash;
+      if (address !== global.location.pathname + global.location.search + global.location.hash) {
+        global.history.replaceState(global.history.state, "", address);
+      }
+    } catch (e) {}
+    var published = null;
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (link) {
+      if (link.getAttribute("hreflang") === current) published = link.getAttribute("href");
+    });
+    if (!published) return;
+    var canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.setAttribute("rel", "canonical");
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute("href", published);
   }
 
   function fill(str, params) {
@@ -250,6 +304,7 @@
     if (!has(DICT, lang)) lang = DEFAULT_LANG;
     current = lang;
     try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+    follow();
     apply(document);
     listeners.forEach(function (fn) { try { fn(lang); } catch (e) {} });
   }
@@ -304,6 +359,7 @@
   }
 
   current = detectInitial();
+  follow();
 
   global.I18n = {
     t: t,

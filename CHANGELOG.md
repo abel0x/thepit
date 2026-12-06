@@ -4,7 +4,9 @@ All notable changes to ThePit are documented here. The project follows [Semantic
 
 ## [Unreleased]
 
-- The browser suites run with Puppeteer 26.0.0 and the Chrome 158 it brings, in place of Puppeteer 25.13.0 and Chrome 155. All 462 tests pass in Chromium, and Firefox runs and passes the same 433 as before.
+- Every page has an address in each language, so search engines can find the Turkish pit as well as the English one. English keeps each page's own address and Turkish adds `?lang=tr` to it. Opened at either, the page shows that language and keeps it as the player's choice, as its button would. Switching language changes the address to match, so a copied address opens the page in the language it was copied in. Each page names both addresses with `hreflang` links, its canonical link is the address of the language shown, and `sitemap.xml` lists every page in both languages. A table opened offline at its Turkish address comes from the cache like the table itself, instead of falling back to the lobby.
+- A first visit opens in the first of the browser's languages that the pit speaks, so a browser set to Turkish opens the pit in Turkish, and any other opens it in English as before. Nothing is saved until the player chooses, and a saved choice still wins. The browser suites now start both browsers in American English, so that a fresh profile opens in English on any machine.
+- The browser suites run with Puppeteer 26.0.0 and the Chrome 158 it brings, in place of Puppeteer 25.13.0 and Chrome 155. Every browser test passes with it, in Chromium and in Firefox.
 - GitHub Actions splits the browser suite into eight parts instead of six. A part takes every eighth file, so the two longest, blackjack and language, each share a part with one short file. Before, the language suite shared its part with Wheel 54 and Slot 5, and that part took more than three and a half minutes.
 
 ## [1.0.9] - 2026-12-06

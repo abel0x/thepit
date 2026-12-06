@@ -41,7 +41,7 @@ function fileURL(page) { return pathToFileURL(path.join(root, page)).href; }
 // What the empty profile of a scene holds before its first page opens.
 function seed(config) {
   localStorage.setItem("pit.bankroll", JSON.stringify(config.bankroll == null ? 10000 : config.bankroll));
-  localStorage.setItem("pit.lang", config.lang || "en");
+  if (config.lang !== null) localStorage.setItem("pit.lang", config.lang || "en");
   if (config.theme) localStorage.setItem("pit.theme", JSON.stringify(config.theme));
   localStorage.setItem("pit.blackjack.settings", JSON.stringify({ ruleProfile: "atlanticCity", animationSpeed: "fast" }));
   localStorage.setItem("pit.roulette.settings", JSON.stringify({ animationSpeed: "fast" }));
@@ -50,8 +50,9 @@ function seed(config) {
 }
 
 // Opens a page of the pit in a fresh profile. options: web (serve over http
-// instead of file://), page, width, height, bankroll, lang, theme, results
-// (forced roulette numbers) and draw (forced blackjack cards, in deal order).
+// instead of file://), page, width, height, bankroll, lang (null saves none),
+// languages (the browser's, in its order), theme, results (forced roulette
+// numbers) and draw (forced blackjack cards, in deal order).
 async function scene(options, run) {
   const context = await browser.createBrowserContext();
   const page = await context.newPage();
@@ -66,6 +67,10 @@ async function scene(options, run) {
   await motion(page, false);
   await page.evaluateOnNewDocument(config => {
     if (!["file:", "http:", "https:"].includes(location.protocol)) return;
+    if (config.languages) {
+      Object.defineProperty(navigator, "languages", { configurable: true, get: () => config.languages.slice() });
+      Object.defineProperty(navigator, "language", { configurable: true, get: () => config.languages[0] });
+    }
     Object.defineProperty(window, "RouletteEngine", {
       configurable: true,
       set(api) {
@@ -335,6 +340,41 @@ test("the cloth and the language chosen anywhere dress the whole pit", async () 
   });
 });
 
+// Search engines find each page in each language at an address of its own,
+// and a player who copies the address gets the page in the language shown.
+const published = page => "https://abel0x.github.io/thepit/" + page;
+const address = page => page.evaluate(() => location.pathname + location.search);
+const canonical = page => page.$$eval('link[rel="canonical"]', links => links.map(link => link.href));
+
+test("each language has an address of its own, and the address follows the language shown", async () => {
+  await scene({ web: true, page: "games/keno/?lang=tr" }, async page => {
+    assert.equal(await page.$eval("html", node => node.lang), "tr");
+    assert.equal(await page.evaluate(() => localStorage.getItem("pit.lang")), "tr", "the address is a choice, as a click on its button is");
+    assert.deepEqual(await canonical(page), [published("games/keno/?lang=tr")]);
+    await page.click('.lang-btn[data-lang="en"]');
+    assert.equal(await address(page), "/games/keno/");
+    assert.deepEqual(await canonical(page), [published("games/keno/")]);
+    await page.click('.lang-btn[data-lang="tr"]');
+    assert.equal(await address(page), "/games/keno/?lang=tr");
+    // A reload keeps the language, and the lobby opens in it too.
+    await page.reload({ waitUntil: "load" });
+    assert.equal(await page.$eval("html", node => node.lang), "tr");
+    await backToLobby(page);
+    assert.equal(await address(page), "/index.html?lang=tr");
+    assert.deepEqual(await canonical(page), [published("?lang=tr")]);
+  });
+});
+
+test("a first visit opens in the first of the browser's languages the pit speaks", async () => {
+  for (const [languages, lang] of [[["tr-TR", "tr", "en-US"], "tr"], [["de-DE", "de", "tr"], "tr"], [["de-DE", "fr-FR"], "en"]]) {
+    await scene({ web: true, lang: null, languages }, async page => {
+      assert.equal(await page.$eval("html", node => node.lang), lang, languages.join());
+      assert.equal(await page.evaluate(() => localStorage.getItem("pit.lang")), null, "nothing is chosen until the player chooses");
+      assert.equal(await address(page), lang === "en" ? "/index.html" : "/index.html?lang=" + lang);
+    });
+  }
+});
+
 test("your play sums every table's statistics, and the total", async () => {
   await scene({}, async page => {
     await page.evaluate(() => {
@@ -433,7 +473,7 @@ for (const size of [[320, 568], [360, 640], [390, 844], [768, 1024], [844, 390],
   });
 }
 
-test("installed, the whole pit opens offline: the lobby and both tables", async () => {
+test("installed, the whole pit opens offline: the lobby, both tables and a table in Turkish", async () => {
   workerRevision++;
   await scene({ web: true }, async page => {
     await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller !== null, { timeout: 15000 }).catch(async () => {
@@ -449,6 +489,14 @@ test("installed, the whole pit opens offline: the lobby and both tables", async 
     await backToLobby(page);
     await enterTable(page, "roulette");
     await rouletteReady(page);
+    // A table opened at the address of a language is the cached table. The
+    // worker itself is not taken offline with the page, so the server notes
+    // whether anything of Keno 80 was asked of it.
+    const served = server.requests.length;
+    await page.goto(server.origin + "/games/keno/?lang=tr", { waitUntil: "load" });
+    assert.equal(await page.$eval("html", node => node.lang), "tr");
+    assert.ok(await page.$(".lobby-link"), "Keno 80 opened in Turkish");
+    assert.deepEqual(server.requests.slice(served).filter(url => url.startsWith("/games/keno/")), [], "nothing of Keno 80 came from the server");
     await page.setOfflineMode(false);
   });
 });

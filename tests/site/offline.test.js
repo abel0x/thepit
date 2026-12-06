@@ -22,8 +22,9 @@ function resolve(from, ref) {
 }
 
 function pageRefs(page) {
-  // A canonical link names the page's published address; it never loads anything.
-  var html = read(page).replace(/<link rel="canonical"[^>]*>/g, "");
+  // The links to the page in each language name its published addresses;
+  // they never load anything.
+  var html = read(page).replace(/<link rel="alternate" hreflang[^>]*>/g, "");
   var refs = [];
   var pattern = /<(?:script|link)\b[^>]*(?:src|href)=["']([^"'#]+)["']/g;
   var match;
@@ -194,9 +195,9 @@ test("runtime files are clean UTF-8 that never reach the network", function () {
     assert.ok(buffer.length > 0, file);
     assert.notDeepEqual(Array.from(buffer.subarray(0, 3)), [0xef, 0xbb, 0xbf], "BOM in " + file);
     // A plain <a href> only navigates when followed, and the link preview and
-    // the canonical address only name the published pages: none loads anything.
+    // the links to each language only name the published pages: none loads anything.
     var source = buffer.toString("utf8").replace(/<a\b[^>]*>/gi, "").replace(/<meta property="og:[^>]*>/gi, "")
-      .replace(/<link rel="canonical"[^>]*>/gi, "");
+      .replace(/<link rel="alternate" hreflang[^>]*>/gi, "");
     assert.doesNotMatch(source, /\uFFFD/, file);
     assert.doesNotMatch(source, /(?:src|href)\s*=\s*["']https?:\/\//i, file);
     assert.doesNotMatch(source, /url\(\s*["']?https?:\/\//i, file);

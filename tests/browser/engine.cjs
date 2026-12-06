@@ -11,10 +11,12 @@
 // whole browser, and a scene that needs motion is skipped there.
 const isFirefox = process.env.PIT_BROWSER === "firefox";
 
+// Both browsers speak American English, whatever the machine speaks, since a
+// page opens a first visit in the browser's language.
 function launch(puppeteer) {
   return puppeteer.launch(isFirefox
-    ? { browser: "firefox", executablePath: process.env.PIT_BROWSER_PATH || "/usr/bin/firefox", headless: true, protocolTimeout: 20000, extraPrefsFirefox: { "ui.prefersReducedMotion": 1 } }
-    : { headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage"] });
+    ? { browser: "firefox", executablePath: process.env.PIT_BROWSER_PATH || "/usr/bin/firefox", headless: true, protocolTimeout: 20000, extraPrefsFirefox: { "ui.prefersReducedMotion": 1, "intl.accept_languages": "en-US" } }
+    : { headless: true, protocolTimeout: 20000, args: ["--no-sandbox", "--disable-dev-shm-usage", "--lang=en-US", "--accept-lang=en-US"] });
 }
 
 // The reason a scene that needs motion is skipped in Firefox, or false.

@@ -102,6 +102,105 @@ test("the saved language is shared by every page and only known languages are ke
   assert.equal(loaded.I18n.get(), "en");
 });
 
+// The engine in a page at an address, with the browser's languages, a saved
+// choice and the page's links to its languages. The history and the head
+// record what the engine writes to them.
+function visit(options) {
+  var storage = { "pit.lang": options.saved };
+  var location = { pathname: options.pathname || "/thepit/games/keno/", search: options.search || "", hash: options.hash || "" };
+  var addresses = [];
+  var alternates = (options.alternates || []).map(function (pair) {
+    return { getAttribute: function (name) { return name === "hreflang" ? pair[0] : pair[1]; } };
+  });
+  var head = [];
+  var element = function () {
+    var attributes = {};
+    return { attributes: attributes, setAttribute: function (name, value) { attributes[name] = value; }, getAttribute: function (name) { return attributes[name]; } };
+  };
+  var sandbox = {
+    URLSearchParams: URLSearchParams,
+    location: location,
+    navigator: { languages: options.languages || [] },
+    history: {
+      state: null,
+      replaceState: function (state, title, address) {
+        addresses.push(address);
+        var url = new URL(address, "https://pit.test");
+        location.pathname = url.pathname; location.search = url.search; location.hash = url.hash;
+      }
+    },
+    localStorage: { getItem: function (key) { return storage[key] == null ? null : storage[key]; }, setItem: function (key, value) { storage[key] = value; } },
+    document: {
+      querySelectorAll: function (selector) { return selector === 'link[rel="alternate"][hreflang]' ? alternates : []; },
+      querySelector: function (selector) {
+        return selector === 'link[rel="canonical"]' ? head.filter(function (node) { return node.attributes.rel === "canonical"; })[0] || null : null;
+      },
+      createElement: element,
+      head: { appendChild: function (node) { head.push(node); } },
+      documentElement: { setAttribute: function () {} }
+    }
+  };
+  sandbox.window = sandbox;
+  vm.runInNewContext(engine, sandbox);
+  var canonical = function () {
+    var links = head.filter(function (node) { return node.attributes.rel === "canonical"; });
+    assert.ok(links.length <= 1, "one canonical link at most");
+    return links.length ? links[0].attributes.href : null;
+  };
+  return { I18n: sandbox.I18n, storage: storage, location: location, addresses: addresses, canonical: canonical };
+}
+
+test("an address that names a language opens the page in it and saves the choice", function () {
+  var page = visit({ search: "?lang=tr", saved: "en" });
+  assert.equal(page.I18n.get(), "tr");
+  assert.equal(page.storage["pit.lang"], "tr");
+  assert.deepEqual(page.addresses, [], "the address already names the language");
+  // A language the pit does not speak is no choice: the saved one stays.
+  ["de", "__proto__", "toString", ""].forEach(function (lang) {
+    var other = visit({ search: "?lang=" + lang, saved: "tr" });
+    assert.equal(other.I18n.get(), "tr", lang);
+    assert.equal(other.storage["pit.lang"], "tr", lang);
+  });
+});
+
+test("a first visit opens in the first of the browser's languages the pit speaks, without saving it", function () {
+  var cases = [
+    [["tr-TR", "tr", "en-US"], "tr"],
+    [["de-DE", "de", "TR"], "tr"],
+    [["en-GB", "tr"], "en"],
+    [["de-DE", "fr"], "en"],
+    [[], "en"]
+  ];
+  cases.forEach(function (pair) {
+    var page = visit({ languages: pair[0] });
+    assert.equal(page.I18n.get(), pair[1], pair[0].join());
+    assert.equal(page.storage["pit.lang"], undefined, pair[0].join());
+  });
+  // A saved choice still wins over the browser.
+  assert.equal(visit({ languages: ["tr-TR"], saved: "en" }).I18n.get(), "en");
+});
+
+test("the address and the canonical link follow the language shown", function () {
+  var url = "https://abel0x.github.io/thepit/games/keno/";
+  var page = visit({ saved: "tr", search: "?table=1", hash: "#rules", alternates: [["en", url], ["tr", url + "?lang=tr"], ["x-default", url]] });
+  // Opened from a saved choice, the page writes its language into the address,
+  // keeping whatever else the address holds.
+  assert.deepEqual(page.addresses, ["/thepit/games/keno/?table=1&lang=tr#rules"]);
+  assert.equal(page.canonical(), url + "?lang=tr");
+  page.I18n.setLanguage("en");
+  assert.deepEqual(page.addresses.slice(1), ["/thepit/games/keno/?table=1#rules"]);
+  assert.equal(page.canonical(), url);
+  page.I18n.setLanguage("en");
+  assert.equal(page.addresses.length, 2, "an address that is already right is left alone");
+  page.I18n.setLanguage("tr");
+  assert.equal(page.location.search, "?table=1&lang=tr");
+  assert.equal(page.canonical(), url + "?lang=tr");
+  // English is the page's own address, with nothing added.
+  var plain = visit({ saved: "en", alternates: [["en", url], ["tr", url + "?lang=tr"], ["x-default", url]] });
+  assert.deepEqual(plain.addresses, []);
+  assert.equal(plain.canonical(), url);
+});
+
 test("apply fills text and every translated attribute", function () {
   var nodes = {
     "[data-i18n]": { attr: "data-i18n", key: "settings" },

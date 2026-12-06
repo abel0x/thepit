@@ -173,16 +173,27 @@ test("GitHub Pages serves the files as they are, with a matching link preview", 
   });
 });
 
-test("search engines find every page once, under its published address", function () {
-  var urls = PAGES.map(function (page) { return pkg.homepage + page.replace(/index\.html$/, ""); });
+test("search engines find every page in every language, each under an address of its own", function () {
+  var languages = Array.from(loadI18n("lobby/js/strings.js", null).I18n.available);
+  var english = PAGES.map(function (page) { return pkg.homepage + page.replace(/index\.html$/, ""); });
+  // The page's address for English, ?lang= with the language for any other.
+  var address = function (url, lang) { return lang === "en" ? url : url + "?lang=" + lang; };
   PAGES.forEach(function (page, i) {
-    var canonical = read(page).match(/<link rel="canonical" href="([^"]+)" \/>/g) || [];
-    assert.deepEqual(canonical, ['<link rel="canonical" href="' + urls[i] + '" />'], page);
+    var html = read(page);
+    var links = html.match(/<link rel="alternate" hreflang="[^"]+" href="[^"]+" \/>/g) || [];
+    assert.deepEqual(links, languages.map(function (lang) {
+      return '<link rel="alternate" hreflang="' + lang + '" href="' + address(english[i], lang) + '" />';
+    }).concat('<link rel="alternate" hreflang="x-default" href="' + english[i] + '" />'), page);
+    // The canonical link is the address of the language shown, so the
+    // language engine writes it; a fixed one would name English on every page.
+    assert.doesNotMatch(html, /rel="canonical"/, page);
   });
   var sitemap = read("sitemap.xml");
   assert.match(sitemap, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">\n/);
   var listed = (sitemap.match(/<loc>[^<]*<\/loc>/g) || []).map(function (loc) { return loc.slice(5, -6); });
-  assert.deepEqual(listed, urls);
+  assert.deepEqual(listed, [].concat.apply([], english.map(function (url) {
+    return languages.map(function (lang) { return address(url, lang); });
+  })));
   // Search Console keeps the site verified only while the lobby carries its token.
   var tokens = PAGES.map(function (page) { return (read(page).match(/name="google-site-verification"/g) || []).length; });
   assert.deepEqual(tokens, PAGES.map(function (page) { return page === "index.html" ? 1 : 0; }));

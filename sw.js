@@ -3,7 +3,7 @@
    Free software with ABSOLUTELY NO WARRANTY; see LICENSE for the terms. */
 /* Service worker: caches the lobby and every table for full offline play.
    Only used when the pit is served over http(s); on file:// it is skipped. */
-var CACHE_VERSION = "pit-v60";
+var CACHE_VERSION = "pit-v61";
 var APP_ROOT = new URL("./", self.location.href || self.location.origin + "/");
 var CACHE_PREFIX = "pit-" + encodeURIComponent(APP_ROOT.pathname) + "-";
 var CACHE = CACHE_PREFIX + CACHE_VERSION.slice(4);
@@ -243,6 +243,15 @@ self.addEventListener("fetch", function (e) {
   var url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
 
+  // A page is the same file in every language: ?lang=tr only tells the page
+  // which language to open in. A page is therefore kept and found under its
+  // address without the query, and opens offline in every language.
+  var key = e.request;
+  if (e.request.mode === "navigate" && url.search) {
+    url.search = "";
+    key = url.href;
+  }
+
   function cachedResponse(request) {
     return caches.open(CACHE).then(function (cache) {
       return cache.match(request);
@@ -253,12 +262,12 @@ self.addEventListener("fetch", function (e) {
   }
 
   e.respondWith(
-    cachedResponse(e.request).then(function (cached) {
+    cachedResponse(key).then(function (cached) {
       return cached || fetch(e.request).then(function (res) {
         if (res && res.ok) {
           var copy = res.clone();
           return caches.open(CACHE).then(function (cache) {
-            return cache.put(e.request, copy);
+            return cache.put(key, copy);
           }).catch(function () {
             // A full or unavailable cache must not discard a successful fetch.
           }).then(function () { return res; });

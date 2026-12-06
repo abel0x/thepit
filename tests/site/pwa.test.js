@@ -204,6 +204,20 @@ test("offline navigation lands in this installation's own lobby", async () => {
   assert.ok(app.opened.every(key => key === app.cache), "only its own cache is read");
 });
 
+test("a page opened at the address of a language is the cached page, offline as online", async () => {
+  const keno = "https://table.test/one/games/keno/";
+  const asked = [];
+  for (const offline of [true, false]) {
+    const app = worker({ offline, cached: url => { asked.push(url); return url === keno ? new Response("Keno 80") : undefined; } });
+    assert.equal(await (await app.fetch(keno + "?lang=tr", {}, "navigate")).text(), "Keno 80");
+  }
+  assert.deepEqual(asked, [keno, keno]);
+  // Anything else is looked up as it was asked for.
+  const app = worker({ cached: url => { asked.push(url); } });
+  await app.fetch("https://table.test/one/shared/js/i18n.js?lang=tr");
+  assert.equal(asked.pop(), "https://table.test/one/shared/js/i18n.js?lang=tr");
+});
+
 test("cache cleanup retires older versions of this installation only", async () => {
   const app = worker();
   const old = app.prefix + "v0";

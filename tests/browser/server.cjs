@@ -17,9 +17,12 @@ const MIME = {
 };
 
 // root: the folder to serve. workerVersion(): the CACHE_VERSION sw.js should
-// carry right now. Resolves to { origin, close }.
+// carry right now. Resolves to { origin, requests, close }, where requests
+// lists the address of every request served, in order.
 async function startServer(root, workerVersion) {
+  const requests = [];
   const server = http.createServer((request, response) => {
+    requests.push(request.url);
     let relative = decodeURIComponent(new URL(request.url, "http://localhost").pathname).replace(/^\/+/, "");
     if (relative === "" || relative.endsWith("/")) relative += "index.html";
     const file = path.resolve(root, relative);
@@ -37,6 +40,7 @@ async function startServer(root, workerVersion) {
   await new Promise(resolve => server.listen(0, "127.0.0.1", resolve));
   return {
     origin: "http://127.0.0.1:" + server.address().port,
+    requests,
     close: () => new Promise(resolve => server.close(resolve))
   };
 }
